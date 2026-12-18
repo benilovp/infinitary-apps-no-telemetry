@@ -44,8 +44,6 @@ source:
     "ebc0a774ae62ad58"
   "#decision":
     "f7746dafcb680bde"
-  "#diagnostics":
-    "022a8fd60e082aaf"
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
@@ -253,12 +251,6 @@ description: الكلمات التي يستخدمها Infinitary بمعنى خا
 بطاقة تطلب منك أن تختار.
 تعرض خيارين أو ثلاثة، والخيار الذي يوصي به كاتبها هو الزر الرئيسي.
 انظر [البطاقات والقرارات](/ar/cards-and-decisions/#notes-and-decisions).
-
-### التشخيص {#diagnostics}
-
-المفتاح الوحيد الذي يرسل إلينا أي شيء: أحداث استخدام مجهولة الهوية، دون أي نص كتبته، ودون أسماء أو مسارات.
-تجده في الإعدادات ← **عام**، تحت **المشاركة**.
-انظر [ما يغادر حاسوبك](/ar/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 
 ## F {#f}
 

@@ -44,8 +44,6 @@ source:
     "ebc0a774ae62ad58"
   "#decision":
     "f7746dafcb680bde"
-  "#diagnostics":
-    "022a8fd60e082aaf"
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
@@ -253,12 +251,6 @@ description: Infinitary 中带有特定含义的词，每个词用一两句话�
 一张请你做出选择的卡片。
 它提供两三个选项，作者推荐的那个是主按钮。
 请参阅[卡片和决定](/zh-hans/cards-and-decisions/#notes-and-decisions)。
-
-### 诊断（Diagnostics） {#diagnostics}
-
-唯一会向我们发送内容的开关：匿名的使用事件，不含你写的文字、名称和路径。
-它在设置 → **通用** 的“**共享**”下。
-请参阅[哪些内容会离开你的电脑](/zh-hans/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us)。
 
 ## F {#f}
 

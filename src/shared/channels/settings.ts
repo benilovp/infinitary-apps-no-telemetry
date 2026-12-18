@@ -301,9 +301,6 @@ export const settingsChannels = {
     request: z.tuple([sharingAskAnswerSchema]),
     response: sharingViewSchema,
   },
-  // A paired phone hands one of its usage events to its computer, which
-  // sends it only while its own Diagnostics would (docs/sharing.md, "A
-  // phone's events"). The answer says nothing of the switch.
   "inf:settings:sharing:phone": {
     effect: "change",
     surface: "core",
@@ -311,10 +308,6 @@ export const settingsChannels = {
     request: z.tuple([phoneDiagnosticSchema]),
     response: z.null(),
   },
-  // A paired phone's Report sheet (docs/sharing.md, "A report of a model's
-  // words"): the facts a report of a card or the first mate's reply would
-  // carry, read before the person sends it, and whether this computer can
-  // send one now.
   "inf:settings:sharing:report-preview": {
     effect: "read",
     surface: "core",
@@ -322,8 +315,6 @@ export const settingsChannels = {
     request: z.tuple([outputReportTargetSchema]),
     response: outputReportPreviewSchema,
   },
-  // The person pressed Send on a paired phone's Report sheet: the computer
-  // sends the report once, whatever Diagnostics says, and answers how it went.
   "inf:settings:sharing:report": {
     effect: "change",
     surface: "core",

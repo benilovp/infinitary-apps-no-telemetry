@@ -485,7 +485,6 @@ export type CoreServices = {
   settings: SettingsStore;
   /** The one writer of the captain's presentation preferences; pushes every write. */
   preferences: ShellPreferencesService;
-  /** The two switches (roadmap 1.4): the one writer of `sharing` and the gate on what leaves for us. */
   sharing: SharingService;
   /** A paired phone's report of a model's words (docs/sharing.md, "A report of a model's words"). */
   reports: OutputReports;

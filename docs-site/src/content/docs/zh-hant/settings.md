@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "4d08e39a17869528"
+    "c9ff94eb86cfed9c"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -90,9 +90,8 @@ description: 設定的每個部分裡有什麼；這裡說明「一般」和「�
   它會刪除 Infinitary 在那裡保存的一切，包括任務、登入、機密、設定和已配對的裝置，而你自己資料夾中的專案會保留所有檔案和提交。
   按 **重設**，再按 **重設 Infinitary**，然後依照電腦要求的方式確認是你本人。
   請看 [重設 Infinitary](/zh-hant/update-and-remove/#reset-infinitary)。
-- **分享** 裡有 **診斷** 開關、一行說明無論那個開關怎麼設定更新檢查都會告訴我們什麼，以及 **哪些東西會離開這台電腦**。
-  **隱私權政策** 會在瀏覽器中打開我們的英文隱私權政策；手機的設定 → **這支手機** → **關於** 裡也有。
-  請看 [哪些東西會離開你的電腦](/zh-hant/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us)。
+- **分享** 裡有 **隱私權政策**，它會在瀏覽器中打開我們的英文隱私權政策；手機的設定 → **這支手機** → **關於** 裡也有。
+  Infinitary 不會傳送使用事件給我們；請看 [哪些東西會離開你的電腦](/zh-hant/what-leaves-your-computer/#no-usage-events)。
 - **版本** 會寫出你執行的版本，並能再次打開你看過的每一份版本說明。
   在它底下，Infinitary 會說明你是否已經是最新版本，並附上像 **檢查更新** 這樣的按鈕。
   在控制大副的電腦上，更新區域會改為先顯示大副所在的電腦，然後是跟隨它版本的每台電腦。

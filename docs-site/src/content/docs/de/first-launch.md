@@ -12,8 +12,6 @@ source:
     "854ccbe3edcaf9a2"
   "#if-your-first-mate-already-lives-on-another-computer":
     "d8878be2e3628b82"
-  "#the-diagnostics-notice":
-    "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
     "b46ed796cb1e9b44"
   "#your-first-crewmate":
@@ -151,14 +149,6 @@ War Infinitary geschlossen, als jener Computer diesen hinzugefügt hat, öffnet 
 Ein Fenster neben einem Infinitary, das du selbst im Terminal gestartet hast, behält dessen ersten Offizier und bietet keinen der beiden Wege an; beende zuerst jenes Infinitary, um sie zu nutzen.
 Ein Windows-PC zeigt nur **Link einfügen** und **Über die Adresse beitreten**.
 Siehe [Deine anderen Computer](/de/your-other-computers/).
-
-## Der Hinweis zur Diagnose {#the-diagnostics-notice}
-
-Ein Hinweis unter dem Nachrichtenfeld sagt, was die Diagnose sendet und dass sie nie enthält, was du tippst.
-Er erscheint, ob ein Abo verbunden ist oder nicht, und bleibt, bis du ihn beantwortest.
-Wähl **OK**, um sie eingeschaltet zu lassen, oder **Ausschalten**.
-Du kannst das später in den [Einstellungen](/de/settings/#general) ändern.
-Siehe [Was deinen Computer verlässt](/de/what-leaves-your-computer/).
 
 ## Was dich nach der Anmeldung begrüßt {#what-greets-you-after-sign-in}
 

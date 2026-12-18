@@ -19,7 +19,6 @@ import { firstCopyOnTrial } from "../helper/firstCopyTrial";
 import type { HostAppInfo } from "../host";
 import { hostEnv } from "../hostEnv";
 import { thisDeviceSystem } from "../platform";
-import { ACTIVE_MARK_HEADER, type ActiveMarks, createActiveMarks } from "./activeMark";
 import { type ChannelPolicy, lockedChannel } from "./channelLock";
 import { DEV_STARTER_SETTING, readStarterSession } from "./devStarter";
 import {
@@ -238,11 +237,6 @@ export type CreateUpdateCheckerOptions = {
    */
   saveChannel?: (channel: UpdateChannel) => Promise<void>;
   /**
-   * The daily and monthly mark an installed Linux or Windows copy's read of
-   * the builds file carries (`src/core/update/activeMark.ts`); absent, none.
-   */
-  activeMarks?: ActiveMarks;
-  /**
    * This computer's administrator policy (docs/managed-policy.md, "The
    * update channel"): a channel it locks wins over `channel` and over any
    * choice, and no check reads before its first read is done.
@@ -453,17 +447,10 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   ): Promise<Offer | null> {
     let response: Response;
     let fromTap = false;
-    // The mark goes to the download server's builds file alone, never to the tap's fallback.
-    const mark = options.activeMarks?.next();
     try {
       response = await fetchImpl(where.system === "windows" ? windowsBuildsUrl : buildsUrl, {
-        headers: {
-          Accept: "application/json",
-          ...REQUEST_HEADERS,
-          ...(mark ? { [ACTIVE_MARK_HEADER]: mark.value } : {}),
-        },
+        headers: { Accept: "application/json", ...REQUEST_HEADERS },
       });
-      if (response.ok) mark?.answered();
     } catch (error) {
       // INF-1613: before the bucket/domain exists, newly released Linux copies still read the tap.
       if (options.buildsUrl) throw error;
@@ -1087,8 +1074,6 @@ export function createInstalledUpdateChecker(
       openExternal: options.openExternal,
       saving,
       ...(policy ? { policy } : {}),
-      // An installed copy marks its feed reads; a development or source run sends nothing new.
-      ...(app.packaged ? { activeMarks: createActiveMarks(app.userDataDir) } : {}),
     });
   }
   // An installed Linux app knows which package it came from; a run from
@@ -1219,9 +1204,6 @@ export function createInstalledUpdateChecker(
     ...(windows ? { windows } : {}),
     ...(windowsHandOver ? { windowsHandOverProblem: windowsHandOverProblem(windowsHandOver) } : {}),
     ...(overrides.buildsUrl ? { buildsUrl: overrides.buildsUrl } : {}),
-    ...((linux || windows) && app.packaged
-      ? { activeMarks: createActiveMarks(app.userDataDir) }
-      : {}),
     // A copy that takes its channel's newest from its own window offers
     // Stable or Alpha in Settings, as a direct Mac copy does; Homebrew, Arch
     // and NixOS copies follow the channel their package manager installs.

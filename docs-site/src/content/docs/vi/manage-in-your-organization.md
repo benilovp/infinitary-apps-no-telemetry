@@ -1,9 +1,9 @@
 ---
 source:
   start:
-    "996347c04e756ac3"
+    "7f9abd6876ccbf3b"
   "#what-you-can-turn-off":
-    "4bb3c12c24754c83"
+    "39706b0b6e40d907"
   "#allow-only-some-kinds-of-remote-connection":
     "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "df6635a9fe5bc014"
+    "49a57a099d7c8211"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -73,7 +73,7 @@ source:
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
 title: Quản lý Infinitary trong tổ chức của bạn
-description: Dành cho quản trị viên. Tắt trình duyệt của thủy thủ đoàn, quyền truy cập từ xa, Chẩn đoán và báo cáo mức sử dụng của riêng một người, giới hạn các trang web mà trình duyệt của thủy thủ đoàn mở và các tài khoản nó đăng nhập vào, yêu cầu sự đồng ý trước khi thiết bị khác điều khiển một máy tính, giới hạn mức thủy thủ đoàn tự làm và chạy hook của riêng bạn trước mỗi thao tác của thủy thủ đoàn, giới hạn các máy chủ MCP mà thủy thủ đoàn kết nối tới, các kỹ năng mà nó đọc và nơi lấy quy trình và bảng của nó, trên các máy tính bạn quản lý, bằng hồ sơ cấu hình Mac, Chính sách Nhóm của Windows hoặc một tệp chính sách, và gửi mức sử dụng, lỗi và nhật ký kiểm tra tới bộ thu thập của riêng bạn.
+description: Dành cho quản trị viên. Tắt trình duyệt của thủy thủ đoàn, quyền truy cập từ xa và báo cáo mức sử dụng của riêng một người, giới hạn các trang web mà trình duyệt của thủy thủ đoàn mở và các tài khoản nó đăng nhập vào, yêu cầu sự đồng ý trước khi thiết bị khác điều khiển một máy tính, giới hạn mức thủy thủ đoàn tự làm và chạy hook của riêng bạn trước mỗi thao tác của thủy thủ đoàn, giới hạn các máy chủ MCP mà thủy thủ đoàn kết nối tới, các kỹ năng mà nó đọc và nơi lấy quy trình và bảng của nó, trên các máy tính bạn quản lý, bằng hồ sơ cấu hình Mac, Chính sách Nhóm của Windows hoặc một tệp chính sách, và gửi mức sử dụng, lỗi và nhật ký kiểm tra tới bộ thu thập của riêng bạn.
 ---
 
 Trang này dành cho quản trị viên của các máy tính chạy Infinitary.
@@ -88,13 +88,13 @@ Mỗi cài đặt là một công tắc: `true` tắt phần của nó, còn `fa
 | --- | --- |
 | `disableBrowser` | Trình duyệt của thủy thủ đoàn. Không tác vụ nào mở trang web trong trình duyệt riêng của nó, và tác vụ không có thẻ mục **Trình duyệt**. Trình duyệt đang mở sẽ đóng lại. |
 | `disableRemoteAccess` | Mọi kết nối từ hoặc tới thiết bị khác. Điện thoại, máy tính bảng và máy tính khác không thể ghép nối hay kết nối, và Tailscale tích hợp, kết nối qua SSH, bản sao thuyền phó giữ trên máy tính khác cùng thông báo trên điện thoại đều dừng. Chỉ cửa sổ và dòng lệnh của chính máy tính được quản lý tới được thuyền phó của nó. |
-| `disableDiagnostics` | Chẩn đoán. Infinitary không giữ và không gửi Chẩn đoán từ máy tính được quản lý hay từ các điện thoại đã ghép nối với nó, và quên ID cài đặt cùng các sự kiện đang chờ gửi. |
+| `disableDiagnostics` | Không gì cả. Infinitary không có Chẩn đoán; ứng dụng vẫn đọc khóa này và liệt kê nó trong Cài đặt. |
 | `disableCardSharing` | Chia sẻ thẻ dưới dạng liên kết. Không thẻ nào có **Chia sẻ**, và các liên kết đang mở vẫn được liệt kê trong Cài đặt để sao chép hoặc kết thúc. |
 | `disableUsageConnection` | Báo cáo mức sử dụng của riêng người dùng. Không thể thêm hay sửa kết nối báo cáo nào trong Cài đặt, và kết nối đã lưu không gửi gì, trong khi **Gỡ bỏ** vẫn còn. Thiết lập báo cáo của công ty trong cài đặt được quản lý của Claude Code không phải kết nối này và vẫn tiếp tục báo cáo. |
 
 Mỗi máy tính đọc chính sách của riêng nó.
 Khi một tác vụ chạy trên một máy tính khác của cùng người đó, nó tuân theo chính sách nghiêm ngặt hơn trong hai máy, nên chính sách trên máy tính nơi thuyền phó ở cũng áp dụng cho công việc nó gửi đi nơi khác.
-Chẩn đoán, kết nối báo cáo mức sử dụng và các thẻ được chia sẻ chỉ gửi từ máy tính nơi thuyền phó ở, nên `disableDiagnostics`, `disableUsageConnection` và `disableCardSharing` áp dụng tại đó.
+Kết nối báo cáo mức sử dụng và các thẻ được chia sẻ chỉ gửi từ máy tính nơi thuyền phó ở, nên `disableUsageConnection` và `disableCardSharing` áp dụng tại đó.
 
 Phiên bản Infinitary không biết một khóa sẽ liệt kê khóa đó trong Cài đặt và không tắt gì vì nó.
 
@@ -518,7 +518,6 @@ Một nơi không đọc được, và các khóa hay giá trị mà phiên bả
   iPhone hoặc iPad của người dùng hiển thị máy tính được quản lý là ngoài tầm với.
 - Khi chỉ một số loại kết nối từ xa được cho phép, Cài đặt → **Thiết bị** nêu tên các loại mà tổ chức của bạn cho phép và chỉ cho thêm những loại đó.
   Công tắc **Có thể điều khiển thuyền phó của bạn** hoặc **Có thể nhận công việc** của máy tính đã ghép nối hiển thị là tắt khi loại của nó bị bỏ ra ngoài, với lý do là tổ chức của bạn.
-- Khi Chẩn đoán bị tắt, hàng của nó trong Cài đặt → **Chung** hiển thị **Tắt**, cùng nơi đặt nó, thay cho công tắc.
 - Khi báo cáo mức sử dụng bị tắt, hàng của nó trong Cài đặt → **Trí tuệ** cũng hiển thị **Tắt** như vậy, và chỉ còn **Gỡ bỏ** cho kết nối đã lưu.
 - Khi bắt buộc phải có sự đồng ý, hàng của nó nêu quy tắc, và mỗi sự đồng ý còn hiệu lực được liệt kê với **Kết thúc mọi sự đồng ý** bên cạnh.
 - Khi các chế độ phê duyệt bị giới hạn, **Thao tác của thủy thủ đoàn** trong Cài đặt → **Chung** vẫn hiển thị mọi chế độ nhưng chỉ cho người dùng chọn một chế độ được phép, và cho biết thủy thủ đoàn đang chạy ở chế độ nào khi lựa chọn của họ không được phép.

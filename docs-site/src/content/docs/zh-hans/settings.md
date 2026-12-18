@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "4d08e39a17869528"
+    "c9ff94eb86cfed9c"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -90,9 +90,8 @@ description: 设置的每个分区里有什么，其中“通用”和“外观�
   它会删除 Infinitary 在那里保存的一切，包括任务、登录、机密、设置和已配对的设备，而你自己文件夹中的项目会保留所有文件和提交。
   点击“**重置**”，再点击“**重置 Infinitary**”，然后按电脑要求的方式确认是你本人。
   请参阅[重置 Infinitary](/zh-hans/update-and-remove/#reset-infinitary)。
-- “**共享**”中有“**诊断**”开关、一行说明无论该开关如何设置检查更新都会告诉我们什么的文字，以及“**哪些内容会离开这台电脑**”。
-  “**隐私政策**”会在浏览器中打开我们的英文隐私政策；手机的设置 → **这台手机** → **关于** 中也有。
-  请参阅[哪些内容会离开你的电脑](/zh-hans/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us)。
+- “**共享**”中有“**隐私政策**”，它会在浏览器中打开我们的英文隐私政策；手机的设置 → **这台手机** → **关于** 中也有。
+  Infinitary 不会向我们发送使用事件；请参阅[哪些内容会离开你的电脑](/zh-hans/what-leaves-your-computer/#no-usage-events)。
 - “**版本**”会写出你运行的版本，并可再次打开你看过的每一条发布说明。
   在它下面，Infinitary 会说明你是否已是最新版本，并带有一个按钮，例如“**检查更新**”。
   在控制你的大副的电脑上，更新区域会改为先显示大副所在的电脑，然后是跟随它版本的每台电脑。

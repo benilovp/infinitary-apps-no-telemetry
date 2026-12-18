@@ -1,11 +1,9 @@
 import { RELEASE_NOTES_PICTURE_OWNER } from "@shared/cardPictures";
 import type { Card } from "@shared/cards";
 import { isCustomApiProvider } from "@shared/customApi";
-import { GITHUB_COM } from "@shared/forge";
 import type { DeviceSetup } from "./devices/deviceSetup";
 import type { CoreEventSink } from "./events";
 import { crewFacts, FirstRunService, hasPriorActivity, presentFirstCrewmateNote } from "./firstRun";
-import { ForgeSignInStore } from "./forge";
 import type { HostCapabilities } from "./host";
 import type { CardDrafts } from "./orchestrator/cardDrafts";
 import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
@@ -21,7 +19,6 @@ import { releaseNotesView } from "./releaseNotes/shown";
 import { loadCatalog, ReleaseNotesService } from "./releaseNotes/startup";
 import { bundledSource, recordLaunch } from "./releaseTracking";
 import type { HomeRouting } from "./routing/homeRouting";
-import type { SharingService } from "./sharing/sharingService";
 import type { StandIns } from "./standIns";
 import type { CardStore } from "./storage/cardStore";
 import type { SettingsStore } from "./storage/settingsStore";
@@ -78,7 +75,6 @@ export function startFirstLaunch(options: {
     >;
   };
   cardDrafts: Pick<CardDrafts, "hasReplyDraft">;
-  sharing: Pick<SharingService, "record">;
   deviceSetup: Pick<DeviceSetup, "readsGate" | "firstmateAnswers">;
   now: () => number;
   emit: CoreEventSink;
@@ -144,7 +140,6 @@ export function startFirstLaunch(options: {
     isTypingInCard: (cardId) => options.cardDrafts.hasReplyDraft(cardId),
     takeDownCard: (cardId, resolution) => supervisor.cards.takeDown(cardId, resolution),
     now,
-    onStep: (step) => options.sharing.record({ name: `ftue_${step}`, data: {} }),
     // A computer that joined while no subscription answered gets its setup card now, after the stage greeting is recorded.
     onGateClosed: () => options.deviceSetup.firstmateAnswers(),
   });
@@ -183,9 +178,6 @@ export function startFirstLaunch(options: {
               dir: crewmateCardPicturesDir(paths, RELEASE_NOTES_PICTURE_OWNER),
               taskId: RELEASE_NOTES_PICTURE_OWNER,
             }),
-          // Read from the sign-in's file: the note is built before the
-          // sign-ins are first checked, and never waits on GitHub.
-          githubSignedIn: () => new ForgeSignInStore(paths.forgesDir).present(GITHUB_COM),
           now,
         },
         { version: host.app.version, source: bundledSource(notesDir, host.app.version) },

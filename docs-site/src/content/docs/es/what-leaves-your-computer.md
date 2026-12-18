@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "9562339faafa13f8"
+    "e86f090ab28c7468"
   "#your-work-goes-to-the-provider-you-chose":
     "d55dc74bf411fb34"
   "#web-searches-your-crew-makes":
@@ -25,19 +25,19 @@ source:
   "#your-organizations-policy-address":
     "7ce905f7ff0efbf8"
   "#update-checks":
-    "dc02838934dd39d1"
+    "abda40aac9730328"
   "#dictation":
     "50cb335e9e7c664b"
-  "#diagnostics-the-one-switch-that-sends-to-us":
-    "485c88a310d6adaf"
+  "#no-usage-events":
+    "fa3b00f9f4bf95a2"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
-    "8b92bca7ddb2db0f"
+    "f0e7faaa1a50abe1"
   "#secrets":
     "26a4b6c8e6cbe564"
 title: Lo que sale de tu computadora
-description: Lo que envía Infinitary, adónde va, y el único interruptor que nos envía algo a nosotros.
+description: Lo que envía Infinitary y adónde va.
 ---
 
 Infinitary se ejecuta en tu computadora, a través de las suscripciones que ya tienes.
@@ -155,9 +155,7 @@ Los administradores la configuran como describe [Administrar Infinitary en tu or
 ## Búsqueda de actualizaciones {#update-checks}
 
 Infinitary busca una versión más reciente cada pocas horas, en el lugar donde se publican sus versiones.
-Esa búsqueda no envía ningún contenido tuyo ni ningún identificador.
-La primera búsqueda de cada día, y la primera de cada mes, también dicen que son la primera, para que Infinitary Labs pueda contar cuántas computadoras usan Infinitary.
-Esto ocurre diga lo que diga el interruptor **Diagnósticos**, y una copia instalada con Homebrew no lo envía.
+Esa búsqueda no envía ningún contenido tuyo, ningún identificador ni nada sobre la frecuencia con la que usas Infinitary.
 Solo descarga una versión nueva cuando eliges actualizar.
 También puedes presionar **Buscar actualizaciones** tú mismo.
 Consulta [Actualizar y quitar Infinitary](/es/update-and-remove/).
@@ -167,32 +165,11 @@ Consulta [Actualizar y quitar Infinitary](/es/update-and-remove/).
 El dictado convierte tu voz en palabras en tu computadora.
 La primera vez que lo usas, pregunta antes de una descarga única de su modelo de voz.
 
-## Diagnósticos, el único interruptor que nos envía algo {#diagnostics-the-one-switch-that-sends-to-us}
+## Sin eventos de uso {#no-usage-events}
 
-Configuración → **General** → **Compartir** tiene el interruptor **Diagnósticos**.
-Es el único interruptor que nos envía algo; sin él, solo nos llegan el aviso de la primera búsqueda de actualizaciones del día y del mes descrito arriba, que **Compartir** también describe, la pregunta del menú de una tarjeta sobre si los enlaces de tarjetas están abiertos (arriba) y una denuncia que envíes desde tu teléfono (abajo).
-Está activado a menos que lo desactives, y nada en la app depende de él.
-
-En tu primer inicio, un aviso debajo del cuadro de mensaje dice lo que envía, con **Desactivar** y **Aceptar**.
-No se envía nada hasta que respondas.
-
-Diagnósticos envía eventos de uso anónimos:
-
-- que se abrió la app,
-- que tu primer oficial terminó o falló un turno, solo con el tipo de fallo,
-- hasta dónde ha avanzado la configuración inicial,
-- y, desde un iPhone, iPad o teléfono Android que agregaste, que se abrió la app, que se configuró, que se envió un mensaje y que se respondió una tarjeta.
-
-Un teléfono Android también envía el nivel de calidad en el que se asentó la escena de la tripulación: completo, ligero o austero.
-Cada evento lleva la versión de la app y un identificador de instalación aleatorio.
-El identificador no está ligado a nada sobre ti ni sobre tu computadora, y se reemplaza cada vez que Diagnósticos se desactiva y se vuelve a activar.
-No se envía ningún texto que hayas escrito, ningún nombre ni ninguna ruta: nunca una conversación, código ni una tarjeta.
-Tu teléfono no envía nada por sí mismo; tu computadora envía sus eventos bajo el mismo interruptor.
-
-Para ver exactamente lo que se enviaría, abre **Lo que saldría de esta computadora** en **Compartir**.
-Muestra el identificador de instalación, lo que espera para enviarse, lo que se envió y cada evento que Diagnósticos puede enviar.
-Desactiva **Diagnósticos**, y no se registra ni se envía nada más.
-En un ordenador que gestiona tu organización, su administrador puede desactivar **Diagnósticos**: la fila muestra entonces **Desactivado** y de dónde viene la política en lugar del interruptor, y no se registra ni se envía nada.
+Infinitary no nos envía eventos de uso ni ningún identificador de instalación, y no hay ningún interruptor **Diagnósticos**.
+Tu teléfono tampoco envía ninguno.
+Claude Code y Codex, que Infinitary inicia para tu primer oficial y tu tripulación, se ejecutan con sus propios informes de uso desactivados.
 
 ## Los comentarios que envías {#feedback-you-send}
 
@@ -209,20 +186,9 @@ Consulta [Obtener ayuda](/es/get-help/#send-feedback-from-the-app).
 
 ## Una denuncia que envías desde tu teléfono {#a-report-you-send-from-your-phone}
 
-En un iPhone, iPad o teléfono Android, **Denunciar** le indica a Infinitary Labs que un modelo escribió algo ofensivo o dañino.
-Está en la barra superior de una tarjeta y en el menú que se abre al mantener presionada una respuesta de tu primer oficial.
-Antes de que presiones **Enviar denuncia**, el panel enumera exactamente lo que se envía:
-
-- el motivo que elijas: ofensivo o de odio, sexual, violento o peligroso, u otra cosa,
-- si era una tarjeta o una respuesta, y si lo escribió tu primer oficial o un tripulante,
-- el tipo de modelo que lo escribió, como Claude, o solo que era una conexión propia,
-- el tipo de tu teléfono y la versión de la app.
-
-Las palabras en sí, tu trabajo, tus nombres y el identificador de instalación nunca se envían.
-Tu computadora envía la denuncia una sola vez, de forma privada, con un identificador aleatorio creado solo para esa denuncia, diga lo que diga el interruptor **Diagnósticos**, ya que elegiste enviarla.
-En una computadora que gestiona tu organización, con Diagnósticos desactivado, no se envía nada, y el panel lo indica.
-Una denuncia enviada aparece en lo que se envió, en **Lo que saldría de esta computadora**.
-Para contar más, escribe `/feedback`.
+En un iPhone, iPad o teléfono Android, **Denunciar** está en la barra superior de una tarjeta y en el menú que se abre al mantener presionada una respuesta de tu primer oficial.
+No envía nada: el panel dice que tu computadora no tiene ninguna dirección a la que enviar denuncias.
+Para contarnos algo que escribió un modelo, escribe `/feedback`.
 
 ## Secretos {#secrets}
 

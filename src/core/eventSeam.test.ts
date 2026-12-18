@@ -23,11 +23,9 @@ function seam() {
   seedTask(tasks, { id: "task-1", title: "Fix the login page", status: "queued" });
   const emitted: FmEvent[] = [];
   const live: FmEvent[] = [];
-  const recorded: string[] = [];
   const built = createEventSeam({
     tasks,
     activity,
-    sharing: { record: (event) => void recorded.push(event.name) },
     crewLive: { apply: (event) => void live.push(event) },
     emit: (channel, payload) => {
       if (channel === "inf:event") emitted.push(payload as FmEvent);
@@ -39,7 +37,7 @@ function seam() {
       .timeline(taskId)
       .filter((event) => event.kind === "note")
       .map((event) => event.text);
-  return { ...built, activity, noted, emitted, live, recorded, lines };
+  return { ...built, activity, noted, emitted, live, lines };
 }
 
 const step = (text: string, run: { id: string; withdrawn?: boolean }): FmEvent => ({

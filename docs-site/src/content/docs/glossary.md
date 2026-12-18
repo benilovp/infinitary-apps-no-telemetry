@@ -113,12 +113,6 @@ A card that asks you to choose.
 It offers two or three choices, and the one its author recommends is the main button.
 See [Cards and decisions](/cards-and-decisions/#notes-and-decisions).
 
-### Diagnostics
-
-The one switch that sends anything to us: anonymous usage events, with no text you wrote, no names and no paths.
-It is in Settings → **General**, under **Sharing**.
-See [What leaves your computer](/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
-
 ## F
 
 ### First mate

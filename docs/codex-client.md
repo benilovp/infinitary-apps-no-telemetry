@@ -17,11 +17,12 @@ A missing CLI is refused in words that say to install Codex or use the reset on 
 Each use starts one app-server process and closes it after (`CodexAppServer` in `src/core/codex/appServer.ts`):
 
 ```
-codex app-server --listen stdio:// -c cli_auth_credentials_store="file"
+codex app-server --listen stdio:// -c cli_auth_credentials_store="file" -c analytics.enabled=false
 ```
 
 Its environment is the host's (`hostEnv`), with `CODEX_HOME` set to the account's own Codex home: a `codex` folder inside the account's store folder, made owner-only (`AccountVault.codexHome`).
 The file credential store keeps Codex's sign-in in that folder rather than the system's password store, so the account's folder holds it whole and removing the account removes it.
+`analytics.enabled=false` turns off Codex's own usage analytics for that process.
 It speaks JSON-RPC as one JSON object per line on standard input and output, without the `jsonrpc` member; Infinitary greets it with `initialize` (client `infinitary`, no experimental capability) and `initialized`.
 Nothing it reads or writes is logged, its own log lines are dropped, and no answer Infinitary reads carries a token.
 Each request has an answer deadline of one minute; the process ending, or a deadline passing, is an unknown outcome to the code that asked, never a refusal.

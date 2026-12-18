@@ -70,7 +70,7 @@ Its files, setting, usage history, deterministic outcome ledger and offline expo
 For a task on another computer, it locates this Mac's copied record and reads its dialect with `sessionDialectAt`, the same first-line reader the task's Activity uses.
 That computer's account is not registered on this Mac, so a missing account id never decides which parser reads the copy.
 
-No second JSONL, no extra SQLite table, no hosted backend, no Umami events that carry transcripts (telemetry stays coarse; D-12).
+No second JSONL, no extra SQLite table, no hosted backend, no usage events (D-12).
 
 ## Information architecture
 

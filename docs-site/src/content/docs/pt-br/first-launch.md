@@ -12,8 +12,6 @@ source:
     "854ccbe3edcaf9a2"
   "#if-your-first-mate-already-lives-on-another-computer":
     "d8878be2e3628b82"
-  "#the-diagnostics-notice":
-    "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
     "b46ed796cb1e9b44"
   "#your-first-crewmate":
@@ -151,14 +149,6 @@ Se o Infinitary estava fechado quando aquele computador adicionou este, ele abre
 Uma janela ao lado de um Infinitary que você mesmo iniciou pelo Terminal mantém o imediato dele e não oferece nenhum dos dois jeitos; encerre esse Infinitary primeiro para usá-los.
 Um PC com Windows mostra só **Colar o link dele** e **Entrar pelo endereço**.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).
-
-## O aviso de Diagnóstico {#the-diagnostics-notice}
-
-Um aviso abaixo da caixa de mensagem diz o que o Diagnóstico envia e que ele nunca inclui o que você digita.
-Ele aparece com ou sem uma assinatura conectada e fica até você respondê-lo.
-Escolha **OK** para mantê-lo ligado, ou **Desativar**.
-Você pode mudar isso depois em [Ajustes](/pt-br/settings/#general).
-Veja [O que sai do seu computador](/pt-br/what-leaves-your-computer/).
 
 ## O que recebe você após entrar {#what-greets-you-after-sign-in}
 

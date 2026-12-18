@@ -1,9 +1,4 @@
 import { CUSTOM_API_PROVIDER_PREFIX } from "@shared/customApi";
-import {
-  type DiagnosticEvent,
-  type OutputReportWriter,
-  reportProviderWord,
-} from "@shared/diagnostics";
 import * as m from "@shared/i18n/messages.generated";
 import type {
   OutputReportAnswer,
@@ -11,16 +6,9 @@ import type {
   OutputReportPreview,
   OutputReportRequest,
   OutputReportTarget,
+  OutputReportWriter,
 } from "@shared/outputReport";
 import { catalogEntry } from "@shared/providers";
-import type { SharingService } from "./sharingService";
-
-/**
- * A phone's report of a model's words (docs/sharing.md, "A report of a
- * model's words"): the typed facts the computer adds to the phone's reason
- * and kind - who wrote the words and the kind of model connection - and the
- * one send. Nothing here reads the words themselves.
- */
 
 /** The computer's records a report reads, each by id; none returns words. */
 export type OutputReportReads = {
@@ -40,20 +28,13 @@ export function newestProvider(
   return newest?.provider ?? null;
 }
 
-/** The provider word a report carries, from a provider id on record. */
-export function reportProvider(providerId: string | null): string {
-  if (providerId === null) return "unknown";
-  const entry = catalogEntry(providerId);
-  if (entry) return reportProviderWord(entry.id);
-  // A custom connection's own name can be anything a person typed, so only that it was custom goes.
-  return providerId.startsWith(CUSTOM_API_PROVIDER_PREFIX) ? "custom" : "unknown";
-}
-
 function sheetModel(providerId: string | null): OutputReportModel {
-  const word = reportProvider(providerId);
-  if (word === "custom" || word === "unknown") return { kind: word };
-  const entry = providerId === null ? undefined : catalogEntry(providerId);
-  return entry ? { kind: "named", name: entry.name } : { kind: "unknown" };
+  if (providerId === null) return { kind: "unknown" };
+  const entry = catalogEntry(providerId);
+  if (entry) return { kind: "named", name: entry.name };
+  return providerId.startsWith(CUSTOM_API_PROVIDER_PREFIX)
+    ? { kind: "custom" }
+    : { kind: "unknown" };
 }
 
 /** Who wrote the target and on which provider; a card the app wrote, or one never kept, is refused. */
@@ -75,35 +56,16 @@ function writerOf(
 }
 
 export class OutputReports {
-  constructor(
-    private readonly sharing: Pick<SharingService, "reportSends" | "sendReport">,
-    private readonly reads: OutputReportReads,
-  ) {}
+  constructor(private readonly reads: OutputReportReads) {}
 
   /** What the phone's sheet lists before Send. */
   preview(target: OutputReportTarget): OutputReportPreview {
     const { writer, providerId } = writerOf(target, this.reads);
-    return {
-      place: target.place,
-      writer,
-      model: sheetModel(providerId),
-      sends: this.sharing.reportSends(),
-    };
+    return { place: target.place, writer, model: sheetModel(providerId), sends: "nowhere" };
   }
 
-  /** The person pressed Send: the facts the preview listed, with the reason and the phone's kind, go once. */
-  async send(request: OutputReportRequest): Promise<OutputReportAnswer> {
-    const { writer, providerId } = writerOf(request.target, this.reads);
-    const event: Extract<DiagnosticEvent, { name: "output_reported" }> = {
-      name: "output_reported",
-      data: {
-        device: request.device,
-        reason: request.reason,
-        place: request.target.place,
-        writer,
-        provider: reportProvider(providerId),
-      },
-    };
-    return { outcome: await this.sharing.sendReport(event) };
+  send(request: OutputReportRequest): OutputReportAnswer {
+    writerOf(request.target, this.reads);
+    return { outcome: "nowhere" };
   }
 }

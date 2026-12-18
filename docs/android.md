@@ -653,7 +653,7 @@ While a summary is open the scene stands still, its brackets on the crewmate, an
 With more than one group on the scene each computer's name sits under its formation, Activity unknown under one out of reach, and a press on the name lists that computer's crew.
 A pinch, or a mouse wheel about the pointer, shows more of the scene and stops at the opening size; a right-click on the empty scene goes back to it, as 0 does, and Ctrl+Shift+C browses the crew from the keyboard, as Shift-Command-C does on the iPhone ("Keyboard").
 As on the iPhone, the first character a person sees after joining greets them, the scene a person's own presses uncover by emptying the stage fidgets once, and every shown character plays the emotes the computer's first mate plays.
-The level it settles at is kept in the app's preferences for the next start and handed to the computer's diagnostics where sharing is on (`docs/sharing.md`).
+The level it settles at is kept in the app's preferences for the next start, and the computer it is handed to drops it (`docs/sharing.md`, "A phone's events").
 
 The scene steps through four quality levels by measured frame time and heat, never by a list of phone models.
 A level changes softness and smoothness, never the crew's formation, paths or state colors.

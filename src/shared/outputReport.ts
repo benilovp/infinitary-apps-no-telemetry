@@ -1,17 +1,12 @@
 import { z } from "zod";
-import {
-  OUTPUT_REPORT_PLACES,
-  OUTPUT_REPORT_REASONS,
-  OUTPUT_REPORT_WRITERS,
-  PHONE_DEVICES,
-} from "./diagnostics";
+import { PHONE_DEVICES } from "./sharing";
 
-/**
- * A report of a model's words from a phone (docs/sharing.md, "A report of a
- * model's words"; contract change `output-report`): what the phone names,
- * what its Report sheet shows before Send, and how the send went. The words
- * themselves are never named here, so they cannot leave.
- */
+export const OUTPUT_REPORT_REASONS = ["offensive", "sexual", "violent", "other"] as const;
+
+export const OUTPUT_REPORT_PLACES = ["card", "reply"] as const;
+
+export const OUTPUT_REPORT_WRITERS = ["firstmate", "crewmate"] as const;
+export type OutputReportWriter = (typeof OUTPUT_REPORT_WRITERS)[number];
 
 /** What is reported: a card the first mate or a crewmate wrote, or the first mate's reply to a message. */
 export const outputReportTargetSchema = z.discriminatedUnion("place", [
@@ -32,11 +27,6 @@ export const outputReportModelSchema = z.discriminatedUnion("kind", [
 ]);
 export type OutputReportModel = z.infer<typeof outputReportModelSchema>;
 
-/**
- * Whether this computer can send a report now: yes; off, because an
- * organization's policy turned Diagnostics off here; or nowhere, because this
- * build has no address to send to (a source or development build).
- */
 export const OUTPUT_REPORT_SENDS = ["yes", "off", "nowhere"] as const;
 export type OutputReportSends = (typeof OUTPUT_REPORT_SENDS)[number];
 
@@ -56,11 +46,6 @@ export const outputReportRequestSchema = z.strictObject({
 });
 export type OutputReportRequest = z.infer<typeof outputReportRequestSchema>;
 
-/**
- * How the send went: sent once the address accepted it; failed when it did
- * not (offline, or the address down), and nothing is kept to try again;
- * off and nowhere as in `OUTPUT_REPORT_SENDS`.
- */
 export const OUTPUT_REPORT_OUTCOMES = ["sent", "failed", "off", "nowhere"] as const;
 export type OutputReportOutcome = (typeof OUTPUT_REPORT_OUTCOMES)[number];
 

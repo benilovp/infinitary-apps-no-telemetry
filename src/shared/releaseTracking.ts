@@ -49,7 +49,6 @@ export const starAskRecordSchema = z.object({
   shownAt: z.array(z.number()),
   /** When the person opened the project's page from a note; null until then. */
   openedAt: z.number().nullable(),
-  /** The last answer the person's github.com sign-in gave, and when it was read; null until one. */
   star: z.object({ starred: z.boolean(), readAt: z.number() }).nullable(),
 });
 export type StarAskRecord = z.infer<typeof starAskRecordSchema>;
@@ -64,8 +63,6 @@ export const X_PAGE_URL = "https://x.com/getinfinitary";
 export const STAR_ASKS_MAX = 3;
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const STAR_ASK_SPACING_MS = 30 * DAY_MS;
-/** At most one read of the star a day. */
-export const STAR_READ_EVERY_MS = DAY_MS;
 
 export const NO_STAR_ASK: StarAskRecord = { shownAt: [], openedAt: null, star: null };
 

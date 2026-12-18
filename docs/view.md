@@ -516,9 +516,9 @@ A first mate older than major 16 that does not list `every-view-asks` refuses wh
 A Settings section that needs an answer from it shows "Update Infinitary on Mac mini to do this from here." in place of its rows; Appearance, Keyboard and Automation work as ever, and Devices shows the same words under Leave.
 A card's button that opens Settings sends nothing and says the same, so the card stays on both computers; the first launch says it in place of its chips, and Switch Usage units and the allowance recheck refuse with those words.
 A first mate older than major 16 that lists `every-view-asks` but not `devices-from-a-view` refuses a view's devices and Knowledge (`devicesNeedUpdateThere`): Devices shows the same words under Leave in place of that computer's list, a card's Devices button says them and sends nothing, and no Knowledge panel shows.
-Once a window knows that version, nothing asks it the wider set on its own either: the diagnostics notice and the one-time sharing ask stay away, Automation's When choice lists no integration events, and a task browser's signed-in sites are not read.
+Once a window knows that version, nothing asks it the wider set on its own either: the one-time sharing ask stays away, Automation's When choice lists no integration events, and a task browser's signed-in sites are not read.
 A read a window makes as it first opens, before it knows that version, can still reach it, such as the home screen's sharing read, or Automation's list when Settings is opened that early.
-A first mate with its own window refuses that read quietly; one started by a command answers it under its old rule, so the diagnostics notice can appear there.
+A first mate with its own window refuses that read quietly; one started by a command answers it under its old rule.
 
 ### What the cards there read
 

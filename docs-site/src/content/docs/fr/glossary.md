@@ -44,8 +44,6 @@ source:
     "ebc0a774ae62ad58"
   "#decision":
     "f7746dafcb680bde"
-  "#diagnostics":
-    "022a8fd60e082aaf"
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
@@ -253,12 +251,6 @@ Voir [Tâches et équipiers](/fr/tasks-and-crewmates/).
 Une carte qui vous demande de choisir.
 Elle propose deux ou trois choix, et celui que recommande son auteur est le bouton principal.
 Voir [Cartes et décisions](/fr/cards-and-decisions/#notes-and-decisions).
-
-### Diagnostics {#diagnostics}
-
-Le seul interrupteur qui nous envoie quoi que ce soit : des événements d’utilisation anonymes, sans aucun texte que vous avez écrit, sans noms et sans chemins.
-Il se trouve dans Réglages → **Général**, sous **Partage**.
-Voir [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 
 ## F {#f}
 

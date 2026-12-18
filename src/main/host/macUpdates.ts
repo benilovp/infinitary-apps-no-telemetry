@@ -2,7 +2,6 @@ import { constants } from "node:fs";
 import { access, rm } from "node:fs/promises";
 import { release } from "node:os";
 import { dirname, join } from "node:path";
-import { ACTIVE_MARK_HEADER } from "@core/update/activeMark";
 import { MacUpdateNotStaged } from "@core/update/macUpdateFailures";
 import {
   type MacUpdateDriver,
@@ -24,13 +23,6 @@ import type {
 import type { ProviderRuntimeOptions } from "electron-updater/out/providers/Provider";
 import { readMacInstallation } from "./macInstallation";
 
-/**
- * Where electron-updater keeps a random per-install ID, in the data folder, to place a copy in a
- * staged rollout. Unpatched, it also sends that ID with every feed read. The one identifier that
- * leaves for us is Diagnostics' install ID (docs/sharing.md), so our patch of the library
- * (patches/electron-updater@6.8.9.patch) sends none, every copy takes every release, and an
- * earlier version's file is removed (docs/alpha.md, "Update channels").
- */
 export const UPDATER_ID_FILE = ".updaterId";
 
 /** The release feed the library reads a channel from. */
@@ -112,16 +104,14 @@ export function createMacUpdateDriver(prepareRestart: () => Promise<void>): MacU
   }
   return {
     installation: readMacInstallation(),
-    check: (channel, mark) =>
+    check: (channel) =>
       serial(async () => {
         const current = await engine();
         current.channel = channel === "stable" ? "latest" : "alpha";
         current.allowPrerelease = channel === "alpha";
         // The library's channel setter enables downgrades. Always turn them off afterward.
         current.allowDowngrade = false;
-        // The active mark rides this feed read alone: the library hands its request headers to
-        // every request, and a download must never carry it (src/core/update/activeMark.ts).
-        current.requestHeaders = mark ? { [ACTIVE_MARK_HEADER]: mark.value } : null;
+        current.requestHeaders = null;
         try {
           checked = await current.checkForUpdates();
         } catch (error) {
@@ -132,11 +122,7 @@ export function createMacUpdateDriver(prepareRestart: () => Promise<void>): MacU
           // A failed read keeps the offer it last found, which the library keeps too, so
           // Update and restart can still download that version (docs/alpha.md "Update channels").
           throw error;
-        } finally {
-          current.requestHeaders = null;
         }
-        // A result means the library read the feed; an inactive library answers null and reads nothing.
-        if (checked) mark?.answered();
         return checked
           ? {
               version: checked.updateInfo.version,

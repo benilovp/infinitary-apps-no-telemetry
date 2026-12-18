@@ -28,15 +28,6 @@ fail() {
 EXECUTABLE="$APP_DIR/Contents/MacOS/$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP_DIR/Contents/Info.plist")"
 FAKE_HOME="$(cd "$(mktemp -d "${TMPDIR:-/tmp}/infinitary-user-data-check.XXXXXX")" && pwd -P)"
 APP_SUPPORT="$FAKE_HOME/Library/Application Support"
-# A fresh data folder has not checked for updates today, so its first check
-# would carry the active mark and count this check as a computer using
-# Infinitary (docs/sharing.md, "The update check's active mark"): mark today
-# already. Only the expected folder is seeded; the check reads which folder
-# opened a database, which this file does not create.
-mkdir -p "$APP_SUPPORT/$EXPECTED_FOLDER"
-printf '{"schemaVersion":1,"day":"%s","month":"%s"}' \
-  "$(TZ=America/Los_Angeles date +%Y-%m-%d)" "$(TZ=America/Los_Angeles date +%Y-%m)" \
-  >"$APP_SUPPORT/$EXPECTED_FOLDER/active-mark.json"
 
 # The app starts in a process group of its own (job control on for its
 # start alone), so its Chromium helpers and the children its core spawns can

@@ -55,7 +55,7 @@ describe("whether a combined batch runs the Windows installer check", () => {
       [
         "packaging/alpha-notice.txt",
         "release-notes/changes/company-diagnostics-address.json",
-        "src/core/telemetry.ts",
+        "src/core/sharing/sharingService.ts",
         "tests/release-contract.test.ts",
       ],
     ],

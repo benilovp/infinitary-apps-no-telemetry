@@ -1,9 +1,9 @@
 ---
 source:
   start:
-    "996347c04e756ac3"
+    "7f9abd6876ccbf3b"
   "#what-you-can-turn-off":
-    "4bb3c12c24754c83"
+    "39706b0b6e40d907"
   "#allow-only-some-kinds-of-remote-connection":
     "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "df6635a9fe5bc014"
+    "49a57a099d7c8211"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -73,7 +73,7 @@ source:
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
 title: 在你的組織中管理 Infinitary
-description: 給管理員看的。透過 Mac 設定描述檔、Windows 群組原則或原則檔案，在你管理的電腦上關閉船員的瀏覽器、遠端存取、診斷，以及個人自己的用量回報，限制船員的瀏覽器開啟的網站和登入的帳號，在其他裝置操作某台電腦之前先取得許可，限制船員自行處理的範圍，在船員的每項操作之前執行你自己的 Hook，限制船員連線的 MCP 伺服器、讀取的技能以及作業手冊和面板的來源，並把用量、錯誤和稽核日誌傳送到你自己的收集器。
+description: 給管理員看的。透過 Mac 設定描述檔、Windows 群組原則或原則檔案，在你管理的電腦上關閉船員的瀏覽器、遠端存取，以及個人自己的用量回報，限制船員的瀏覽器開啟的網站和登入的帳號，在其他裝置操作某台電腦之前先取得許可，限制船員自行處理的範圍，在船員的每項操作之前執行你自己的 Hook，限制船員連線的 MCP 伺服器、讀取的技能以及作業手冊和面板的來源，並把用量、錯誤和稽核日誌傳送到你自己的收集器。
 ---
 
 這一頁寫給執行 Infinitary 的電腦的管理員。
@@ -88,13 +88,13 @@ description: 給管理員看的。透過 Mac 設定描述檔、Windows 群組原
 | --- | --- |
 | `disableBrowser` | 船員的瀏覽器。任何任務都不會在自己的瀏覽器裡開啟網頁，任務也沒有 **瀏覽器** 分頁。已經開啟的瀏覽器會關閉。 |
 | `disableRemoteAccess` | 和其他裝置之間的所有連線。手機、平板和其他電腦都無法配對或連線，內建的 Tailscale、透過 SSH 的連線、保存在另一台電腦上的大副副本和手機通知都會停止。只有受管理的電腦自己的視窗和命令列能連到它的大副。 |
-| `disableDiagnostics` | 診斷。Infinitary 不會保留或傳送來自受管理的電腦或與它配對的手機的診斷，並會忘記它的安裝 ID 和等待傳送的事件。 |
+| `disableDiagnostics` | 無。Infinitary 沒有診斷；它仍會讀取這個鍵，並在設定中列出它。 |
 | `disableCardSharing` | 以連結分享卡片。沒有卡片會提供 **分享**，開啟中的連結仍列在設定中，可以複製或結束。 |
 | `disableUsageConnection` | 個人自己的用量回報。無法在設定中新增或編輯回報連線，已儲存的連線不再傳送任何內容，但仍提供 **移除**。Claude Code 受管理設定中的公司回報設定不屬於這種連線，會繼續回報。 |
 
 每台電腦讀取自己的原則。
 任務在這個人的另一台電腦上執行時，會遵循兩台電腦的原則中較嚴格的那一個，所以大副所在電腦上的原則，對它送到別處的工作同樣有效。
-診斷、用量回報連線和分享的卡片只從大副所在的電腦傳送，所以 `disableDiagnostics`、`disableUsageConnection` 和 `disableCardSharing` 在那台電腦上生效。
+用量回報連線和分享的卡片只從大副所在的電腦傳送，所以 `disableUsageConnection` 和 `disableCardSharing` 在那台電腦上生效。
 
 不認識某個鍵的 Infinitary 版本會在設定中列出它，但不會因它關閉任何東西。
 
@@ -518,7 +518,6 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
   這個人的 iPhone 或 iPad 會把受管理的電腦顯示為連絡不上。
 - 只允許部分類型的遠端連線時，設定 → **裝置** 會列出你的組織允許的類型，而且只提供新增這些類型。
   已配對電腦的類型被排除時，它的 **可以控制你的大副** 或 **可以接工作** 開關會顯示為關閉，並註明原因是你的組織。
-- 診斷關閉後，它在設定 → **一般** 中的那一列會顯示 **關閉** 以及設定它的位置，取代開關。
 - 用量回報關閉後，它在設定 → **智慧等級** 中的那一列同樣顯示 **關閉**，對已儲存的連線只提供 **移除**。
 - 需要許可時，它的那一列會寫明這條規則，並列出每個仍然有效的許可，旁邊有 **結束全部許可**。
 - 核准模式受到限制後，設定 → **一般** 中的 **船員操作** 會列出每種模式，但只讓這個人選擇允許的模式；如果所選模式不被允許，它會說明船員依照哪種模式執行。

@@ -44,8 +44,6 @@ source:
     "ebc0a774ae62ad58"
   "#decision":
     "f7746dafcb680bde"
-  "#diagnostics":
-    "022a8fd60e082aaf"
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
@@ -253,12 +251,6 @@ Siehe [Aufgaben und Crewmitglieder](/de/tasks-and-crewmates/).
 Eine Karte, die dich etwas wählen lässt.
 Sie bietet zwei oder drei Möglichkeiten, und die, die ihr Verfasser empfiehlt, ist die Hauptschaltfläche.
 Siehe [Karten und Entscheidungen](/de/cards-and-decisions/#notes-and-decisions).
-
-### Diagnose {#diagnostics}
-
-Der eine Schalter, der überhaupt etwas an uns sendet: anonyme Nutzungsereignisse, ohne Text, den du geschrieben hast, ohne Namen und ohne Pfade.
-Er steht in den Einstellungen → **Allgemein** unter **Teilen**.
-Siehe [Was deinen Computer verlässt](/de/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 
 ## F {#f}
 

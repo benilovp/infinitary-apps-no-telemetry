@@ -44,7 +44,7 @@ test("Administrator policy: read-only rows on a managed computer, the strictest 
 
     await test.step("a computer with no source shows no organization section", async () => {
       // The section waits on the read; Sharing below it is drawn by then.
-      await expect(settingRow(page, "diagnostics")).toBeVisible();
+      await expect(page.locator("[data-sharing-privacy]")).toBeVisible();
       await expect(section(page)).toHaveCount(0);
       expect(await page.evaluate(() => window.infinitary.policy.get())).toEqual({
         sources: [],

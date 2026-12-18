@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "no-usage-events",
+      "kind": "removal",
+      "title": "Infinitary sends no usage events",
+      "body": "Diagnostics is gone: Infinitary sends no usage events and no install ID, and the first-launch notice and the Settings switch are gone with it. The update check no longer says whether it is the first of the day or month, Infinitary no longer asks GitHub whether you starred it, and Report on a phone sends nothing. Claude Code and Codex run with their own usage reporting turned off.",
+      "area": "settings",
+      "noPicture": "This removes the Diagnostics notice and its Settings row; nothing new appears in their place.",
+      "docsSite": [
+        "what-leaves-your-computer",
+        "first-launch",
+        "glossary",
+        "settings",
+        "manage-in-your-organization"
+      ],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

@@ -12,8 +12,6 @@ source:
     "854ccbe3edcaf9a2"
   "#if-your-first-mate-already-lives-on-another-computer":
     "d8878be2e3628b82"
-  "#the-diagnostics-notice":
-    "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
     "b46ed796cb1e9b44"
   "#your-first-crewmate":
@@ -151,14 +149,6 @@ Nếu Infinitary đang đóng khi máy tính đó thêm máy này, ứng dụng 
 Một cửa sổ bên cạnh một Infinitary bạn tự khởi chạy từ Terminal sẽ giữ thuyền phó của Infinitary đó và không đưa ra cách nào trong hai cách trên; hãy dừng Infinitary đó trước để dùng chúng.
 Một máy tính Windows chỉ hiển thị **Dán liên kết** và **Tham gia bằng địa chỉ**.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
-
-## Thông báo về Chẩn đoán {#the-diagnostics-notice}
-
-Một thông báo dưới ô tin nhắn cho biết Chẩn đoán gửi những gì và không bao giờ gồm những gì bạn nhập.
-Thông báo hiển thị dù gói đăng ký đã được kết nối hay chưa, và ở lại cho đến khi bạn trả lời.
-Chọn **OK** để giữ Chẩn đoán bật, hoặc **Tắt**.
-Bạn có thể đổi lại sau trong [Cài đặt](/vi/settings/#general).
-Xem [Những gì rời khỏi máy tính của bạn](/vi/what-leaves-your-computer/).
 
 ## Những gì chào đón bạn sau khi đăng nhập {#what-greets-you-after-sign-in}
 

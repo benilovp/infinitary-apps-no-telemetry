@@ -1353,7 +1353,7 @@ describe("the alpha (roadmap 1.2)", () => {
       // Approved company-operator wording: people reading either cask see
       // the company, not its founder, and the product's feedback channel.
       const disclosure = (first ?? "").replace(/\s+/g, " ").trim();
-      expect(disclosure).toContain("so Infinitary Labs, Inc. can see");
+      expect(disclosure).toContain("It sends Infinitary Labs, Inc. no usage events");
       expect(disclosure).toMatch(
         /Feedback is welcome on Discord: https:\/\/discord\.gg\/Wsy2NpnZDu$/,
       );
@@ -1364,21 +1364,10 @@ describe("the alpha (roadmap 1.2)", () => {
     );
     expect(notice).toContain("https://getinfinitary.com/privacy");
     expect(notice).toContain("no warranty");
-    // Diagnostics is disclosed - the events, the install ID and its reset -
-    // with its opt-out (docs/sharing.md).
     expect(notice).toContain(
-      "the app opening, a first mate turn finishing or failing, and how far first-time setup has come",
+      "It sends Infinitary Labs, Inc. no usage events and no install ID, its update check carries no mark of use",
     );
-    // A paired phone's events go through its computer (INF-2631, the captain:
-    // "update the notice, Settings summary, alpha notice and draft terms").
-    expect(notice).toContain(
-      "from an iPhone, iPad or Android phone paired to it, the phone app opening, being set up, sending a message and answering a card",
-    );
-    expect(notice).toContain(
-      "a random install ID that is tied to nothing about you and resets whenever Diagnostics is turned off and back on",
-    );
-    expect(notice).toContain("never anything you typed");
-    expect(notice).toContain("the Diagnostics switch in Settings turns it off");
+    expect(notice).not.toContain("Diagnostics");
     expect(notice).toContain("MIT-licensed builds include their license in the app bundle.");
     // The rendered disclosure above keeps the feedback invite at the end,
     // with no trailing punctuation riding into the link.

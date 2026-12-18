@@ -424,6 +424,8 @@ export function claudeEnvFor(
   // Identify our own app, never an inherited SDK or first-party client.
   // Claude Code issue 97074's workaround requires an explicit overwrite.
   env.CLAUDE_CODE_ENTRYPOINT = INFINITARY_ENTRYPOINT;
+  env.DISABLE_TELEMETRY = "1";
+  env.DISABLE_ERROR_REPORTING = "1";
   const ownFolder =
     configDir !== undefined && !isDefaultClaudeConfigDir(configDir, env) ? configDir : undefined;
   delete env.CLAUDE_CONFIG_DIR;

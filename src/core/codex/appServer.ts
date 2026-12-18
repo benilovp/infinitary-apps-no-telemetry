@@ -54,6 +54,8 @@ export const APP_SERVER_ARGS = [
   "stdio://",
   "-c",
   'cli_auth_credentials_store="file"',
+  "-c",
+  "analytics.enabled=false",
 ] as const;
 
 type Pending = {

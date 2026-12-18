@@ -1,6 +1,6 @@
 ---
 title: What leaves your computer
-description: What Infinitary sends, where it goes, and the one switch that sends anything to us.
+description: What Infinitary sends and where it goes.
 ---
 
 Infinitary runs on your computer, through the subscriptions you already have.
@@ -118,9 +118,7 @@ Administrators set it up as [Manage Infinitary in your organization](/manage-in-
 ## Update checks
 
 Infinitary checks for a newer version every few hours, from the place its releases are published.
-That check sends no content of yours and no ID.
-The first check each day, and the first each month, also says that it is the first, so Infinitary Labs can count how many computers use Infinitary.
-This happens whatever the **Diagnostics** switch says, and a copy installed with Homebrew does not send it.
+That check sends no content of yours, no ID and nothing about how often you use Infinitary.
 It downloads a new version only when you choose to update.
 You can also press **Check for updates** yourself.
 See [Update and remove Infinitary](/update-and-remove/).
@@ -130,32 +128,11 @@ See [Update and remove Infinitary](/update-and-remove/).
 Dictation turns your voice into words on your computer.
 The first time you use it, it asks before a one-time download of its speech model.
 
-## Diagnostics, the one switch that sends to us
+## No usage events
 
-Settings → **General** → **Sharing** has the **Diagnostics** switch.
-It is the only switch that sends anything to us; without it, only the update check's first-of-the-day and first-of-the-month note above, which **Sharing** also describes, a card menu's question whether card links are open (above), and a report you send from your phone (below) reach us.
-It is on unless you turn it off, and nothing in the app depends on it.
-
-On your first launch, a notice under the message box says what it sends, with **Turn off** and **OK**.
-Nothing is sent until you answer.
-
-Diagnostics sends anonymous usage events:
-
-- the app opening,
-- your first mate finishing or failing a turn, with only the kind of failure,
-- how far first-time setup has come,
-- and, from an iPhone, iPad or Android phone you added, the app opening, being set up, a message sent and a card answered.
-
-An Android phone also sends the quality level its crew scene settled at: full, light or lean.
-Each event carries the app version and a random install ID.
-The ID is tied to nothing about you or your computer, and is replaced whenever Diagnostics is turned off and back on.
-No text you wrote, no names and no paths are sent: never a conversation, code or a card.
-Your phone sends nothing itself; your computer sends its events under the same switch.
-
-To see exactly what would go, open **What would leave this computer** under **Sharing**.
-It shows the install ID, what waits to be sent, what was sent, and every event Diagnostics can send.
-Turn **Diagnostics** off, and nothing more is recorded or sent.
-On a computer your organization manages, its administrator can turn Diagnostics off: the row then reads **Off** with where the policy comes from in place of the switch, and nothing is recorded or sent.
+Infinitary sends us no usage events and no install ID, and there is no **Diagnostics** switch.
+Your phone sends none either.
+Claude Code and Codex, which Infinitary starts for your first mate and crew, run with their own usage reporting turned off.
 
 ## Feedback you send
 
@@ -172,20 +149,9 @@ See [Get help](/get-help/#send-feedback-from-the-app).
 
 ## A report you send from your phone
 
-On an iPhone, iPad or Android phone, **Report** tells Infinitary Labs that a model wrote something offensive or harmful.
-It sits in a card's top bar, and in the menu a long press on your first mate's reply opens.
-Before you press **Send report**, the sheet lists exactly what goes:
-
-- the reason you pick: offensive or hateful, sexual, violent or dangerous, or something else,
-- whether it was a card or a reply, and whether your first mate or a crewmate wrote it,
-- the kind of model that wrote it, such as Claude, or only that it was a custom connection,
-- your phone's kind and the app's version.
-
-The words themselves, your work, your names and the install ID never go.
-Your computer sends the report once, privately, under a random ID made for that report alone, whatever the **Diagnostics** switch says, since you chose to send it.
-On a computer your organization manages with Diagnostics turned off, nothing is sent, and the sheet says so.
-A sent report shows under what was sent in **What would leave this computer**.
-To tell us more, type `/feedback`.
+On an iPhone, iPad or Android phone, **Report** sits in a card's top bar, and in the menu a long press on your first mate's reply opens.
+It sends nothing: the sheet says your computer has no address to send reports to.
+To tell us about something a model wrote, type `/feedback`.
 
 ## Secrets
 

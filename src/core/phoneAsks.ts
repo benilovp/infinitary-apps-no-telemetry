@@ -5,16 +5,7 @@ import type { PhonePushAnswer } from "@shared/phonePush";
 import type { DevicePairing } from "./devices/pairing";
 import type { CoreActor } from "./dispatcher";
 import type { OutputReports } from "./sharing/outputReport";
-import type { PhoneDiagnosticEvent, SharingService } from "./sharing/sharingService";
 
-/**
- * A paired phone's own word, which only that phone hands, named by the
- * connection: its usage events (docs/sharing.md, "A phone's events"),
- * where its cards are pushed (docs/phone-push.md), its own Tailscale
- * (docs/devices.md, "Who is on Tailscale") and a report of a model's words
- * (docs/sharing.md, "A report of a model's words"). The computer's window,
- * the local door and a Mac are refused.
- */
 export const PHONE_ASKS = {
   "inf:settings:sharing:phone": () => "A phone's usage event is handed only by a paired phone.",
   "inf:devices:push": () => "Where a phone's cards are pushed is handed only by that paired phone.",
@@ -37,7 +28,6 @@ export function phoneOnly(channel: PhoneAsk): () => never {
 
 export async function answerPhoneAsk(
   services: {
-    sharing: Pick<SharingService, "recordPhone">;
     devices: Pick<DevicePairing, "setPush" | "setPhoneTailscale">;
     reports: Pick<OutputReports, "preview" | "send">;
   },
@@ -65,13 +55,6 @@ export async function answerPhoneAsk(
     services.devices.setPhoneTailscale(actor.view, report);
     return { ok: true };
   }
-  // A phone's usage event goes under that phone's own install ID.
-  const [event] = parseInvokeRequest("inf:settings:sharing:phone", rawArgs);
-  services.sharing.recordPhone(
-    actor.view,
-    { name: event.name, data: event.data } as PhoneDiagnosticEvent,
-    event.version,
-    event.at,
-  );
+  parseInvokeRequest("inf:settings:sharing:phone", rawArgs);
   return null;
 }

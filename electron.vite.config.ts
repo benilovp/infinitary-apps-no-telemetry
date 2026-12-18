@@ -42,19 +42,7 @@ function cspMetaPlugin(): Plugin {
 
 export default defineConfig({
   main: {
-    // Bake the Umami telemetry target into the packaged main bundle (decision
-    // D-12). CI release builds set INFINITARY_UMAMI_HOST /
-    // INFINITARY_UMAMI_WEBSITE_ID (repository variables, not secrets; the
-    // older FM3000_ names still read); when unset these resolve to "" so
-    // telemetry stays a no-op. Each key is the exact expression
-    // src/core/telemetry.ts reads, which is all a define replaces.
     define: {
-      "process.env.INFINITARY_BUILD_UMAMI_HOST": JSON.stringify(
-        process.env.INFINITARY_UMAMI_HOST || process.env.FM3000_UMAMI_HOST || "",
-      ),
-      "process.env.INFINITARY_BUILD_UMAMI_WEBSITE_ID": JSON.stringify(
-        process.env.INFINITARY_UMAMI_WEBSITE_ID || process.env.FM3000_UMAMI_WEBSITE_ID || "",
-      ),
       // The contract revisions, listed once: the packaged app has no source
       // folder to count (src/core/prompts/contractVersion.ts).
       __FM_CONTRACT_REVISIONS__: JSON.stringify(

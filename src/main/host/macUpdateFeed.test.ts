@@ -7,7 +7,6 @@ import { join } from "node:path";
 import * as electron from "electron";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { ACTIVE_MARK_HEADER } from "../../core/update/activeMark";
 import { releaseSource } from "../../core/update/releaseSource";
 import { createMacUpdateDriver } from "./macUpdates";
 
@@ -215,23 +214,16 @@ describe("the Mac update check's feed read", () => {
   });
 });
 
-// INF-4956's approved plan, piece 3: the active mark rides the feed read it was
-// handed, and the library's later requests, such as the download, never carry it.
-describe("the Mac update check's active mark", () => {
-  const mark = (value: "day" | "day, month") => ({ value, answered: vi.fn() });
-  const header = ACTIVE_MARK_HEADER.toLowerCase();
-
-  it("rides the feed read alone, and is spent once the feed answered", async () => {
+describe("the Mac update check carries no mark of use", () => {
+  it("sends no Infinitary-Active header on the feed read or the download", async () => {
     packagedCopy();
     // The library compares the feed's lowest macOS against this system's own kernel version,
     // which no stand-in reaches: off a Mac it would refuse the download before any request.
     const { minimumSystemVersion: _onMacOnly, ...anySystem } = FEED;
     feed.body = JSON.stringify(anySystem);
     const driver = createMacUpdateDriver(async () => {});
-    const first = mark("day, month");
-    const offer = await driver.check("alpha", first);
+    const offer = await driver.check("alpha");
     expect(offer).toMatchObject({ version: FEED.version });
-    expect(first.answered).toHaveBeenCalledTimes(1);
     // The download fails its checksum against this loopback file; its request is what counts here.
     await driver
       .download(offer ?? { version: "", releaseUrl: "" }, () => {}, new AbortController().signal)
@@ -239,19 +231,7 @@ describe("the Mac update check's active mark", () => {
     expect(feed.asked[1]).toContain("/releases/");
     await driver.check("alpha");
     expect(feed.received.length).toBeGreaterThanOrEqual(3);
-    expect(feed.received.map((headers) => headers[header] ?? null)).toEqual([
-      "day, month",
-      ...feed.received.slice(1).map(() => null),
-    ]);
-  });
-
-  it("keeps the mark when the channel's feed is missing", async () => {
-    feed.status = 404;
-    const driver = createMacUpdateDriver(async () => {});
-    const unspent = mark("day");
-    expect(await driver.check("alpha", unspent)).toBeNull();
-    expect(feed.received.map((headers) => headers[header])).toEqual(["day"]);
-    expect(unspent.answered).not.toHaveBeenCalled();
+    expect(feed.received.filter((headers) => "infinitary-active" in headers)).toEqual([]);
   });
 });
 

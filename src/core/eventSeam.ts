@@ -1,7 +1,6 @@
 import type { FmEvent } from "@shared/events";
 import { feedLineFrom, feedRunOf } from "@shared/feed";
 import type { CoreEventSink } from "./events";
-import { crewMilestoneFor, type SharingService } from "./sharing/sharingService";
 import type { ActivityStore } from "./storage/activityStore";
 import type { CrewLiveText } from "./tasks/crewTranscript";
 import type { TaskService } from "./tasks/taskService";
@@ -38,12 +37,11 @@ export type EventSeam = {
 export function createEventSeam(options: {
   tasks: Pick<TaskService, "get" | "note">;
   activity: Pick<ActivityStore, "record" | "rewrite" | "withdraw">;
-  sharing: Pick<SharingService, "record">;
   /** What each crewmate is writing now, for its Crewmate tab. */
   crewLive: Pick<CrewLiveText, "apply">;
   emit: CoreEventSink;
 }): EventSeam {
-  const { tasks, activity, sharing, crewLive, emit } = options;
+  const { tasks, activity, crewLive, emit } = options;
   let observeEvent: (event: FmEvent) => void = () => {};
   let hearPresentation: (event: FmEvent) => void = () => {};
   let crewmateStarted: (taskId: string) => void = () => {};
@@ -84,9 +82,6 @@ export function createEventSeam(options: {
       const row = event.type === "task_event" ? null : activity.record(line);
       runLine = run && row !== null ? { id: run.id, row } : null;
     }
-    // The crew half of the first-run funnel (docs/sharing.md): kept once each.
-    const milestone = crewMilestoneFor(event);
-    if (milestone) sharing.record(milestone);
     observeEvent(event);
     hearUsageReport(event);
     crewLive.apply(event);

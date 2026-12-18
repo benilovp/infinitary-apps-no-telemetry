@@ -4,12 +4,6 @@ import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import { recordStarPageOpened, type StarAskFacts, starAskDue } from "./starAsk";
 
-/**
- * The star ask's rules, as the captain chose them on INF-6429: after three
- * finished tasks, at most three times, 30 or more days apart, and never
- * again once the github.com sign-in shows a star or the page was opened.
- */
-
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = Date.UTC(2026, 10, 23, 18);
 
@@ -17,7 +11,6 @@ const due = (facts: Partial<Omit<StarAskFacts, "ask">> & { ask?: Partial<StarAsk
   starAskDue({
     listsChanges: true,
     thirdCrewmateDoneAt: NOW - 10 * DAY,
-    githubSignedIn: false,
     now: NOW,
     ...facts,
     ask: { shownAt: [], openedAt: null, star: null, ...facts.ask },
@@ -47,11 +40,8 @@ describe("whether a note carries the ask", () => {
     expect(due({ ask: { openedAt: NOW - 40 * DAY } })).toBe(false);
   });
 
-  it("with a GitHub sign-in, waits for the sign-in's answer and follows it", () => {
-    expect(due({ githubSignedIn: true })).toBe(false);
-    expect(due({ githubSignedIn: true, ask: { star: { starred: false, readAt: NOW } } })).toBe(
-      true,
-    );
+  it("waits for no star answer", () => {
+    expect(due({ ask: { star: { starred: false, readAt: NOW } } })).toBe(true);
   });
 });
 

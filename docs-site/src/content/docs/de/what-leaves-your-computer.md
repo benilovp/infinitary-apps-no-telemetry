@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "9562339faafa13f8"
+    "e86f090ab28c7468"
   "#your-work-goes-to-the-provider-you-chose":
     "d55dc74bf411fb34"
   "#web-searches-your-crew-makes":
@@ -25,19 +25,19 @@ source:
   "#your-organizations-policy-address":
     "7ce905f7ff0efbf8"
   "#update-checks":
-    "dc02838934dd39d1"
+    "abda40aac9730328"
   "#dictation":
     "50cb335e9e7c664b"
-  "#diagnostics-the-one-switch-that-sends-to-us":
-    "485c88a310d6adaf"
+  "#no-usage-events":
+    "fa3b00f9f4bf95a2"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
-    "8b92bca7ddb2db0f"
+    "f0e7faaa1a50abe1"
   "#secrets":
     "26a4b6c8e6cbe564"
 title: Was deinen Computer verlässt
-description: Was Infinitary sendet, wohin es geht und der eine Schalter, der überhaupt etwas an uns sendet.
+description: Was Infinitary sendet und wohin es geht.
 ---
 
 Infinitary läuft auf deinem Computer, über die Abos, die du schon hast.
@@ -155,9 +155,7 @@ Administratoren richten sie so ein, wie [Infinitary in deiner Organisation verwa
 ## Suche nach Updates {#update-checks}
 
 Infinitary sucht alle paar Stunden nach einer neueren Version, an der Stelle, an der seine Versionen veröffentlicht werden.
-Diese Suche sendet keinen Inhalt von dir und keine ID.
-Die erste Suche jedes Tages und die erste jedes Monats sagt außerdem, dass sie die erste ist, damit Infinitary Labs zählen kann, wie viele Computer Infinitary nutzen.
-Das geschieht, was auch immer der Schalter **Diagnose** sagt, und eine mit Homebrew installierte Kopie sendet es nicht.
+Diese Suche sendet keinen Inhalt von dir, keine ID und nichts darüber, wie oft du Infinitary nutzt.
 Eine neue Version lädt es nur herunter, wenn du dich zum Aktualisieren entscheidest.
 Du kannst auch selbst **Nach Updates suchen** drücken.
 Siehe [Infinitary aktualisieren und entfernen](/de/update-and-remove/).
@@ -167,32 +165,11 @@ Siehe [Infinitary aktualisieren und entfernen](/de/update-and-remove/).
 Das Diktat verwandelt deine Stimme auf deinem Computer in Worte.
 Bei der ersten Nutzung fragt es, bevor es einmalig sein Sprachmodell herunterlädt.
 
-## Diagnose, der eine Schalter, der etwas an uns sendet {#diagnostics-the-one-switch-that-sends-to-us}
+## Keine Nutzungsereignisse {#no-usage-events}
 
-Einstellungen → **Allgemein** → **Teilen** hat den Schalter **Diagnose**.
-Er ist der einzige Schalter, der etwas an uns sendet; ohne ihn erreichen uns nur der Hinweis zum ersten Tag und ersten Monat bei der Suche nach Updates oben, den **Teilen** ebenfalls beschreibt, die Frage des Kartenmenüs, ob Kartenlinks offen sind (siehe oben), und eine Meldung, die du von deinem Telefon sendest (siehe unten).
-Er ist eingeschaltet, solange du ihn nicht ausschaltest, und nichts in der App hängt von ihm ab.
-
-Beim ersten Start sagt ein Hinweis unter dem Nachrichtenfeld, was er sendet, mit **Ausschalten** und **OK**.
-Nichts wird gesendet, bevor du antwortest.
-
-Die Diagnose sendet anonyme Nutzungsereignisse:
-
-- dass die App geöffnet wurde,
-- dass dein erster Offizier einen Zug beendet hat oder daran gescheitert ist, mit nur der Art des Fehlers,
-- wie weit die Ersteinrichtung gekommen ist,
-- und von einem iPhone, iPad oder Android-Telefon, das du hinzugefügt hast, dass die App geöffnet wurde, dass sie eingerichtet wurde, dass eine Nachricht gesendet und eine Karte beantwortet wurde.
-
-Ein Android-Telefon sendet außerdem die Qualitätsstufe, auf der sich die Crew-Szene eingependelt hat: voll, leicht oder sparsam.
-Jedes Ereignis trägt die App-Version und eine zufällige Installations-ID.
-Die ID ist mit nichts über dich oder deinen Computer verbunden und wird ersetzt, sobald die Diagnose aus- und wieder eingeschaltet wird.
-Es werden keine Texte von dir, keine Namen und keine Pfade gesendet: nie eine Unterhaltung, Code oder eine Karte.
-Dein Telefon sendet selbst nichts; dein Computer sendet seine Ereignisse unter demselben Schalter.
-
-Um genau zu sehen, was gehen würde, öffne unter **Teilen** den Eintrag **Was dieser Computer verlassen würde**.
-Er zeigt die Installations-ID, was auf das Senden wartet, was gesendet wurde und jedes Ereignis, das die Diagnose senden kann.
-Schalte **Diagnose** aus, und nichts wird mehr aufgezeichnet oder gesendet.
-Auf einem Computer, den deine Organisation verwaltet, kann ihr Administrator **Diagnose** ausschalten: Die Zeile zeigt dann statt des Schalters **Aus** und woher die Richtlinie kommt, und nichts wird aufgezeichnet oder gesendet.
+Infinitary sendet uns keine Nutzungsereignisse und keine Installations-ID, und es gibt keinen Schalter **Diagnose**.
+Auch dein Telefon sendet keine.
+Claude Code und Codex, die Infinitary für deinen ersten Offizier und deine Crew startet, laufen mit ausgeschalteten eigenen Nutzungsberichten.
 
 ## Feedback, das du sendest {#feedback-you-send}
 
@@ -209,20 +186,9 @@ Siehe [Hilfe bekommen](/de/get-help/#send-feedback-from-the-app).
 
 ## Eine Meldung, die du von deinem Telefon sendest {#a-report-you-send-from-your-phone}
 
-Auf einem iPhone, iPad oder Android-Telefon teilt **Melden** Infinitary Labs mit, dass ein Modell etwas Anstößiges oder Schädliches geschrieben hat.
-Du findest es in der oberen Leiste einer Karte und in dem Menü, das ein langes Drücken auf eine Antwort deines ersten Offiziers öffnet.
-Bevor du **Meldung senden** drückst, listet das Fenster genau auf, was gesendet wird:
-
-- der Grund, den du wählst: beleidigend oder hasserfüllt, sexuell, gewalttätig oder gefährlich oder etwas anderes,
-- ob es eine Karte oder eine Antwort war und ob dein erster Offizier oder ein Crewmitglied es geschrieben hat,
-- die Art des Modells, das es geschrieben hat, etwa Claude, oder nur, dass es eine eigene Verbindung war,
-- die Art deines Telefons und die Version der App.
-
-Die Worte selbst, deine Arbeit, deine Namen und die Installations-ID gehen nie mit.
-Dein Computer sendet die Meldung einmal, vertraulich, unter einer zufälligen ID, die nur für diese Meldung erstellt wird, was auch immer der Schalter **Diagnose** sagt, denn du hast dich entschieden, sie zu senden.
-Auf einem Computer, den deine Organisation verwaltet, wird bei ausgeschalteter Diagnose nichts gesendet, und das Fenster sagt das.
-Eine gesendete Meldung erscheint in **Was dieser Computer verlassen würde** unter dem, was gesendet wurde.
-Wenn du mehr sagen möchtest, tippe `/feedback`.
+Auf einem iPhone, iPad oder Android-Telefon findest du **Melden** in der oberen Leiste einer Karte und in dem Menü, das ein langes Drücken auf eine Antwort deines ersten Offiziers öffnet.
+Es sendet nichts: Das Fenster sagt, dass dein Computer keine Adresse hat, an die er Meldungen senden kann.
+Um uns von etwas zu erzählen, das ein Modell geschrieben hat, tippe `/feedback`.
 
 ## Geheimnisse {#secrets}
 

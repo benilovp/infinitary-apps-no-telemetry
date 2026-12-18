@@ -1830,7 +1830,7 @@
     {
       "from": "update",
       "to": "orchestrator",
-      "why": "reads the Pacific day for the active mark"
+      "why": "reads the crew supervisor's updates"
     },
     {
       "from": "update",

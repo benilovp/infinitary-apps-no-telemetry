@@ -12,11 +12,9 @@ import {
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { thisDeviceSystem } from "../platform";
-import { ACTIVE_MARK_HEADER } from "./activeMark";
 import { type ChannelPolicy, channelPolicyOf } from "./channelLock";
 import { type LinuxInstallPlan, PACKAGE_TYPE_FILE } from "./linuxInstall";
 import type { MacUpdateDriver } from "./macUpdates";
-import { BUILDS_URL } from "./releaseBuilds";
 import { publicBuildsUrl } from "./releaseSource";
 import type { RootUpdater } from "./rootUpdater";
 import {
@@ -835,78 +833,39 @@ describe("updates with no password on a deb", () => {
   });
 });
 
-// INF-4956's approved plan, piece 3: an installed copy's first answered feed
-// read of each Pacific day carries the active mark, so the download server can
-// count copies with no identifier, whatever Diagnostics says. Only a read of
-// the download server carries it: never a Homebrew copy's tap, the Linux
-// fallback to the tap, or a development run.
-describe("the update check's active mark", () => {
-  type Sent = { url: string; mark: string | null };
-  function linuxCopy(packaged: boolean, builds: () => Response | Error) {
+describe("the update check carries no mark of use", () => {
+  const answered = () => Response.json({ schemaVersion: 1, channels: {} });
+  const headersOf = (init?: RequestInit) => [...new Headers(init?.headers).keys()].sort();
+
+  it("sends a packaged Linux copy's builds file reads the same headers every time", async () => {
     const resourcesDir = scratchDir("inf-linux-resources-");
     writeFileSync(join(resourcesDir, PACKAGE_TYPE_FILE), "deb");
-    const sent: Sent[] = [];
+    const sent: string[][] = [];
     const updates = createInstalledUpdateChecker({
       app: {
         version: "0.6.2",
-        packaged,
+        packaged: true,
         userDataDir: scratchDir("inf-linux-data-"),
         platform: "linux",
         resourcesDir,
       },
       openExternal: () => {},
-      env: packaged
-        ? {}
-        : { INFINITARY_SIMULATE_UPDATE: "0", INFINITARY_UPDATE_LINUX_PACKAGE: "deb" },
+      env: {},
       fetchImpl: (async (url: string | URL | Request, init?: RequestInit) => {
-        sent.push({
-          url: String(url),
-          mark: new Headers(init?.headers).get(ACTIVE_MARK_HEADER),
-        });
-        const reply = String(url) === publicBuildsUrl ? builds() : Response.json({});
-        if (reply instanceof Error) throw reply;
-        return reply;
+        if (String(url) === publicBuildsUrl) sent.push(headersOf(init));
+        return String(url) === publicBuildsUrl ? answered() : Response.json({});
       }) as typeof fetch,
     });
-    return { updates, sent };
-  }
-  const answered = () => Response.json({ schemaVersion: 1, channels: {} });
-
-  it("marks a Linux copy's first answered read of the builds file, and no later one", async () => {
-    const f = linuxCopy(true, answered);
-    await f.updates.checkNow();
-    await f.updates.checkNow();
-    expect(f.sent).toEqual([
-      { url: publicBuildsUrl, mark: "day, month" },
-      { url: publicBuildsUrl, mark: null },
+    await updates.checkNow();
+    await updates.checkNow();
+    expect(sent).toEqual([
+      ["accept", "user-agent"],
+      ["accept", "user-agent"],
     ]);
   });
 
-  it("never sends the mark to the tap, and spends it only once the download server answers", async () => {
-    let builds: () => Response | Error = () => new Error("offline");
-    const f = linuxCopy(true, () => builds());
-    await f.updates.checkNow();
-    builds = () => new Response("missing", { status: 404 });
-    await f.updates.checkNow();
-    builds = answered;
-    await f.updates.checkNow();
-    await f.updates.checkNow();
-    expect(f.sent).toEqual([
-      { url: publicBuildsUrl, mark: "day, month" },
-      { url: BUILDS_URL, mark: null },
-      { url: publicBuildsUrl, mark: "day, month" },
-      { url: BUILDS_URL, mark: null },
-      { url: publicBuildsUrl, mark: "day, month" },
-      { url: publicBuildsUrl, mark: null },
-    ]);
-  });
-
-  // INF-14569's answer, piece 1 ("Start counting Windows"): a packaged
-  // Windows copy reads the same builds file as Linux, so its read names its
-  // system and the download server counts it apart.
-  it("marks a Windows copy's first answered read of the builds file, named as Windows, and no later one", async () => {
-    const sent: Sent[] = [];
-    let builds: () => Response | Error = () => new Error("offline");
+  it("sends a packaged Windows copy's builds file reads the same headers every time", async () => {
+    const sent: string[][] = [];
     const updates = createInstalledUpdateChecker({
       app: {
         version: "0.8.20-alpha.1",
@@ -917,76 +876,38 @@ describe("the update check's active mark", () => {
       openExternal: () => {},
       env: {},
       fetchImpl: (async (url: string | URL | Request, init?: RequestInit) => {
-        sent.push({ url: String(url), mark: new Headers(init?.headers).get(ACTIVE_MARK_HEADER) });
-        const reply = builds();
-        if (reply instanceof Error) throw reply;
-        return reply;
+        if (String(url) === windowsBuildsUrl) sent.push(headersOf(init));
+        return answered();
       }) as typeof fetch,
     });
     await updates.checkNow();
-    builds = answered;
-    await updates.checkNow();
     await updates.checkNow();
     expect(sent).toEqual([
-      { url: windowsBuildsUrl, mark: "day, month" },
-      { url: BUILDS_URL, mark: null },
-      { url: windowsBuildsUrl, mark: "day, month" },
-      { url: windowsBuildsUrl, mark: null },
+      ["accept", "user-agent"],
+      ["accept", "user-agent"],
     ]);
   });
 
-  it("sends nothing new from a Linux development run", async () => {
-    const f = linuxCopy(false, answered);
-    await f.updates.checkNow();
-    expect(f.sent).toEqual([{ url: publicBuildsUrl, mark: null }]);
-  });
-
-  function macCopy(packaged: boolean, installation: MacUpdateDriver["installation"]) {
-    const marks: (string | null)[] = [];
-    const feed = { offline: false };
+  it("hands a packaged direct Mac copy's feed read the channel alone", async () => {
+    const calls: unknown[][] = [];
     const driver: MacUpdateDriver = {
-      installation,
-      check: async (_channel, mark) => {
-        marks.push(mark?.value ?? null);
-        if (feed.offline) throw new Error("offline");
-        mark?.answered();
+      installation: { kind: "direct" },
+      check: async (...args: unknown[]) => {
+        calls.push(args);
         return null;
       },
       download: async () => {},
       install: async () => {},
     };
-    const sent: string[] = [];
     const updates = createInstalledUpdateChecker({
-      app: { version: "0.6.2", packaged, userDataDir: scratchDir("inf-mac-data-") },
+      app: { version: "0.6.2", packaged: true, userDataDir: scratchDir("inf-mac-data-") },
       openExternal: () => {},
       env: {},
       macDriver: driver,
-      fetchImpl: (async (url: string | URL | Request, init?: RequestInit) => {
-        sent.push(`${String(url)} ${new Headers(init?.headers).get(ACTIVE_MARK_HEADER)}`);
-        return Response.json(targets({}).body);
-      }) as typeof fetch,
+      fetchImpl: (async () => Response.json(targets({}).body)) as typeof fetch,
     });
-    return { updates, marks, feed, sent };
-  }
-
-  it("hands a direct Mac copy's feed read the mark until the feed answered", async () => {
-    const f = macCopy(true, { kind: "direct" });
-    f.feed.offline = true;
-    await f.updates.checkNow();
-    f.feed.offline = false;
-    await f.updates.checkNow();
-    await f.updates.checkNow();
-    expect(f.marks).toEqual(["day, month", "day, month", null]);
-  });
-
-  it("sends nothing new from a Mac development run or a Homebrew copy", async () => {
-    const dev = macCopy(false, { kind: "direct" });
-    await dev.updates.checkNow();
-    expect(dev.marks).toEqual([null]);
-    const homebrew = macCopy(true, { kind: "homebrew", channel: "stable", tap: FIRSTMATE_TAP });
-    await homebrew.updates.checkNow();
-    expect(homebrew.marks).toEqual([]);
-    expect(homebrew.sent).toEqual([`${targetsUrlOf(FIRSTMATE_TAP)} null`]);
+    await updates.checkNow();
+    expect(calls).toEqual([["stable"]]);
   });
 });
 

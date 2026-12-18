@@ -74,9 +74,8 @@ See [Your other computers](/your-other-computers/).
   It deletes everything Infinitary keeps there, including tasks, sign-ins, Secrets, settings and paired devices, while projects in your own folders keep every file and commit.
   Press **Reset**, then **Reset Infinitary**, and confirm it is you the way your computer asks.
   See [Reset Infinitary](/update-and-remove/#reset-infinitary).
-- **Sharing** holds the **Diagnostics** switch, a line on what the update check tells us whatever that switch says, and **What would leave this computer**.
-  **Privacy policy** opens our privacy policy, which is in English, in your browser; the phone's Settings → **This phone** → **About** has it too.
-  See [What leaves your computer](/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
+- **Sharing** holds **Privacy policy**, which opens our privacy policy, which is in English, in your browser; the phone's Settings → **This phone** → **About** has it too.
+  Infinitary sends us no usage events; see [What leaves your computer](/what-leaves-your-computer/#no-usage-events).
 - **Version** names the version you run, and opens each release note you were shown again.
   Under it, Infinitary says whether you are up to date, with a button such as **Check for updates**.
   On a computer that controls your first mate, the update area opens with the computer where your first mate lives instead, then each computer that follows its version.

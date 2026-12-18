@@ -44,8 +44,6 @@ source:
     "ebc0a774ae62ad58"
   "#decision":
     "f7746dafcb680bde"
-  "#diagnostics":
-    "022a8fd60e082aaf"
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
@@ -253,12 +251,6 @@ Veja [Tarefas e tripulantes](/pt-br/tasks-and-crewmates/).
 Um cartão que pede que você escolha.
 Ele oferece duas ou três escolhas, e a que o autor recomenda é o botão principal.
 Veja [Cartões e decisões](/pt-br/cards-and-decisions/#notes-and-decisions).
-
-### Diagnóstico {#diagnostics}
-
-A única chave que nos envia alguma coisa: eventos de uso anônimos, sem nenhum texto que você escreveu, sem nomes e sem caminhos.
-Ela fica em Ajustes → **Geral**, em **Compartilhamento**.
-Veja [O que sai do seu computador](/pt-br/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 
 ## F {#f}
 

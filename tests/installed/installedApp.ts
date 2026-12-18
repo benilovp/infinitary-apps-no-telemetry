@@ -4,7 +4,6 @@ import { join } from "node:path";
 import { type Browser, chromium, expect, type Page } from "@playwright/test";
 import { mockModelsJson } from "../e2e/mockModels";
 import { type MockProviderServer, type Scenario, startMockProvider } from "../e2e/mockProvider";
-import { markActiveToday } from "../helpers/activeMark";
 import { withoutRunnerSession } from "../helpers/runnerSession";
 import { scratchDir } from "../helpers/scratchDirs";
 
@@ -134,7 +133,6 @@ export async function launchInstalled(
   if (!own || options.signIn) {
     mkdirSync(join(userDataDir, "auth"), { recursive: true });
     writeFileSync(join(userDataDir, "auth", "models.json"), mockModelsJson(mockProvider.port));
-    markActiveToday(userDataDir);
   }
   const log: string[] = [];
   const app = spawn(

@@ -12,8 +12,6 @@ source:
     "854ccbe3edcaf9a2"
   "#if-your-first-mate-already-lives-on-another-computer":
     "d8878be2e3628b82"
-  "#the-diagnostics-notice":
-    "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
     "b46ed796cb1e9b44"
   "#your-first-crewmate":
@@ -151,14 +149,6 @@ Infinitary が、ここから一等航海士を操作するかどうかを 1 回
 「ターミナル」から自分で起動した Infinitary の横にあるウインドウは、その Infinitary の一等航海士のままでどちらの方法も表示されないため、使うには先にその Infinitary を停止します。
 Windows PC には、**リンクを貼り付ける** と **アドレスで参加** だけが表示されます。
 [ほかのコンピューター](/ja/your-other-computers/)を参照してください。
-
-## 診断のお知らせ {#the-diagnostics-notice}
-
-メッセージ欄の下のお知らせには、診断で何が送られるかと、入力した内容は決して含まれないことが書かれています。
-このお知らせはサブスクリプションが接続されているかどうかに関係なく表示され、答えるまで消えません。
-オンのままにするには **OK** を、やめるには **オフにする** を選びます。
-あとで[設定](/ja/settings/#general)で変更できます。
-[コンピューターの外に出るもの](/ja/what-leaves-your-computer/)を参照してください。
 
 ## サインイン後の案内 {#what-greets-you-after-sign-in}
 

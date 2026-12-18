@@ -147,12 +147,6 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsClaudePolicyFirstMate,
     drawnOn: "state",
   },
-  {
-    section: "general",
-    item: "diagnostics",
-    title: m.settingsSharingDiagnostics,
-    words: m.settingsPlaceWordsDiagnostics,
-  },
   // Drawn only once contribution terms are published.
   {
     section: "general",

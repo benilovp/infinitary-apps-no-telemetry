@@ -38,6 +38,7 @@ The variable reaches the commands the client runs too, so a Claude client a comm
 ## Notes
 
 `claudeEnvFor` unconditionally sets `CLAUDE_CODE_ENTRYPOINT=infinitary`, replacing absent, empty and inherited labels with the app's own identity without mutating the supplied environment.
+It also sets `DISABLE_TELEMETRY=1` and `DISABLE_ERROR_REPORTING=1`, so the client sends Anthropic none of its own usage telemetry or error reports; the OpenTelemetry export to the app's local receiver (`claudeCostReports.ts`) follows `CLAUDE_CODE_ENABLE_TELEMETRY` and keeps working.
 The shared environment reaches first mate, crewmate and decision-question sessions, model catalog reads, version checks and direct client runs, including sign-in and the one idle renewal after rejection.
 Both home and helper conversations use that same session factory.
 This applies the custom-entrypoint workaround discussed in [Claude Code issue 97074](https://github.com/anthropics/claude-code/issues/97074#issuecomment-6426128541); community reports of lower allowance consumption are not an Anthropic guarantee or a measured saving for Infinitary.

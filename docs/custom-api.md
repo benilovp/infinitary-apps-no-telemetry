@@ -258,7 +258,7 @@ It also guards the last three retired tokens for 60 seconds after retirement or 
 Expired history is removed by a timer, and fast rotation evicts older history without evicting active-request tokens.
 Only this bounded window catches a later reply echoing a retired token; it does not retain all historical credentials.
 The saved connection’s row reports a command failure with instructions to renew the organization’s sign-in or edit and save the command again.
-Commands are approved by Settings, not a protected Secrets approval, and their output never enters Pi authentication state, Settings, task records or Diagnostics.
+Commands are approved by Settings, not a protected Secrets approval, and their output never enters Pi authentication state, Settings or task records.
 A home receiving a command from a view, and a work computer, must be on major 16 or later or advertise `custom-token-command` before a token-command connection is forwarded to it.
 
 ## An allowance reader

@@ -12,8 +12,6 @@ source:
     "854ccbe3edcaf9a2"
   "#if-your-first-mate-already-lives-on-another-computer":
     "d8878be2e3628b82"
-  "#the-diagnostics-notice":
-    "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
     "b46ed796cb1e9b44"
   "#your-first-crewmate":
@@ -151,14 +149,6 @@ Si Infinitary était fermé quand cet ordinateur a ajouté celui-ci, il ouvre vo
 Une fenêtre à côté d’un Infinitary que vous avez lancé vous-même depuis Terminal garde le second de celui-ci et ne propose aucune de ces deux façons ; arrêtez d’abord cet Infinitary pour les utiliser.
 Un PC Windows n’affiche que **Coller son lien** et **Rejoindre par son adresse**.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/).
-
-## L’avis sur les diagnostics {#the-diagnostics-notice}
-
-Un avis sous la zone de message indique ce qu’envoie Diagnostics et précise que cela n’inclut jamais ce que vous tapez.
-Il s’affiche qu’un abonnement soit connecté ou non, et reste jusqu’à ce que vous y répondiez.
-Choisissez **OK** pour le laisser activé, ou **Désactiver**.
-Vous pourrez changer ce choix plus tard dans les [Réglages](/fr/settings/#general).
-Voir [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/).
 
 ## Ce qui vous accueille après la connexion {#what-greets-you-after-sign-in}
 

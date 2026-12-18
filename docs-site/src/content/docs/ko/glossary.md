@@ -44,8 +44,6 @@ source:
     "ebc0a774ae62ad58"
   "#decision":
     "f7746dafcb680bde"
-  "#diagnostics":
-    "022a8fd60e082aaf"
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
@@ -253,12 +251,6 @@ Mac에서는 ⌘K, Linux와 Windows에서는 Ctrl+K를 누르세요.
 선장님께 고르기를 요청하는 카드예요.
 선택지를 두세 개 제공하고, 작성자가 추천하는 것이 주 버튼이에요.
 [카드와 결정](/ko/cards-and-decisions/#notes-and-decisions)을 보세요.
-
-### 진단 {#diagnostics}
-
-저희에게 무언가를 보내는 단 하나의 스위치로, 선장님이 쓴 글, 이름, 경로 없이 익명 사용 이벤트를 보내요.
-설정 → **일반**의 **공유** 아래에 있어요.
-[컴퓨터 밖으로 나가는 것](/ko/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us)을 보세요.
 
 ## F {#f}
 

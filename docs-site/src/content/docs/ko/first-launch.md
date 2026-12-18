@@ -12,8 +12,6 @@ source:
     "854ccbe3edcaf9a2"
   "#if-your-first-mate-already-lives-on-another-computer":
     "d8878be2e3628b82"
-  "#the-diagnostics-notice":
-    "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
     "b46ed796cb1e9b44"
   "#your-first-crewmate":
@@ -151,14 +149,6 @@ Infinitary가 여기서 일등항해사를 제어할지 한 번 물어보면 **�
 터미널에서 직접 시작한 Infinitary 곁의 창은 그 Infinitary의 일등항해사를 유지하고 두 방법 모두 보여 주지 않아요: 쓰려면 먼저 그 Infinitary를 멈추세요.
 Windows PC에는 **링크 붙여넣기**와 **주소로 참여**만 보여요.
 [다른 컴퓨터](/ko/your-other-computers/)를 보세요.
-
-## 진단 안내 {#the-diagnostics-notice}
-
-메시지 상자 아래의 안내가 진단이 무엇을 보내는지, 그리고 입력한 내용은 절대 포함하지 않는다는 것을 알려 줘요.
-이 안내는 구독이 연결되어 있든 없든 보이고, 답할 때까지 남아 있어요.
-켜 두려면 **확인**을, 아니면 **끄기**를 고르세요.
-나중에 [설정](/ko/settings/#general)에서 바꿀 수 있어요.
-[컴퓨터 밖으로 나가는 것](/ko/what-leaves-your-computer/)을 보세요.
 
 ## 로그인 후 첫 화면 {#what-greets-you-after-sign-in}
 

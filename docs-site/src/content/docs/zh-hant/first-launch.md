@@ -12,8 +12,6 @@ source:
     "854ccbe3edcaf9a2"
   "#if-your-first-mate-already-lives-on-another-computer":
     "d8878be2e3628b82"
-  "#the-diagnostics-notice":
-    "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
     "b46ed796cb1e9b44"
   "#your-first-crewmate":
@@ -151,14 +149,6 @@ Infinitary 會問一次是否要從那裡控制大副；按 **從這裡控制它
 如果視窗旁邊是你自己從「終端機」啟動的 Infinitary，它會保有那個 Infinitary 的大副，兩種方式都不提供；要使用它們，請先停止那個 Infinitary。
 Windows PC 只會顯示 **貼上它的連結** 和 **用位址加入**。
 請看 [你的其他電腦](/zh-hant/your-other-computers/)。
-
-## 診斷通知 {#the-diagnostics-notice}
-
-訊息框下方的通知會說明診斷傳送什麼，以及它絕不包含你輸入的內容。
-不論有沒有連結訂閱方案，它都會顯示，而且會一直留著，直到你回覆它。
-選 **好** 保持開啟，或選 **關閉**。
-你之後可以在 [設定](/zh-hant/settings/#general) 裡更改。
-請看 [哪些東西會離開你的電腦](/zh-hant/what-leaves-your-computer/)。
 
 ## 登入後首先看到的畫面 {#what-greets-you-after-sign-in}
 

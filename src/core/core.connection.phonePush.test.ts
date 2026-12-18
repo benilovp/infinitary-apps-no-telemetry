@@ -32,38 +32,25 @@ vi.mock("./utilityQos", async (importOriginal) =>
   (await import("../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-/**
- * INF-2631, the captain's "Approve and build" on a phone's usage events going
- * through its computer, gated on the computer's own Diagnostics: a paired
- * phone hands an event over the connection, and the real core posts it to a
- * stand-in Umami under the phone's own install ID - only while the switch is
- * on and the person was told, and never again for a phone that left.
- */
-describe("a phone's usage events reach Diagnostics through its computer", () => {
+describe("a phone's usage events stay on its computer", () => {
   let userDataDir: string;
   let core: Core;
   let connection: ReturnType<typeof startConnection>;
   let at: string;
-  const posted: { payload: Record<string, unknown> }[] = [];
+  const posted: string[] = [];
   let umami: import("node:http").Server;
 
   beforeAll(async () => {
     const { createServer } = await import("node:http");
     umami = createServer((request, response) => {
-      let raw = "";
-      request.on("data", (chunk: Buffer) => {
-        raw += chunk.toString("utf8");
-      });
-      request.on("end", () => {
-        if (request.url === "/api/send") posted.push(JSON.parse(raw));
-        response.end("ok");
-      });
+      posted.push(`${request.method} ${request.url}`);
+      request.resume();
+      response.end("ok");
     });
     await new Promise<void>((resolve) => umami.listen(0, "127.0.0.1", resolve));
     const { port } = umami.address() as import("node:net").AddressInfo;
     userDataDir = scratchDir("infinitary-core-phone-diagnostics-");
     process.env.PI_OFFLINE = "1";
-    // The runtime override a release build reads for its ids, read once at boot.
     process.env.INFINITARY_UMAMI_HOST = `http://127.0.0.1:${port}`;
     process.env.INFINITARY_UMAMI_WEBSITE_ID = "site-1";
     try {
@@ -82,49 +69,34 @@ describe("a phone's usage events reach Diagnostics through its computer", () => 
     rmSync(userDataDir, { recursive: true, force: true });
   });
 
-  const phoneEvents = () => posted.filter((body) => body.payload.hostname === "ios");
   const handed = (name: string) => [
     { name, data: { device: "iphone" }, version: "0.1.0", at: Date.now() },
   ];
 
-  it("posts a phone's event under its own ID while Diagnostics is on, nothing while off, and a new ID after", async () => {
+  it("takes a phone's events and posts none, whatever the switch is asked", async () => {
     await core.dispatch("inf:settings:sharing:viewed", ["diagnostics"]);
+    await core.dispatch("inf:settings:sharing:set", ["diagnostics", true]);
     const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
     const phone = await connectClient(grant, { system: { system: "ios" } });
 
     expect(await phone.invoke("inf:settings:sharing:phone", handed("ios_launch"))).toBeNull();
-    await waitFor(() => phoneEvents().length === 1, 10_000);
-    const computerId = (await core.dispatch("inf:settings:sharing:get", [])).diagnostics.installId;
-    const [launch] = phoneEvents();
-    expect(launch?.payload).toMatchObject({
-      website: "site-1",
-      hostname: "ios",
-      title: "Infinitary",
-      name: "ios_launch",
-      data: { device: "iphone", version: "0.1.0" },
-    });
-    expect(launch?.payload.id).not.toBe(computerId);
+    expect(await phone.invoke("inf:settings:sharing:phone", handed("ios_opened"))).toBeNull();
     // Only a paired phone hands one: the computer's own window cannot.
     await expect(
       core.dispatch("inf:settings:sharing:phone", handed("ios_launch") as never),
     ).rejects.toThrow("handed only by a paired phone");
 
-    await core.dispatch("inf:settings:sharing:set", ["diagnostics", false]);
-    await phone.invoke("inf:settings:sharing:phone", handed("ios_opened"));
-    const off = (await core.dispatch("inf:settings:sharing:get", [])).diagnostics;
-    expect(off).toMatchObject({ pending: [], phones: {} });
-
-    await core.dispatch("inf:settings:sharing:set", ["diagnostics", true]);
-    await phone.invoke("inf:settings:sharing:phone", handed("ios_opened"));
-    await waitFor(() => phoneEvents().length === 2, 10_000);
-    expect(phoneEvents().map((body) => body.payload.name)).toEqual(["ios_launch", "ios_opened"]);
-    expect(phoneEvents()[1]?.payload.id).not.toBe(launch?.payload.id);
-
-    await core.dispatch("inf:devices:remove", [grant.deviceId]);
-    expect(await phone.closed).toBe(CONNECTION_CLOSE.unpaired);
-    expect((await core.dispatch("inf:settings:sharing:get", [])).diagnostics.phones).toEqual({});
+    const view = await core.dispatch("inf:settings:sharing:get", []);
+    expect(view.diagnostics).toMatchObject({
+      enabled: false,
+      viewedAt: null,
+      installId: null,
+      pending: [],
+      phones: {},
+    });
+    expect(posted).toEqual([]);
   }, 60_000);
 });
 
