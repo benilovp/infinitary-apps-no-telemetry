@@ -354,6 +354,13 @@ describe("claudeEnvFor", () => {
       expect(env[key]).toBeUndefined();
     }
   });
+
+  it("turns off the client's own telemetry and error reporting over any inherited value", () => {
+    const env = claudeEnvFor({ PATH: "/usr/bin", DISABLE_TELEMETRY: "0" });
+
+    expect(env.DISABLE_TELEMETRY).toBe("1");
+    expect(env.DISABLE_ERROR_REPORTING).toBe("1");
+  });
 });
 
 describe("pasteCodeLink", () => {
