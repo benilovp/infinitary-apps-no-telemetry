@@ -129,14 +129,6 @@ A window beside an Infinitary you started yourself from Terminal keeps that one'
 A Windows PC shows **Paste its link** and **Join by its address** alone.
 See [Your other computers](/your-other-computers/).
 
-## The Diagnostics notice
-
-A notice under the message box says what Diagnostics sends and that it never includes what you type.
-It shows whether or not a subscription is connected, and stays until you answer it.
-Choose **OK** to keep it on, or **Turn off**.
-You can change it later in [Settings](/settings/#general).
-See [What leaves your computer](/what-leaves-your-computer/).
-
 ## What greets you after sign-in
 
 Once your first mate can answer, the empty stage asks **What should we work on first?** under your first mate, with **Tell me in the message box.** below it.

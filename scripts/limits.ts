@@ -873,7 +873,6 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
   },
   "src/core/sharing/sharingService.ts": {
-    DIAGNOSTICS_PENDING_CAP: physical("none yet: a new event past it is silently dropped"),
     CONTRIBUTION_PREVIEW_LIMIT: physical("the viewer shows 20 in full and counts the rest"),
   },
   "src/core/storage/inboxStore.ts": {

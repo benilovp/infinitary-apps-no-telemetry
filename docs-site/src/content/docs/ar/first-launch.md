@@ -12,8 +12,6 @@ source:
     "854ccbe3edcaf9a2"
   "#if-your-first-mate-already-lives-on-another-computer":
     "d8878be2e3628b82"
-  "#the-diagnostics-notice":
-    "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
     "b46ed796cb1e9b44"
   "#your-first-crewmate":
@@ -151,14 +149,6 @@ description: ما يعرضه Infinitary أول مرة تفتحه، وكيف تخ
 النافذة المجاورة لـ Infinitary شغّلته بنفسك من Terminal تحتفظ بنائب القبطان الخاص به ولا تعرض أيًّا من الطريقتين؛ أوقف Infinitary ذاك أولًا لتستخدمهما.
 يعرض حاسوب Windows **لصق رابطه** و**الانضمام بعنوانه** وحدهما.
 انظر [حواسيبك الأخرى](/ar/your-other-computers/).
-
-## إشعار التشخيص {#the-diagnostics-notice}
-
-يذكر إشعار تحت مربع الرسالة ما يرسله التشخيص، وأنه لا يتضمن أبدًا ما تكتبه.
-يظهر سواء أكان اشتراك مربوطًا أم لا، ويبقى حتى ترد عليه.
-اختر **حسنًا** لإبقائه مفعّلًا، أو **إيقاف**.
-يمكنك تغيير ذلك لاحقًا في [الإعدادات](/ar/settings/#general).
-انظر [ما الذي يخرج من حاسوبك](/ar/what-leaves-your-computer/).
 
 ## ما يرحّب بك بعد تسجيل الدخول {#what-greets-you-after-sign-in}
 

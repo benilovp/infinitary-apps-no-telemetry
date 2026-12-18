@@ -1,9 +1,9 @@
 ---
 source:
   start:
-    "996347c04e756ac3"
+    "7f9abd6876ccbf3b"
   "#what-you-can-turn-off":
-    "4bb3c12c24754c83"
+    "39706b0b6e40d907"
   "#allow-only-some-kinds-of-remote-connection":
     "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "df6635a9fe5bc014"
+    "49a57a099d7c8211"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -73,7 +73,7 @@ source:
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
 title: Infinitary in deiner Organisation verwalten
-description: Für Administratoren. Schalte den Browser der Crew, den Fernzugriff, die Diagnose und die eigenen Nutzungsberichte einer Person aus, beschränke die Websites, die der Browser der Crew öffnet, und die Konten, bei denen er sich anmeldet, verlange eine Zustimmung, bevor ein anderes Gerät einen Computer steuert, begrenze, wie viel die Crew selbstständig tut, und führe vor jeder Aktion der Crew deine eigenen Hooks aus, begrenze die MCP-Server, die sie erreicht, die Skills, die sie liest, und woher ihre Leitfäden und Panels kommen, auf den Computern, die du verwaltest, mit einem Mac-Profil, einer Windows-Gruppenrichtlinie oder einer Richtliniendatei, und sende Nutzung, Fehler und ein Audit-Protokoll an deinen eigenen Collector.
+description: Für Administratoren. Schalte den Browser der Crew, den Fernzugriff und die eigenen Nutzungsberichte einer Person aus, beschränke die Websites, die der Browser der Crew öffnet, und die Konten, bei denen er sich anmeldet, verlange eine Zustimmung, bevor ein anderes Gerät einen Computer steuert, begrenze, wie viel die Crew selbstständig tut, und führe vor jeder Aktion der Crew deine eigenen Hooks aus, begrenze die MCP-Server, die sie erreicht, die Skills, die sie liest, und woher ihre Leitfäden und Panels kommen, auf den Computern, die du verwaltest, mit einem Mac-Profil, einer Windows-Gruppenrichtlinie oder einer Richtliniendatei, und sende Nutzung, Fehler und ein Audit-Protokoll an deinen eigenen Collector.
 ---
 
 Diese Seite ist für den Administrator von Computern, auf denen Infinitary läuft.
@@ -88,13 +88,13 @@ Jede Einstellung ist ein Schalter: `true` schaltet ihren Teil aus, und `false` o
 | --- | --- |
 | `disableBrowser` | Den Browser der Crew. Keine Aufgabe öffnet eine Webseite in einem eigenen Browser, und eine Aufgabe hat keinen Tab **Browser**. Ein bereits offener Browser schließt sich. |
 | `disableRemoteAccess` | Jede Verbindung von oder zu einem anderen Gerät. Telefone, Tablets und andere Computer können sich weder koppeln noch verbinden, und das eingebaute Tailscale, Verbindungen über SSH, Kopien des ersten Offiziers, die auf einem anderen Computer liegen, und Benachrichtigungen aufs Telefon enden. Nur das eigene Fenster und die Befehlszeile des verwalteten Computers erreichen seinen ersten Offizier. |
-| `disableDiagnostics` | Die Diagnose. Infinitary behält und sendet keine Diagnose vom verwalteten Computer oder den damit gekoppelten Telefonen und vergisst seine Installations-ID und die Ereignisse, die auf das Senden warten. |
+| `disableDiagnostics` | Nichts. Infinitary hat keine Diagnose; es liest den Schlüssel trotzdem und listet ihn in den Einstellungen auf. |
 | `disableCardSharing` | Das Teilen von Karten als Link. Keine Karte bietet **Teilen** an, und offene Links bleiben in den Einstellungen aufgelistet, zum Kopieren oder Beenden. |
 | `disableUsageConnection` | Die eigenen Nutzungsberichte der Person. In den Einstellungen lässt sich keine Berichtsverbindung hinzufügen oder bearbeiten, und eine bereits gespeicherte sendet nichts, während **Entfernen** weiter angeboten wird. Eine Berichtseinrichtung der Firma in den verwalteten Einstellungen von Claude Code ist nicht diese Verbindung und berichtet weiter. |
 
 Jeder Computer liest seine eigene Richtlinie.
 Läuft eine Aufgabe auf einem anderen Computer der Person, folgt sie der strengeren der Richtlinien beider Computer, sodass eine Richtlinie auf dem Computer, auf dem der erste Offizier lebt, auch für Arbeit gilt, die er anderswohin schickt.
-Diagnose, die Verbindung für Nutzungsberichte und geteilte Karten senden nur von dem Computer, auf dem der erste Offizier lebt, daher wirken `disableDiagnostics`, `disableUsageConnection` und `disableCardSharing` dort.
+Die Verbindung für Nutzungsberichte und geteilte Karten senden nur von dem Computer, auf dem der erste Offizier lebt, daher wirken `disableUsageConnection` und `disableCardSharing` dort.
 
 Eine Version von Infinitary, die einen Schlüssel nicht kennt, listet ihn in den Einstellungen auf und schaltet dafür nichts aus.
 
@@ -518,7 +518,6 @@ Ein Ort, der nicht gelesen werden kann, und Schlüssel oder Werte, die diese Ver
   Das iPhone oder iPad der Person zeigt den verwalteten Computer als außer Reichweite.
 - Sind nur einige Arten von Fernverbindungen erlaubt, nennt Einstellungen → **Geräte** die Arten, die deine Organisation erlaubt, und bietet nur an, diese hinzuzufügen.
   Der Schalter **Kann deinen ersten Offizier steuern** oder **Kann Arbeit übernehmen** eines gekoppelten Computers steht auf aus, wenn seine Art ausgelassen ist, mit deiner Organisation als Grund.
-- Ist die Diagnose aus, zeigt ihre Zeile in Einstellungen → **Allgemein** statt des Schalters **Aus**, mit dem Ort, der es festlegt.
 - Sind die Nutzungsberichte aus, zeigt ihre Zeile in Einstellungen → **Intelligenz** auf dieselbe Weise **Aus** und bietet für eine bereits gespeicherte Verbindung nur **Entfernen** an.
 - Ist eine Zustimmung erforderlich, nennt ihre Zeile die Regel, und jede geltende Zustimmung steht in der Liste, mit **Jede Zustimmung beenden** daneben.
 - Sind die Genehmigungsmodi begrenzt, bietet **Crew-Aktionen** in Einstellungen → **Allgemein** jeden Modus an, lässt die Person aber nur einen erlaubten wählen und sagt, unter welchem Modus die Crew arbeitet, wenn ihre Wahl nicht erlaubt ist.

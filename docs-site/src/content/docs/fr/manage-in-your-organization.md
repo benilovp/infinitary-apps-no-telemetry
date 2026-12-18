@@ -1,9 +1,9 @@
 ---
 source:
   start:
-    "996347c04e756ac3"
+    "7f9abd6876ccbf3b"
   "#what-you-can-turn-off":
-    "4bb3c12c24754c83"
+    "39706b0b6e40d907"
   "#allow-only-some-kinds-of-remote-connection":
     "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "df6635a9fe5bc014"
+    "49a57a099d7c8211"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -73,7 +73,7 @@ source:
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
 title: Gérer Infinitary dans votre organisation
-description: Pour les administrateurs. Désactivez le navigateur de l’équipage, l’accès à distance, les Diagnostics et les rapports d’utilisation propres à une personne, limitez les sites qu’ouvre le navigateur de l’équipage et les comptes auxquels il se connecte, demandez un accord avant qu’un autre appareil pilote un ordinateur, limitez ce que l’équipage fait de lui-même et exécutez vos propres hooks avant chaque action de l’équipage, limitez les serveurs MCP qu’il joint, les compétences qu’il lit et la provenance de ses procédures et panneaux, sur les ordinateurs que vous gérez, avec un profil Mac, une stratégie de groupe Windows ou un fichier de stratégie, et envoyez l’utilisation, les erreurs et un journal d’audit à votre propre collecteur.
+description: Pour les administrateurs. Désactivez le navigateur de l’équipage, l’accès à distance et les rapports d’utilisation propres à une personne, limitez les sites qu’ouvre le navigateur de l’équipage et les comptes auxquels il se connecte, demandez un accord avant qu’un autre appareil pilote un ordinateur, limitez ce que l’équipage fait de lui-même et exécutez vos propres hooks avant chaque action de l’équipage, limitez les serveurs MCP qu’il joint, les compétences qu’il lit et la provenance de ses procédures et panneaux, sur les ordinateurs que vous gérez, avec un profil Mac, une stratégie de groupe Windows ou un fichier de stratégie, et envoyez l’utilisation, les erreurs et un journal d’audit à votre propre collecteur.
 ---
 
 Cette page s’adresse à l’administrateur des ordinateurs sur lesquels tourne Infinitary.
@@ -88,13 +88,13 @@ Chaque réglage est un interrupteur : `true` désactive sa partie, et `false`, o
 | --- | --- |
 | `disableBrowser` | Le navigateur de l’équipage. Aucune tâche n’ouvre de page web dans un navigateur à elle, et une tâche n’a pas d’onglet **Navigateur**. Un navigateur déjà ouvert se ferme. |
 | `disableRemoteAccess` | Toute connexion depuis ou vers un autre appareil. Téléphones, tablettes et autres ordinateurs ne peuvent ni se jumeler ni se connecter, et Tailscale intégré, les connexions par SSH, les copies du second gardées sur un autre ordinateur et les notifications sur le téléphone s’arrêtent. Seules la fenêtre et la ligne de commande de l’ordinateur géré atteignent son second. |
-| `disableDiagnostics` | Les Diagnostics. Infinitary ne garde et n’envoie aucun diagnostic depuis l’ordinateur géré ni depuis les téléphones jumelés avec lui, et oublie son identifiant d’installation et les événements en attente d’envoi. |
+| `disableDiagnostics` | Rien. Infinitary n’a pas de Diagnostics ; il lit quand même la clé et la liste dans les Réglages. |
 | `disableCardSharing` | Le partage de cartes sous forme de liens. Aucune carte ne propose **Partager**, et les liens actifs restent listés dans les Réglages pour être copiés ou pour y mettre fin. |
 | `disableUsageConnection` | Les rapports d’utilisation propres à la personne. Aucune connexion de rapports ne peut être ajoutée ou modifiée dans les Réglages, et celle déjà enregistrée n’envoie rien, tandis que **Retirer** reste proposé. Une configuration de rapports d’entreprise dans les réglages gérés de Claude Code n’est pas cette connexion et continue d’envoyer ses rapports. |
 
 Chaque ordinateur lit sa propre stratégie.
 Quand une tâche tourne sur un autre ordinateur de la personne, elle suit la plus stricte des stratégies des deux ordinateurs, si bien qu’une stratégie sur l’ordinateur où vit le second vaut aussi pour le travail qu’il envoie ailleurs.
-Les Diagnostics, la connexion de rapports d’utilisation et les cartes partagées n’envoient que depuis l’ordinateur où vit le second, donc `disableDiagnostics`, `disableUsageConnection` et `disableCardSharing` s’appliquent là.
+La connexion de rapports d’utilisation et les cartes partagées n’envoient que depuis l’ordinateur où vit le second, donc `disableUsageConnection` et `disableCardSharing` s’appliquent là.
 
 Une version d’Infinitary qui ne connaît pas une clé la liste dans les Réglages et ne désactive rien pour elle.
 
@@ -518,7 +518,6 @@ Un endroit illisible, ainsi que les clés ou valeurs que cette version ne conna�
   L’iPhone ou l’iPad de la personne affiche l’ordinateur géré comme hors de portée.
 - Quand seuls certains types de connexion à distance sont autorisés, Réglages → **Appareils** nomme les types que votre organisation autorise et ne propose d’ajouter que ceux-là.
   L’interrupteur **Peut contrôler votre second** ou **Peut prendre du travail** d’un ordinateur jumelé apparaît désactivé quand son type est laissé de côté, avec votre organisation pour raison.
-- Avec les Diagnostics désactivés, leur ligne dans Réglages → **Général** affiche **Désactivé**, avec l’endroit qui le fixe, à la place de l’interrupteur.
 - Avec les rapports d’utilisation désactivés, leur ligne dans Réglages → **Intelligence** affiche **Désactivé** de la même façon, et ne propose que **Retirer** pour une connexion déjà enregistrée.
 - Avec un accord obligatoire, sa ligne nomme la règle, et chaque accord en cours est listé avec **Retirer tous les accords** à côté.
 - Avec les modes d’approbation limités, **Actions de l’équipage** dans Réglages → **Général** propose chaque mode mais ne laisse la personne choisir qu’un mode autorisé, et indique dans quel mode l’équipage travaille quand son choix n’est pas autorisé.

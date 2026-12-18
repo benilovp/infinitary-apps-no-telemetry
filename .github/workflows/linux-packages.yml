@@ -227,12 +227,8 @@ jobs:
         # Scope Node headers to this install, never to Electron rebuilds.
         env:
           NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
-      # A release's build carries the same diagnostics settings as its Mac
-      # build (docs/sharing.md); a package made to try carries none.
       - run: pnpm build
         env:
-          INFINITARY_UMAMI_HOST: ${{ inputs.version && (vars.INFINITARY_UMAMI_HOST || vars.FM3000_UMAMI_HOST) || '' }}
-          INFINITARY_UMAMI_WEBSITE_ID: ${{ inputs.version && (vars.INFINITARY_UMAMI_WEBSITE_ID || vars.FM3000_UMAMI_WEBSITE_ID) || '' }}
           # The self-map names the version the running app reports; a
           # package made to try reports the repository's.
           INFINITARY_RELEASE_VERSION: ${{ inputs.version }}
@@ -568,8 +564,6 @@ jobs:
           NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
       - run: pnpm build
         env:
-          INFINITARY_UMAMI_HOST: ${{ inputs.version && (vars.INFINITARY_UMAMI_HOST || vars.FM3000_UMAMI_HOST) || '' }}
-          INFINITARY_UMAMI_WEBSITE_ID: ${{ inputs.version && (vars.INFINITARY_UMAMI_WEBSITE_ID || vars.FM3000_UMAMI_WEBSITE_ID) || '' }}
           INFINITARY_RELEASE_VERSION: ${{ inputs.version }}
       - *fetch-catalog
       - *wait-for-catalog

@@ -45,7 +45,6 @@ function setup(profile: "fresh" | "legacy" = "legacy") {
       broadcastCards: (cards) => published.push(cards.map((card) => card.id)),
     });
   let cards = makeCards();
-  let githubSignedIn = false;
   // This build's pictures beside its catalog, and where the host keeps its copies.
   const picturesDir = scratchDir("infinitary-release-notes-pictures-");
   const keptDir = join(scratchDir("infinitary-release-notes-kept-"), "release-notes", "cards");
@@ -64,7 +63,6 @@ function setup(profile: "fresh" | "legacy" = "legacy") {
           cards.addRecordedFirstmateNote(note, record, { onTop: true });
         },
         keepPicture: (file) => keepPictureFile(file, { dir: keptDir, taskId: "release-notes" }),
-        githubSignedIn: () => githubSignedIn,
         now,
       },
       { version, source: null },
@@ -94,9 +92,6 @@ function setup(profile: "fresh" | "legacy" = "legacy") {
     },
     picturesDir,
     keptDir,
-    signInToGitHub: () => {
-      githubSignedIn = true;
-    },
     now,
     top: () => cards.snapshot()[0],
     releaseNotes: () => cards.snapshot().filter((card) => RELEASE_TITLE.test(card.title)),
@@ -276,20 +271,11 @@ describe("the star ask", () => {
     expect(f.tracking().starAsk).toBeUndefined();
   });
 
-  it("waits for the crew's third finished task, and for a star answer when a GitHub sign-in is on file", () => {
+  it("waits for the crew's third finished task", () => {
     const waiting = setup();
     waiting.seed("0.1.25");
     waiting.launch("0.1.27");
     expect(waiting.top()?.body).not.toContain(ASK);
-
-    const signedIn = setup();
-    signedIn.seed("0.1.25");
-    crewFinishedThree(signedIn);
-    signedIn.signInToGitHub();
-    signedIn.launch("0.1.27");
-    expect(signedIn.top()?.title).toBe("What’s new in stable 0.1.27");
-    expect(signedIn.top()?.body).not.toContain(ASK);
-    expect(signedIn.tracking().starAsk).toBeUndefined();
   });
 });
 

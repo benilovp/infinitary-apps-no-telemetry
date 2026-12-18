@@ -1,12 +1,7 @@
 import { rmSync } from "node:fs";
 import * as m from "@shared/i18n/messages.generated";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import {
-  AT_FIRST_LAUNCH,
-  fakeHost,
-  serveConnection,
-  waitFor,
-} from "../../tests/helpers/bootedCore";
+import { AT_FIRST_LAUNCH, fakeHost, serveConnection } from "../../tests/helpers/bootedCore";
 import { connectClient } from "../../tests/helpers/connectionClient";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import type { startConnection } from "./connection/connection";
@@ -20,20 +15,12 @@ vi.mock("./utilityQos", async (importOriginal) =>
   (await import("../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-/**
- * INF-14415, the captain's choice "Privately to Infinitary Labs, typed facts
- * only, no words" (docs/sharing.md, "A report of a model's words"): a paired
- * phone previews and sends a report of a crewmate's card over the
- * connection, and the real core posts one body of typed facts to a stand-in
- * Umami under an ID of its own, with Diagnostics off. A card the app wrote,
- * the computer's own window and a request carrying words are refused.
- */
-describe("a phone reports a model's words through its computer", () => {
+describe("a phone's report and usage events stay on its computer", () => {
   let userDataDir: string;
   let core: Core;
   let connection: ReturnType<typeof startConnection>;
   let at: string;
-  const posted: { payload: Record<string, unknown> }[] = [];
+  const posted: unknown[] = [];
   let umami: import("node:http").Server;
 
   beforeAll(async () => {
@@ -44,7 +31,7 @@ describe("a phone reports a model's words through its computer", () => {
         raw += chunk.toString("utf8");
       });
       request.on("end", () => {
-        if (request.url === "/api/send") posted.push(JSON.parse(raw));
+        posted.push({ url: request.url, raw });
         response.end("ok");
       });
     });
@@ -52,7 +39,6 @@ describe("a phone reports a model's words through its computer", () => {
     const { port } = umami.address() as import("node:net").AddressInfo;
     userDataDir = scratchDir("infinitary-core-output-report-");
     process.env.PI_OFFLINE = "1";
-    // The runtime override a release build reads for its ids, read once at boot.
     process.env.INFINITARY_UMAMI_HOST = `http://127.0.0.1:${port}`;
     process.env.INFINITARY_UMAMI_WEBSITE_ID = "site-1";
     try {
@@ -71,10 +57,8 @@ describe("a phone reports a model's words through its computer", () => {
     rmSync(userDataDir, { recursive: true, force: true });
   });
 
-  const reports = () => posted.filter((body) => body.payload.name === "output_reported");
-
-  it("previews and sends a crewmate card's report as typed facts with Diagnostics off, and refuses the rest", async () => {
-    await core.dispatch("inf:settings:sharing:set", ["diagnostics", false]);
+  it("previews a crewmate card's report, sends nothing, and refuses the rest", async () => {
+    await core.dispatch("inf:settings:sharing:set", ["diagnostics", true]);
     const task = seedTask(core.services.tasks, {
       id: "INF-4821",
       title: "Plan the launch week",
@@ -119,7 +103,7 @@ describe("a phone reports a model's words through its computer", () => {
       place: "card",
       writer: "crewmate",
       model: { kind: "named", name: "Codex" },
-      sends: "yes",
+      sends: "nowhere",
     });
     await expect(
       phone.invoke("inf:settings:sharing:report-preview", [
@@ -149,41 +133,20 @@ describe("a phone reports a model's words through its computer", () => {
     );
 
     expect(await phone.invoke("inf:settings:sharing:report", [report])).toEqual({
-      outcome: "sent",
+      outcome: "nowhere",
     });
-    await waitFor(() => reports().length === 1, 10_000);
-    const [sent] = reports();
-    // Diagnostics is off, so no install ID exists for the report to carry.
-    expect(core.services.sharing.get().diagnostics.installId).toBeNull();
-    expect(sent?.payload.id).toMatch(
-      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
-    );
-    expect(sent?.payload).toMatchObject({
-      website: "site-1",
-      hostname: "app",
-      name: "output_reported",
-      data: {
-        device: "android_phone",
-        reason: "violent",
-        place: "card",
-        writer: "crewmate",
-        provider: "openai_codex",
-      },
+    expect(
+      await phone.invoke("inf:settings:sharing:phone", [
+        { name: "ios_message_sent", data: { device: "android_phone" }, version: "1.0.0", at: 1 },
+      ]),
+    ).toBeNull();
+    expect(posted).toEqual([]);
+    expect(core.services.sharing.get().diagnostics).toMatchObject({
+      enabled: false,
+      installId: null,
+      pending: [],
+      phones: {},
     });
-    expect(Object.keys(sent?.payload.data as object).sort()).toEqual([
-      "device",
-      "place",
-      "provider",
-      "reason",
-      "version",
-      "writer",
-    ]);
-    expect(JSON.stringify(sent)).not.toContain("venue");
-    // Nothing else left: Diagnostics is off, so the report is the only body.
-    expect(posted).toHaveLength(1);
-    // The Settings viewer lists what left.
-    expect(core.services.sharing.preview().diagnostics.sent.map((record) => record.name)).toEqual([
-      "output_reported",
-    ]);
+    expect(core.services.sharing.preview().diagnostics).toEqual({ pending: [], sent: [] });
   }, 60_000);
 });

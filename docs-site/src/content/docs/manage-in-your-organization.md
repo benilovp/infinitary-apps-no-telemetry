@@ -1,6 +1,6 @@
 ---
 title: Manage Infinitary in your organization
-description: For administrators. Turn off the crew's browser, remote access, Diagnostics and a person's own usage reporting, limit the sites the crew's browser opens and the accounts it signs in to, ask for a yes before another device drives a computer, limit how much the crew does on its own and run your own hooks before each crew action, limit the MCP servers it reaches, the skills it reads and where its runbooks and panels come from, on the computers you manage, with a Mac profile, Windows Group Policy or a policy file, and send usage, errors and an audit log to your own collector.
+description: For administrators. Turn off the crew's browser, remote access and a person's own usage reporting, limit the sites the crew's browser opens and the accounts it signs in to, ask for a yes before another device drives a computer, limit how much the crew does on its own and run your own hooks before each crew action, limit the MCP servers it reaches, the skills it reads and where its runbooks and panels come from, on the computers you manage, with a Mac profile, Windows Group Policy or a policy file, and send usage, errors and an audit log to your own collector.
 ---
 
 This page is for the administrator of computers that run Infinitary.
@@ -15,13 +15,13 @@ Each setting is a switch: `true` turns its part off, and `false`, or leaving it 
 | --- | --- |
 | `disableBrowser` | The crew's browser. No task opens a web page in a browser of its own, and a task has no **Browser** tab. A browser already open closes. |
 | `disableRemoteAccess` | Every connection from or to another device. Phones, tablets and other computers cannot pair or connect, and built-in Tailscale, connections over SSH, copies of the first mate kept on another computer, and phone notifications stop. Only the managed computer's own window and command line reach its first mate. |
-| `disableDiagnostics` | Diagnostics. Infinitary keeps and sends no Diagnostics from the managed computer or the phones paired with it, and forgets its install ID and the events waiting to be sent. |
+| `disableDiagnostics` | Nothing. Infinitary has no Diagnostics; it still reads the key and lists it in Settings. |
 | `disableCardSharing` | Sharing cards as links. No card offers **Share**, and open links stay listed in Settings to copy or end. |
 | `disableUsageConnection` | The person's own usage reporting. No reporting connection can be added or edited in Settings, and one already saved sends nothing, while **Remove** is still offered. A company reporting setup in Claude Code's managed settings is not this connection and keeps reporting. |
 
 Each computer reads its own policy.
 When a task runs on another of the person's computers, it follows the strictest of the two computers' policies, so a policy on the computer where the first mate lives also holds for work it sends elsewhere.
-Diagnostics, the usage reporting connection and shared cards send only from the computer where the first mate lives, so `disableDiagnostics`, `disableUsageConnection` and `disableCardSharing` apply there.
+The usage reporting connection and shared cards send only from the computer where the first mate lives, so `disableUsageConnection` and `disableCardSharing` apply there.
 
 A version of Infinitary that does not know a key lists it in Settings and turns nothing off for it.
 
@@ -445,7 +445,6 @@ A place that cannot be read, and keys or values this version does not know, each
   The person's iPhone or iPad shows the managed computer as out of reach.
 - With only some kinds of remote connection allowed, Settings → **Devices** names the kinds your organization allows and offers to add only those.
   A paired computer's **Can control your first mate** or **Can take work** switch reads off when its kind is left out, with your organization as the reason.
-- With Diagnostics off, its row in Settings → **General** reads **Off**, with the place that sets it, in place of the switch.
 - With usage reporting off, its row in Settings → **Intelligence** reads **Off** in the same way, and offers only **Remove** for a connection already saved.
 - With a yes required, its row names the rule, and each yes standing is listed with **End every yes** beside it.
 - With approval modes limited, **Crew actions** in Settings → **General** offers every mode but lets the person pick only an allowed one, and says which mode the crew runs under when their pick is not allowed.

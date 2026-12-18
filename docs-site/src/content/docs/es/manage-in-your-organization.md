@@ -1,9 +1,9 @@
 ---
 source:
   start:
-    "996347c04e756ac3"
+    "7f9abd6876ccbf3b"
   "#what-you-can-turn-off":
-    "4bb3c12c24754c83"
+    "39706b0b6e40d907"
   "#allow-only-some-kinds-of-remote-connection":
     "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "df6635a9fe5bc014"
+    "49a57a099d7c8211"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -73,7 +73,7 @@ source:
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
 title: Administrar Infinitary en tu organización
-description: Para administradores. Desactiva el navegador de la tripulación, el acceso remoto, los Diagnósticos y los informes de uso propios de una persona, limita los sitios que abre el navegador de la tripulación y las cuentas en las que inicia sesión, pide un permiso antes de que otro dispositivo controle una computadora, limita cuánto hace la tripulación por su cuenta y ejecuta tus propios hooks antes de cada acción de la tripulación, limita los servidores MCP a los que llega, las habilidades que lee y de dónde vienen sus manuales y paneles, en las computadoras que administras, con un perfil de Mac, una directiva de grupo de Windows o un archivo de directiva, y envía el uso, los errores y un registro de auditoría a tu propio recopilador.
+description: Para administradores. Desactiva el navegador de la tripulación, el acceso remoto y los informes de uso propios de una persona, limita los sitios que abre el navegador de la tripulación y las cuentas en las que inicia sesión, pide un permiso antes de que otro dispositivo controle una computadora, limita cuánto hace la tripulación por su cuenta y ejecuta tus propios hooks antes de cada acción de la tripulación, limita los servidores MCP a los que llega, las habilidades que lee y de dónde vienen sus manuales y paneles, en las computadoras que administras, con un perfil de Mac, una directiva de grupo de Windows o un archivo de directiva, y envía el uso, los errores y un registro de auditoría a tu propio recopilador.
 ---
 
 Esta página es para quien administra computadoras que ejecutan Infinitary.
@@ -88,13 +88,13 @@ Cada ajuste es un interruptor: `true` desactiva su parte, y `false`, o dejarlo f
 | --- | --- |
 | `disableBrowser` | El navegador de la tripulación. Ninguna tarea abre una página web en un navegador propio, y una tarea no tiene la pestaña **Navegador**. Un navegador ya abierto se cierra. |
 | `disableRemoteAccess` | Toda conexión desde o hacia otro dispositivo. Los teléfonos, las tabletas y las demás computadoras no pueden vincularse ni conectarse, y se detienen el Tailscale integrado, las conexiones por SSH, las copias del primer oficial guardadas en otra computadora y las notificaciones al teléfono. Solo la ventana y la línea de comandos de la computadora administrada llegan a su primer oficial. |
-| `disableDiagnostics` | Los Diagnósticos. Infinitary no guarda ni envía Diagnósticos desde la computadora administrada ni desde los teléfonos vinculados a ella, y olvida su ID de instalación y los eventos que esperan para enviarse. |
+| `disableDiagnostics` | Nada. Infinitary no tiene Diagnósticos; aun así lee la clave y la muestra en Configuración. |
 | `disableCardSharing` | Compartir tarjetas como enlaces. Ninguna tarjeta ofrece **Compartir**, y los enlaces abiertos siguen listados en Configuración para copiarlos o terminarlos. |
 | `disableUsageConnection` | Los informes de uso propios de la persona. No se puede agregar ni editar ninguna conexión de informes en Configuración, y una ya guardada no envía nada, mientras **Quitar** se sigue ofreciendo. Una configuración de informes de la empresa en los ajustes administrados de Claude Code no es esta conexión y sigue informando. |
 
 Cada computadora lee su propia directiva.
 Cuando una tarea se ejecuta en otra de las computadoras de la persona, sigue la más estricta de las directivas de las dos computadoras, así que una directiva en la computadora donde vive el primer oficial también rige el trabajo que envía a otro lugar.
-Los Diagnósticos, la conexión de informes de uso y las tarjetas compartidas solo envían desde la computadora donde vive el primer oficial, así que `disableDiagnostics`, `disableUsageConnection` y `disableCardSharing` se aplican ahí.
+La conexión de informes de uso y las tarjetas compartidas solo envían desde la computadora donde vive el primer oficial, así que `disableUsageConnection` y `disableCardSharing` se aplican ahí.
 
 Una versión de Infinitary que no conoce una clave la muestra en Configuración y no desactiva nada por ella.
 
@@ -518,7 +518,6 @@ Un lugar que no se puede leer, y las claves o valores que esta versión no conoc
   El iPhone o iPad de la persona muestra la computadora administrada como fuera de alcance.
 - Con solo algunos tipos de conexión remota permitidos, Configuración → **Dispositivos** nombra los tipos que tu organización permite y solo ofrece agregar esos.
   El interruptor **Puede controlar a tu primer oficial** o **Puede aceptar trabajo** de una computadora vinculada aparece desactivado cuando su tipo queda fuera, con tu organización como motivo.
-- Con los Diagnósticos desactivados, su fila en Configuración → **General** indica **Desactivado**, con el lugar que lo establece, en lugar del interruptor.
 - Con los informes de uso desactivados, su fila en Configuración → **Inteligencia** indica **Desactivado** de la misma forma, y solo ofrece **Quitar** para una conexión ya guardada.
 - Con un permiso obligatorio, su fila nombra la regla, y cada permiso vigente aparece en la lista con **Retirar todos los permisos** al lado.
 - Con los modos de aprobación limitados, **Acciones de la tripulación** en Configuración → **General** ofrece todos los modos pero deja que la persona elija solo uno permitido, y dice en qué modo trabaja la tripulación cuando su elección no está permitida.

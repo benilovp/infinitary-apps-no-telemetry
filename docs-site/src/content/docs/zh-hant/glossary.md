@@ -44,8 +44,6 @@ source:
     "ebc0a774ae62ad58"
   "#decision":
     "f7746dafcb680bde"
-  "#diagnostics":
-    "022a8fd60e082aaf"
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
@@ -253,12 +251,6 @@ description: Infinitary 賦予特定意思的詞語，每一個用一兩句話�
 一張要你做選擇的卡片。
 它提供兩個或三個選擇，作者推薦的那一個是主要按鈕。
 請看 [卡片與決定](/zh-hant/cards-and-decisions/#notes-and-decisions)。
-
-### 診斷（Diagnostics） {#diagnostics}
-
-唯一一個會傳東西給我們的開關：匿名的使用事件，不含你寫的任何文字、名稱或路徑。
-它在設定 → **一般** 的 **分享** 底下。
-請看 [哪些東西會離開你的電腦](/zh-hant/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us)。
 
 ## F {#f}
 

@@ -917,8 +917,7 @@ export class SettingsStore {
     const raw = this.get("sharing");
     if (raw === undefined && !this.has("sharing")) return DEFAULT_SHARING;
     const parsed = sharingSchema.safeParse(raw);
-    if (parsed.success) return parsed.data;
-    return { ...DEFAULT_SHARING, diagnostics: { ...DEFAULT_SHARING.diagnostics, enabled: false } };
+    return parsed.success ? parsed.data : DEFAULT_SHARING;
   }
 
   setSharing(sharing: Sharing): void {

@@ -90,8 +90,6 @@ export type ReleaseNotesDeps = {
    * refused.
    */
   keepPicture: (file: string) => (ShownPicture & { id: string }) | undefined;
-  /** A github.com sign-in is on file, for the star ask (./starAsk). */
-  githubSignedIn: () => boolean;
   now: () => number;
 };
 
@@ -283,7 +281,6 @@ export class ReleaseNotesService {
     const starAsk = starAskDue({
       listsChanges: selection.coverage !== "unavailable" && listedEntries(selection).length > 0,
       thirdCrewmateDoneAt: this.deps.settings.getFirstRun().thirdCrewmateDoneAt,
-      githubSignedIn: this.deps.githubSignedIn(),
       ask: starAskOf(tracking),
       now,
     });

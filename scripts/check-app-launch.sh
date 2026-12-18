@@ -48,12 +48,6 @@ EXECUTABLE="$APP_DIR/Contents/MacOS/$(/usr/libexec/PlistBuddy -c "Print :CFBundl
 # start alone), so its Chromium helpers and the children its core spawns can
 # be found and stopped with it.
 LAUNCH_PROFILE="$(mktemp -d "${TMPDIR:-/tmp}/infinitary-launch-check.XXXXXX")"
-# A fresh profile has not checked for updates today, so its first check would
-# carry the active mark and count this gate as a computer using Infinitary
-# (docs/sharing.md, "The update check's active mark"): mark today already.
-printf '{"schemaVersion":1,"day":"%s","month":"%s"}' \
-  "$(TZ=America/Los_Angeles date +%Y-%m-%d)" "$(TZ=America/Los_Angeles date +%Y-%m)" \
-  >"$LAUNCH_PROFILE/active-mark.json"
 set -m
 "$EXECUTABLE" --user-data-dir="$LAUNCH_PROFILE" --remote-debugging-port=0 &
 APP_PID=$!

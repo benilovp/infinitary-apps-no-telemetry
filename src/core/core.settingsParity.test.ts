@@ -644,10 +644,6 @@ describe("the first mate's Settings actions, driven through the whole core", () 
   });
 
   it("keeps the captain's private values out of app_state (INF-5350, INF-5339)", async () => {
-    await core.dispatch("inf:settings:sharing:set", ["diagnostics", true]);
-    const sharing = await core.dispatch("inf:settings:sharing:get", []);
-    const installId = sharing.diagnostics.installId;
-    expect(installId).toBeTruthy();
     // A sign-in under way, a computer reached by its Remote Login and an MCP
     // server's command, as Settings reads each.
     const userCode = "WDJB-MJHT";
@@ -691,14 +687,13 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(state).toContain("Mac mini");
       expect(state).toContain("Notes");
       const lines = JSON.parse(state) as { action: string }[];
-      for (const secret of [installId as string, userCode, login, runs])
+      for (const secret of [userCode, login, runs])
         for (const line of lines)
           expect(JSON.stringify(line), `${line.action} reads ${secret}`).not.toContain(secret);
     } finally {
       forgesView.mockRestore();
       devices.mockRestore();
       integrationsView.mockRestore();
-      await core.dispatch("inf:settings:sharing:set", ["diagnostics", false]);
     }
   });
 

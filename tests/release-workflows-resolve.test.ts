@@ -236,10 +236,8 @@ describe("signed release workflow", () => {
     expect(workflow).toContain("shasum -a 256 -c");
   });
 
-  it("takes the umami config from repository variables, not secrets", () => {
-    expect(workflow).toContain("vars.INFINITARY_UMAMI_HOST");
-    expect(workflow).toContain("vars.INFINITARY_UMAMI_WEBSITE_ID");
-    expect(workflow).not.toContain("secrets.INFINITARY_UMAMI");
+  it("bakes no usage-event address into the build", () => {
+    expect(workflow).not.toContain("UMAMI");
   });
 });
 

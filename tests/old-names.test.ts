@@ -53,14 +53,8 @@ describe("the old-name ledger", () => {
     expect(classOf("electron-builder.yml", "appId: com.kunchenguid.firstmate3000")).toEqual([
       ["firstmate3000", "identity"],
     ]);
-    expect(classOf("src/core/telemetry.ts", 'const DEFAULT_APP = "firstmate-3000";')).toEqual([
-      ["firstmate-3000", "identity"],
-    ]);
     expect(classOf("CHANGELOG.md", "* fetch quota with FM3000-managed keys")).toEqual([
       ["FM3000", "history"],
-    ]);
-    expect(classOf("src/core/telemetry.ts", 'const DEFAULT_TITLE = "Firstmate 3000";')).toEqual([
-      ["Firstmate 3000", "identity"],
     ]);
     expect(
       classOf(

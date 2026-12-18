@@ -30,7 +30,6 @@ import type { Runbooks } from "../runbooks/runbooks";
 import type { SecretsSettings } from "../secrets/settings";
 import { readSelfSourceAsync, type SelfSourceFacts, selfSourceStamp } from "../selfSource/resolve";
 import type { SessionFactories } from "../session/session";
-import type { SharingService } from "../sharing/sharingService";
 import type { DecisionStore } from "../storage/decisionStore";
 import type { HomeUsage } from "../storage/homeUsage";
 import type { InboxStore } from "../storage/inboxStore";
@@ -77,7 +76,6 @@ export function startHomeFirstmate({
   forges,
   integrations,
   secrets,
-  sharing,
   auth,
   flagship,
   quota,
@@ -135,7 +133,6 @@ export function startHomeFirstmate({
   forges: Pick<HomeForges, "access">;
   integrations: IntegrationsService;
   secrets: Pick<SecretsSettings, "firstMateAsks">;
-  sharing: Pick<SharingService, "record">;
   auth: Pick<PiAuthService, "modelRuntime">;
   flagship: Flagship;
   quota: Pick<QuotaService, "refresh" | "latestModels">;
@@ -209,16 +206,6 @@ export function startHomeFirstmate({
     forges: forges.access,
     integrations,
     secretAsks: secrets.firstMateAsks(),
-    // Diagnostics' turn events: who the turn answered and, failed, its kind.
-    onTurnSettled: (outcome) =>
-      sharing.record(
-        outcome.failed
-          ? {
-              name: "main_agent_turn_failed",
-              data: { trigger: outcome.trigger, reason: outcome.reason },
-            }
-          : { name: "main_agent_turn_end", data: { trigger: outcome.trigger } },
-      ),
     modelRuntime: auth.modelRuntime,
     flagship,
     recheckAllowance: () => antigravity.press().then(() => quota.refresh("demand")),

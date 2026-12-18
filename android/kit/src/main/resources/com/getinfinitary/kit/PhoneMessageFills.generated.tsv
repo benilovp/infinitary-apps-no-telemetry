@@ -6125,7 +6125,6 @@ settingsPlacePath	section,setting
 settingsPlaceSection	section	
 settingsPlaceWordsCostLimit		
 settingsPlaceWordsCrewLabels		
-settingsPlaceWordsDiagnostics		
 settingsPlaceWordsDictation		
 settingsPlaceWordsInbox		
 settingsPlaceWordsKeyboardPreset		
@@ -6695,22 +6694,9 @@ settingsSharingCardLinkUntil	date
 settingsSharingCardLinks		
 settingsSharingCardLinksDescription		
 settingsSharingCardLinksNone		
-settingsSharingCatalog		
-settingsSharingCatalogNote		
 settingsSharingContribution		
 settingsSharingContributionDescription		
-settingsSharingDiagnostics		
-settingsSharingDiagnosticsLocked		
-settingsSharingDiagnosticsNowhere	summary	
-settingsSharingDiagnosticsSent	destination,summary	
-settingsSharingDiagnosticsSentTitle		
-settingsSharingDiagnosticsWaiting		
-settingsSharingEventIosSceneLevel		
-settingsSharingEventOutputReported		
 settingsSharingHeading		
-settingsSharingInstallId		
-settingsSharingInstallIdNote	place	
-settingsSharingNoInstallId		
 settingsSharingNoRecords		
 settingsSharingPrivacyPolicy		
 settingsSharingReading		
@@ -6720,7 +6706,6 @@ settingsSharingReportAppCard
 settingsSharingReportNoCard		
 settingsSharingReportOnlyPhone		
 settingsSharingTerms		
-settingsSharingUpdateCheck		
 settingsSharingWhatWouldLeave	place	
 settingsSoundAmbientMusic		
 settingsSoundAmbientMusicDescription		
@@ -7464,10 +7449,6 @@ shellCursorPick
 shellCursorPickNext		
 shellCursorQuestions		
 shellCursorSelect		
-shellDiagnosticsOk		
-shellDiagnosticsRetry		
-shellDiagnosticsSaving		
-shellDiagnosticsTurnOff		
 shellGateBack		
 shellGateChoiceAnother		
 shellGateChoiceAnotherSub		

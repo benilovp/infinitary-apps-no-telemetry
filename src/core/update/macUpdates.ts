@@ -6,7 +6,6 @@ import { isAlphaVersion, isNewerVersion, isStableVersion } from "@shared/semver"
 import type { UpdateChannel, UpdateInstallResult, UpdateStatus } from "@shared/update";
 import { UPDATE_LATER, UPDATE_NOTICES, UPDATE_PROBLEMS } from "@shared/updateWords";
 import { appPathsFor } from "../paths";
-import type { ActiveMark, ActiveMarks } from "./activeMark";
 import { type ChannelPolicy, lockedChannel } from "./channelLock";
 import type { MacInstallation } from "./macInstallation";
 import {
@@ -29,12 +28,7 @@ export class MacUpdateProblem extends Error {}
 export class MacUpdateReadyProblem extends MacUpdateProblem {}
 export type MacUpdateDriver = {
   installation: MacInstallation;
-  /**
-   * Reads the channel's feed. A `mark` rides that read alone, never a
-   * download, and the driver calls its `answered` once the feed was read
-   * (`src/core/update/activeMark.ts`).
-   */
-  check: (channel: UpdateChannel, mark?: ActiveMark) => Promise<MacUpdateOffer | null>;
+  check: (channel: UpdateChannel) => Promise<MacUpdateOffer | null>;
   /**
    * Reads one exact version's own published manifest, whatever channel
    * offers it (docs/view.md, "Following the home's version"): its offer
@@ -94,8 +88,6 @@ export function createMacUpdateChecker(options: {
   now?: () => number;
   /** Saves the crew's work before the copy is replaced (`createUpdateSaving`). */
   saving?: UpdateSaving;
-  /** The daily and monthly mark an installed copy's feed read carries; absent, none. */
-  activeMarks?: ActiveMarks;
   /**
    * This computer's administrator policy: a channel it locks is the one
    * read, over the saved choice, which stays saved for when no policy
@@ -212,8 +204,7 @@ export function createMacUpdateChecker(options: {
         await options.policy?.ready;
         const wanted = reads();
         persist();
-        const mark = options.activeMarks?.next() ?? undefined;
-        const next = await options.driver.check(wanted, mark);
+        const next = await options.driver.check(wanted);
         if (reading !== generation) return status();
         if (
           next &&

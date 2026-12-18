@@ -352,7 +352,7 @@ export async function createServices(
   const preferences = new ShellPreferencesService(settings, emit);
   // Boot recovery and the inbox below word their turns in the captain's choice.
   await speakChoice(settings.getAppearance().language, options.computerLanguage);
-  const sharing = startHomeSharing({ host, settings, emit, tasks, policy });
+  const sharing = startHomeSharing({ settings, emit, tasks });
   const { launchWatch, enteredSafeMode, personalPanelsEnabled } = watchHomeLaunch({
     settings,
     standIns,
@@ -413,7 +413,7 @@ export async function createServices(
   let scheduleWorkPresentation: (trigger?: string) => void = () => {};
   let crewCountsPass: () => void = () => {};
   // Every event broadcast passes one seam (eventSeam.ts).
-  const eventSeam = createEventSeam({ tasks, activity, sharing, crewLive, emit });
+  const eventSeam = createEventSeam({ tasks, activity, crewLive, emit });
   const broadcastEvent = eventSeam.broadcastEvent;
   const modelLabel = (model: string) => slots.nameOf(parseOfferingKey(model));
   // The record's Activity, timeline and transcripts read what each crewmate did from its kept sessions.
@@ -594,13 +594,6 @@ export async function createServices(
   } = homeDevices;
   budgetCopies = () => deviceSignIns.view().flatMap((computer) => budgetCopiesOf(computer.signIns));
   const deviceById = (id: string) => devices.list().find((device) => device.id === id);
-  // A phone that left the list drops its Diagnostics install ID
-  // (docs/sharing.md, "A phone's events"); an unreadable list drops none.
-  const keepPhones = () => {
-    if (devices.readable()) sharing.keepPhones((deviceId) => devices.holds(deviceId));
-  };
-  keepPhones();
-  devices.subscribe(keepPhones);
   const { tailscale, stopTailscalePolicy } = startHomeTailscale({
     policy,
     paths,
@@ -1100,7 +1093,6 @@ export async function createServices(
     supervisor,
     tasks,
     broadcastEvent,
-    settings,
     resumeProjectSetups: (host) => projectSetups.resumeAfterSignIn(host),
   });
   // The quiet-crewmate watchdog (P4): a stalled turn surfaces instead of
@@ -1228,7 +1220,6 @@ export async function createServices(
     forges,
     integrations,
     secrets,
-    sharing,
     auth,
     flagship,
     quota,
@@ -1491,7 +1482,6 @@ export async function createServices(
     hasConnections: () => integrations.hasConnections() || devices.mayHoldDevices(),
     supervisor,
     cardDrafts,
-    sharing,
     deviceSetup,
     now: ticker.now,
     emit,
@@ -1673,7 +1663,7 @@ export async function createServices(
     runbooks,
     preferences,
     sharing,
-    reports: new OutputReports(sharing, {
+    reports: new OutputReports({
       card: (cardId) => cardStore.get(cardId) ?? cardStore.past(cardId) ?? null,
       taskProvider: (taskId) => newestProvider(tasks.archive.recordedSessions(taskId)),
       firstmateProvider: () => firstmate.modelRef()?.provider ?? null,

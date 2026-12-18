@@ -251,17 +251,14 @@ It is never a card, toast or setting of its own, and it offers no reward.
 
 - **When it shows** (`starAskDue`).
   Only on a note that lists changes, once the person's crew has finished three tasks (`firstRun.thirdCrewmateDoneAt`), at most three times and 30 or more days after the last.
-  It stops for good once the person's github.com sign-in shows a star, or once they opened the project's page.
-  With a github.com sign-in on file and no answer read yet, the note goes without it.
+  It stops for good once they opened the project's page, or once a star answer an earlier version read shows a star.
 - **What the button does.**
   It is a plain link to `https://github.com/infinitary-labs/infinitary-apps`, where the person stars it themselves; the app never stars anything, since GitHub forbids automated starring.
   Opening that address from a window of the computer that keeps the record stamps `starAsk.openedAt` (`src/main/ipc/index.ts`); a window controlling another computer, and the phone, record nothing.
-- **The star read** (`StarRead`, `src/core/forge/starRead.ts`).
-  Each time the github.com sign-in's health turns ok, as it does at each start, the app asks GitHub `GET /user/starred/infinitary-labs/infinitary-apps` through that sign-in, at most once a day and only while the ask could still show.
-  204 is starred and 404 is not; any other answer or a failure keeps the last one.
-  The answer waits on the record for the next note, which is built offline; nothing reaches Infinitary's makers.
+- **No star read.**
+  The app never asks GitHub whether the person starred the project.
 - **The record.**
-  `starAsk` on the version tracking record keeps each show, the visit and the last answer (`src/shared/releaseTracking.ts`).
+  `starAsk` on the version tracking record keeps each show, the visit and any star answer an earlier version read (`src/shared/releaseTracking.ts`).
   A show is stamped in the same transaction as its note's delivery, so a failed write counts none.
 - **Its words** are saved facts (`saidMark`, docs/i18n.md "Saved facts"), so each window and the phone word them in their own language.
 

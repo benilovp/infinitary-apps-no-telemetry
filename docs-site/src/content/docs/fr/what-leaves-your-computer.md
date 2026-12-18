@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "9562339faafa13f8"
+    "e86f090ab28c7468"
   "#your-work-goes-to-the-provider-you-chose":
     "d55dc74bf411fb34"
   "#web-searches-your-crew-makes":
@@ -25,19 +25,19 @@ source:
   "#your-organizations-policy-address":
     "7ce905f7ff0efbf8"
   "#update-checks":
-    "dc02838934dd39d1"
+    "abda40aac9730328"
   "#dictation":
     "50cb335e9e7c664b"
-  "#diagnostics-the-one-switch-that-sends-to-us":
-    "485c88a310d6adaf"
+  "#no-usage-events":
+    "fa3b00f9f4bf95a2"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
-    "8b92bca7ddb2db0f"
+    "f0e7faaa1a50abe1"
   "#secrets":
     "26a4b6c8e6cbe564"
 title: Ce qui quitte votre ordinateur
-description: Ce qu’envoie Infinitary, où cela va, et le seul interrupteur qui nous envoie quoi que ce soit.
+description: Ce qu’envoie Infinitary et où cela va.
 ---
 
 Infinitary s’exécute sur votre ordinateur, avec les abonnements que vous avez déjà.
@@ -155,9 +155,7 @@ Les administrateurs la mettent en place comme le décrit [Gérer Infinitary dans
 ## Les recherches de mises à jour {#update-checks}
 
 Infinitary recherche une version plus récente toutes les quelques heures, à l’endroit où ses versions sont publiées.
-Cette recherche n’envoie aucun de vos contenus et aucun identifiant.
-La première recherche de chaque jour, et la première de chaque mois, indique aussi qu’elle est la première, pour qu’Infinitary Labs puisse compter combien d’ordinateurs utilisent Infinitary.
-Cela se produit quel que soit l’interrupteur **Diagnostics**, et une copie installée avec Homebrew ne l’envoie pas.
+Cette recherche n’envoie aucun de vos contenus, aucun identifiant et rien sur la fréquence à laquelle vous utilisez Infinitary.
 Une nouvelle version n’est téléchargée que lorsque vous choisissez de mettre à jour.
 Vous pouvez aussi appuyer vous-même sur **Rechercher les mises à jour**.
 Voir [Mettre à jour et supprimer Infinitary](/fr/update-and-remove/).
@@ -167,32 +165,11 @@ Voir [Mettre à jour et supprimer Infinitary](/fr/update-and-remove/).
 La dictée transforme votre voix en mots sur votre ordinateur.
 La première fois que vous l’utilisez, elle demande avant de télécharger une fois son modèle vocal.
 
-## Diagnostics, le seul interrupteur qui nous envoie quelque chose {#diagnostics-the-one-switch-that-sends-to-us}
+## Aucun événement d’utilisation {#no-usage-events}
 
-Réglages → **Général** → **Partage** contient l’interrupteur **Diagnostics**.
-C’est le seul interrupteur qui nous envoie quoi que ce soit ; sans lui, seuls nous parviennent la mention « première du jour » et « première du mois » de la recherche de mises à jour ci-dessus, que **Partage** décrit aussi, la question du menu d’une carte pour savoir si les liens de cartes sont ouverts (ci-dessus), et un signalement que vous envoyez depuis votre téléphone (ci-dessous).
-Il est activé sauf si vous le désactivez, et rien dans l’app n’en dépend.
-
-À votre premier lancement, un avis sous la zone de message indique ce qu’il envoie, avec **Désactiver** et **OK**.
-Rien n’est envoyé tant que vous n’avez pas répondu.
-
-Diagnostics envoie des événements d’utilisation anonymes :
-
-- l’ouverture de l’app,
-- votre second qui termine ou échoue un tour, avec seulement le type d’échec,
-- l’avancement de la première configuration,
-- et, depuis un iPhone, un iPad ou un téléphone Android que vous avez ajouté, l’ouverture de l’app, sa configuration, un message envoyé et une carte répondue.
-
-Un téléphone Android envoie aussi le niveau de qualité auquel la scène de l’équipage s’est stabilisée : complet, léger ou sobre.
-Chaque événement transporte la version de l’app et un identifiant d’installation aléatoire.
-L’identifiant n’est lié à rien qui vous concerne ni à votre ordinateur, et il est remplacé chaque fois que Diagnostics est désactivé puis réactivé.
-Aucun texte que vous avez écrit, aucun nom et aucun chemin ne sont envoyés : jamais une conversation, du code ou une carte.
-Votre téléphone n’envoie rien lui-même ; votre ordinateur envoie ses événements sous le même interrupteur.
-
-Pour voir exactement ce qui partirait, ouvrez **Ce qui quitterait cet ordinateur** sous **Partage**.
-Cela affiche l’identifiant d’installation, ce qui attend d’être envoyé, ce qui a été envoyé, et chaque événement que Diagnostics peut envoyer.
-Désactivez **Diagnostics**, et plus rien n’est enregistré ni envoyé.
-Sur un ordinateur que gère votre organisation, son administrateur peut désactiver **Diagnostics** : la ligne affiche alors **Désactivé** et d’où vient la politique à la place de l’interrupteur, et rien n’est enregistré ni envoyé.
+Infinitary ne nous envoie aucun événement d’utilisation ni aucun identifiant d’installation, et il n’y a pas d’interrupteur **Diagnostics**.
+Votre téléphone n’en envoie pas non plus.
+Claude Code et Codex, qu’Infinitary lance pour votre second et votre équipage, tournent avec leurs propres rapports d’utilisation désactivés.
 
 ## Les avis que vous envoyez {#feedback-you-send}
 
@@ -209,20 +186,9 @@ Voir [Obtenir de l’aide](/fr/get-help/#send-feedback-from-the-app).
 
 ## Un signalement que vous envoyez depuis votre téléphone {#a-report-you-send-from-your-phone}
 
-Sur un iPhone, un iPad ou un téléphone Android, **Signaler** indique à Infinitary Labs qu’un modèle a écrit quelque chose d’offensant ou de nuisible.
-Il se trouve dans la barre du haut d’une carte, et dans le menu qu’ouvre un appui long sur une réponse de votre second.
-Avant que vous appuyiez sur **Envoyer le signalement**, le panneau énumère exactement ce qui part :
-
-- le motif que vous choisissez : offensant ou haineux, sexuel, violent ou dangereux, ou autre chose,
-- s’il s’agissait d’une carte ou d’une réponse, et si c’est votre second ou un équipier qui l’a écrit,
-- le type de modèle qui l’a écrit, comme Claude, ou seulement qu’il s’agissait d’une connexion personnalisée,
-- le type de votre téléphone et la version de l’app.
-
-Les mots eux-mêmes, votre travail, vos noms et l’identifiant d’installation ne partent jamais.
-Votre ordinateur envoie le signalement une seule fois, en privé, sous un identifiant aléatoire créé pour ce seul signalement, quel que soit l’interrupteur **Diagnostics**, puisque vous avez choisi de l’envoyer.
-Sur un ordinateur que gère votre organisation, avec Diagnostics désactivé, rien n’est envoyé, et le panneau le dit.
-Un signalement envoyé apparaît parmi ce qui a été envoyé, dans **Ce qui quitterait cet ordinateur**.
-Pour en dire plus, tapez `/feedback`.
+Sur un iPhone, un iPad ou un téléphone Android, **Signaler** se trouve dans la barre du haut d’une carte, et dans le menu qu’ouvre un appui long sur une réponse de votre second.
+Il n’envoie rien : le panneau indique que votre ordinateur n’a aucune adresse où envoyer les signalements.
+Pour nous parler de quelque chose qu’un modèle a écrit, tapez `/feedback`.
 
 ## Secrets {#secrets}
 

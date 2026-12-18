@@ -1,13 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
-import type { OutputReportSends } from "@shared/outputReport";
 import { describe, expect, it } from "vitest";
 import { type OutputReportReads, OutputReports } from "./outputReport";
 
-/**
- * INF-14415, the captain's choice "Privately to Infinitary Labs, typed facts
- * only, no words": a report names the kind of model (such as Claude), never a
- * custom connection's own name, and a card the app wrote is no model's words.
- */
 function reportsOn(firstmate: string | null, crew: string | null) {
   const reads: OutputReportReads = {
     card: (cardId) =>
@@ -19,8 +13,7 @@ function reportsOn(firstmate: string | null, crew: string | null) {
     taskProvider: () => crew,
     firstmateProvider: () => firstmate,
   };
-  const sends: OutputReportSends = "yes";
-  return new OutputReports({ reportSends: () => sends, sendReport: async () => "sent" }, reads);
+  return new OutputReports(reads);
 }
 
 describe("what a report names as its writer and model", () => {
@@ -30,7 +23,7 @@ describe("what a report names as its writer and model", () => {
       place: "reply",
       writer: "firstmate",
       model: { kind: "named", name: "Claude" },
-      sends: "yes",
+      sends: "nowhere",
     });
     expect(reports.preview({ place: "card", cardId: "card-firstmate" }).model).toEqual({
       kind: "named",
@@ -45,7 +38,7 @@ describe("what a report names as its writer and model", () => {
       place: "card",
       writer: "crewmate",
       model: { kind: "custom" },
-      sends: "yes",
+      sends: "nowhere",
     });
     expect(reportsOn(null, null).preview({ place: "card", cardId: "card-crew" }).model).toEqual({
       kind: "unknown",
@@ -60,5 +53,29 @@ describe("what a report names as its writer and model", () => {
     expect(() => reports.preview({ place: "card", cardId: "card-gone" })).toThrow(
       m.settingsSharingReportNoCard(),
     );
+  });
+});
+
+describe("sending a report", () => {
+  it("sends nothing and answers that there is nowhere to send it", () => {
+    const reports = reportsOn("anthropic-claude", "openai-codex");
+    expect(
+      reports.send({
+        target: { place: "card", cardId: "card-crew" },
+        reason: "violent",
+        device: "iphone",
+      }),
+    ).toEqual({ outcome: "nowhere" });
+  });
+
+  it("still refuses a card the app wrote", () => {
+    const reports = reportsOn("anthropic-claude", null);
+    expect(() =>
+      reports.send({
+        target: { place: "card", cardId: "card-app" },
+        reason: "other",
+        device: "ipad",
+      }),
+    ).toThrow(m.settingsSharingReportAppCard());
   });
 });

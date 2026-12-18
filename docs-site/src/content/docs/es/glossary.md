@@ -44,8 +44,6 @@ source:
     "ebc0a774ae62ad58"
   "#decision":
     "f7746dafcb680bde"
-  "#diagnostics":
-    "022a8fd60e082aaf"
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
@@ -253,12 +251,6 @@ Consulta [Tareas y tripulantes](/es/tasks-and-crewmates/).
 Una tarjeta que te pide elegir.
 Ofrece dos o tres opciones, y la que recomienda su autor es el botón principal.
 Consulta [Tarjetas y decisiones](/es/cards-and-decisions/#notes-and-decisions).
-
-### Diagnósticos {#diagnostics}
-
-El único interruptor que nos envía algo: eventos de uso anónimos, sin ningún texto que hayas escrito, sin nombres y sin rutas.
-Está en Configuración → **General**, en **Compartir**.
-Consulta [Lo que sale de tu computadora](/es/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 
 ## F {#f}
 

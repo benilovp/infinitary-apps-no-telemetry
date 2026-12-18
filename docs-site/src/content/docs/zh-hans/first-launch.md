@@ -12,8 +12,6 @@ source:
     "854ccbe3edcaf9a2"
   "#if-your-first-mate-already-lives-on-another-computer":
     "d8878be2e3628b82"
-  "#the-diagnostics-notice":
-    "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
     "b46ed796cb1e9b44"
   "#your-first-crewmate":
@@ -151,14 +149,6 @@ Infinitary 会问一次是否要从那里控制你的大副；点击“**从这�
 如果窗口旁边是你自己从“终端”启动的 Infinitary，它会保留那个 Infinitary 的大副，两种方式都不提供；要使用它们，请先停止那个 Infinitary。
 Windows PC 只显示“**粘贴它的链接**”和“**通过地址加入**”。
 请参阅[你的其他电脑](/zh-hans/your-other-computers/)。
-
-## 诊断通知 {#the-diagnostics-notice}
-
-消息框下方的通知会说明“诊断”发送什么，以及它从不包含你输入的内容。
-无论是否已连接订阅，它都会显示，并且会一直留着，直到你做出回应。
-选择“**好**”保持开启，或选择“**关闭**”。
-你之后可以在[设置](/zh-hans/settings/#general)中更改。
-请参阅[哪些内容会离开你的电脑](/zh-hans/what-leaves-your-computer/)。
 
 ## 登录后首先看到的界面 {#what-greets-you-after-sign-in}
 

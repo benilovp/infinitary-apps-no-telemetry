@@ -1,19 +1,10 @@
-import {
-  DIAGNOSTIC_EVENT_NAMES,
-  DIAGNOSTIC_EVENTS,
-  type DiagnosticEventName,
-  type DiagnosticEventSpec,
-} from "@shared/diagnostics";
 import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import type { ManagedPolicy } from "@shared/managedPolicy";
-import {
-  DIAGNOSTICS_NOTHING_WAITING,
-  DIAGNOSTICS_SUMMARY,
-  type SharingAskAnswer,
-  type SharingChannel,
-  type SharingPreview,
-  type SharingView,
+import type {
+  SharingAskAnswer,
+  SharingChannel,
+  SharingPreview,
+  SharingView,
 } from "@shared/sharing";
 import { PRIVACY_POLICY_PAGE } from "@shared/sitePages";
 import type React from "react";
@@ -22,74 +13,18 @@ import { useShellStore } from "../app/store";
 import { Button, Disclosure, Empty, Switch } from "../design";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
 import { waitsForUpdate } from "../devices/viewWords";
-import { PolicyLockedLine, PolicyLockedValue, useManagedPolicy } from "./policyLock";
-import {
-  ROW_GAP,
-  SECTION_GAP,
-  SETTINGS_QUIET_TEXT,
-  SectionLabel,
-  SettingError,
-  SettingRow,
-} from "./settingRows";
+import { ROW_GAP, SECTION_GAP, SectionLabel, SettingError, SettingRow } from "./settingRows";
 import { useSettingSave } from "./useSettingSave";
 
-/**
- * The two switches (roadmap 1.4, `docs/sharing.md`): the Sharing section of
- * Settings -> General. Diagnostics - a fixed set of anonymous events with
- * the app version and a random install ID (`src/shared/diagnostics.ts`) -
- * is on out of the box and this switch is its opt-out; contribution is
- * off. No feature is gated on either.
- *
- * The section keeps three promises on screen: what a channel sends is
- * SHOWN before its first send (the first-launch notice, or this viewer -
- * turning a switch on that was never shown opens it, and the core sends
- * nothing until it has painted and said so), it stays INSPECTABLE
- * afterwards (the viewer lists what was sent), and the terms in force are
- * the ones this build ships (the file rendered under "The terms", bundled
- * beside the code).
- *
- * The contribution switch and "The terms" exist only once the terms are
- * published; until then the section has one switch and shows no terms.
- * The unpublished draft is not in force, and it describes a build where
- * Diagnostics is absent - shown under the switch that is on, it would
- * contradict the row above it. The row, the viewer and the alpha notice
- * are what describe an unpublished build (`docs/sharing.md`).
- */
-
-const CHANNELS: readonly SharingChannel[] = ["diagnostics", "contribution"];
-
-/** The install ID's promise, said wherever the ID is. */
-export function installIdNote(place: { this: string }): string {
-  return m.settingsSharingInstallIdNote({ place: place.this });
-}
-
-/** The rows' words: one function, so a build's honesty is a fact of the view, not the copy. */
-export function sharingRowDescription(view: SharingView, channel: SharingChannel): string {
-  if (channel === "diagnostics") {
-    return view.diagnosticsDestination
-      ? m.settingsSharingDiagnosticsSent({
-          summary: DIAGNOSTICS_SUMMARY,
-          destination: view.diagnosticsDestination,
-        })
-      : m.settingsSharingDiagnosticsNowhere({ summary: DIAGNOSTICS_SUMMARY });
-  }
-  return m.settingsSharingContributionDescription();
-}
-
 export function channelsAwaitingView(view: SharingView): SharingChannel[] {
-  return CHANNELS.filter(
-    (channel) =>
-      view[channel].enabled &&
-      view[channel].viewedAt === null &&
-      (channel === "diagnostics" ? view.diagnosticsDestination !== null : view.termsPublished),
-  );
+  return view.termsPublished && view.contribution.enabled && view.contribution.viewedAt === null
+    ? ["contribution"]
+    : [];
 }
 
 /** Everything the section paints, from the values alone (tested as markup). */
 export type SharingSectionViewProps = {
   view: SharingView | null;
-  /** The administrator's policy, for the source a locked row names. */
-  policy?: ManagedPolicy | null;
   refusal?: { channel: SharingChannel; message: string } | null;
   /** A change is still being saved: the switches wait for its answer. */
   saving?: boolean;
@@ -103,7 +38,6 @@ export type SharingSectionViewProps = {
 
 export function SharingSectionView({
   view,
-  policy = null,
   refusal = null,
   saving = false,
   preview,
@@ -114,43 +48,16 @@ export function SharingSectionView({
   onTerms,
 }: SharingSectionViewProps) {
   const place = useFirstMatePlace();
-  const pendingCount = preview
-    ? preview.diagnostics.pending.length +
-      (view?.termsPublished ? preview.contribution.pendingCount : 0)
-    : undefined;
   return (
     <div data-sharing-section style={{ marginTop: SECTION_GAP }}>
       <SectionLabel>{m.settingsSharingHeading()}</SectionLabel>
       <div style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>
-        {view?.diagnosticsLocked ? (
-          <SettingRow
-            id="diagnostics"
-            title={m.settingsSharingDiagnostics()}
-            description={m.settingsSharingDiagnosticsLocked()}
-            detail={<PolicyLockedLine policy={policy} policyKey="disableDiagnostics" />}
-            control={<PolicyLockedValue>{m.settingsPolicyOff()}</PolicyLockedValue>}
-          />
-        ) : (
-          <SettingRow
-            id="diagnostics"
-            error={refusal?.channel === "diagnostics" ? refusal.message : null}
-            title={m.settingsSharingDiagnostics()}
-            description={view ? sharingRowDescription(view, "diagnostics") : DIAGNOSTICS_SUMMARY}
-            control={
-              <Switch
-                checked={view?.diagnostics.enabled ?? false}
-                disabled={!view || saving}
-                onChange={(checked) => onSwitch("diagnostics", checked)}
-              />
-            }
-          />
-        )}
         {view?.termsPublished ? (
           <SettingRow
             id="contribution"
             error={refusal?.channel === "contribution" ? refusal.message : null}
             title={m.settingsSharingContribution()}
-            description={sharingRowDescription(view, "contribution")}
+            description={m.settingsSharingContributionDescription()}
             control={
               <Switch
                 checked={view.contribution.enabled}
@@ -160,14 +67,6 @@ export function SharingSectionView({
             }
           />
         ) : null}
-        {/* The one thing that leaves for us whatever the switches say: the update
-            check's active mark (docs/sharing.md, "The update check's active mark"). */}
-        <p
-          data-sharing-update-check
-          style={{ margin: 0, fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT }}
-        >
-          {m.settingsSharingUpdateCheck()}
-        </p>
         <div data-sharing-privacy>
           <Button
             variant="secondary"
@@ -179,16 +78,16 @@ export function SharingSectionView({
             {m.settingsSharingPrivacyPolicy()}
           </Button>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 6, margin: "0 -6px 0" }}>
-          <Disclosure
-            label={m.settingsSharingWhatWouldLeave({ place: place.this })}
-            count={pendingCount}
-            open={viewerOpen}
-            onToggle={onViewer}
-          >
-            {viewerOpen ? <PayloadViewer view={view} preview={preview} /> : null}
-          </Disclosure>
-          {view?.termsPublished ? (
+        {view?.termsPublished ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: 6, margin: "0 -6px 0" }}>
+            <Disclosure
+              label={m.settingsSharingWhatWouldLeave({ place: place.this })}
+              count={preview?.contribution.pendingCount}
+              open={viewerOpen}
+              onToggle={onViewer}
+            >
+              {viewerOpen ? <PayloadViewer preview={preview} /> : null}
+            </Disclosure>
             <Disclosure
               label={m.settingsSharingTerms()}
               count={view.termsVersion}
@@ -197,21 +96,14 @@ export function SharingSectionView({
             >
               {termsOpen ? <Terms /> : null}
             </Disclosure>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
       </div>
     </div>
   );
 }
 
-/** The payload, exactly as it would go (or went), one record at a time. */
-function PayloadViewer({
-  view,
-  preview,
-}: {
-  view: SharingView | null;
-  preview: SharingPreview | null;
-}) {
+function PayloadViewer({ preview }: { preview: SharingPreview | null }) {
   if (!preview) {
     return (
       <div data-sharing-viewer style={{ padding: "6px 6px 2px" }}>
@@ -219,58 +111,29 @@ function PayloadViewer({
       </div>
     );
   }
-  const diagnosticsOn = view?.diagnostics.enabled ?? false;
   return (
     <div
       data-sharing-viewer
       style={{ display: "flex", flexDirection: "column", gap: 14, padding: "6px 6px 2px" }}
     >
-      <InstallId installId={view?.diagnostics.installId ?? null} />
       <RecordList
-        title={m.settingsSharingDiagnosticsWaiting()}
-        kind="diagnostics-pending"
-        records={preview.diagnostics.pending.map((record) => ({
-          key: `${record.at}-${record.name}`,
-          name: record.name,
-          at: record.at,
-          body: record.body,
+        title={
+          preview.contribution.pendingCount > preview.contribution.pending.length
+            ? m.settingsSharingRecordsWaitingNewest({
+                shown: String(preview.contribution.pending.length),
+                total: String(preview.contribution.pendingCount),
+              })
+            : m.settingsSharingRecordsWaiting()
+        }
+        kind="contribution-pending"
+        records={preview.contribution.pending.map((record, index) => ({
+          key: `${String(record.ref ?? index)}-${String(record.taskId ?? "")}`,
+          name: String(record.ref ?? "decision"),
+          at: typeof record.at === "number" ? record.at : null,
+          body: record,
         }))}
-        empty={diagnosticsOn ? DIAGNOSTICS_NOTHING_WAITING.on : DIAGNOSTICS_NOTHING_WAITING.off}
+        empty={m.settingsSharingNoRecords()}
       />
-      {preview.diagnostics.sent.length > 0 ? (
-        <RecordList
-          title={m.settingsSharingDiagnosticsSentTitle()}
-          kind="diagnostics-sent"
-          records={preview.diagnostics.sent.map((record) => ({
-            key: `${record.at}-${record.name}`,
-            name: record.name,
-            at: record.at,
-            body: record.body,
-          }))}
-          empty=""
-        />
-      ) : null}
-      <EventCatalog />
-      {view?.termsPublished ? (
-        <RecordList
-          title={
-            preview.contribution.pendingCount > preview.contribution.pending.length
-              ? m.settingsSharingRecordsWaitingNewest({
-                  shown: String(preview.contribution.pending.length),
-                  total: String(preview.contribution.pendingCount),
-                })
-              : m.settingsSharingRecordsWaiting()
-          }
-          kind="contribution-pending"
-          records={preview.contribution.pending.map((record, index) => ({
-            key: `${String(record.ref ?? index)}-${String(record.taskId ?? "")}`,
-            name: String(record.ref ?? "decision"),
-            at: typeof record.at === "number" ? record.at : null,
-            body: record,
-          }))}
-          empty={m.settingsSharingNoRecords()}
-        />
-      ) : null}
     </div>
   );
 }
@@ -280,89 +143,6 @@ const viewerHeading: React.CSSProperties = {
   color: "var(--fg-2)",
   fontWeight: 500,
 };
-
-const viewerNote: React.CSSProperties = {
-  fontSize: "var(--text-xs)",
-  lineHeight: 1.5,
-  color: "var(--fg-3)",
-};
-
-/** The one identifier every event carries, shown as it goes. */
-function InstallId({ installId }: { installId: string | null }) {
-  const place = useFirstMatePlace();
-  return (
-    <div data-sharing-install-id style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-      <div style={viewerHeading}>{m.settingsSharingInstallId()}</div>
-      <code
-        style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: "var(--text-sm)",
-          color: installId ? "var(--fg-1)" : "var(--fg-3)",
-          wordBreak: "break-all",
-        }}
-      >
-        {installId ?? m.settingsSharingNoInstallId()}
-      </code>
-      <div style={viewerNote}>{installIdNote(place)}</div>
-    </div>
-  );
-}
-
-/**
- * Event descriptions the catalog words, in every language; an event missing here still shows the allowlist's English
- * ("Words still typed in the code", `docs/i18n.md`).
- */
-const CATALOG_DESCRIPTIONS: Partial<Record<DiagnosticEventName, () => string>> = {
-  ios_scene_level: m.settingsSharingEventIosSceneLevel,
-  output_reported: m.settingsSharingEventOutputReported,
-};
-
-/**
- * Every event Diagnostics can send and every field it carries, read from
- * the allowlist itself (`src/shared/diagnostics.ts`), so the list cannot
- * drift from what the wire allows.
- */
-function EventCatalog() {
-  return (
-    <div data-sharing-catalog style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-      <div style={viewerHeading}>{m.settingsSharingCatalog()}</div>
-      <div style={viewerNote}>{m.settingsSharingCatalogNote()}</div>
-      {DIAGNOSTIC_EVENT_NAMES.map((name) => {
-        const spec: DiagnosticEventSpec = DIAGNOSTIC_EVENTS[name];
-        const fields = Object.entries(spec.fields);
-        return (
-          <div
-            key={name}
-            data-sharing-catalog-event={name}
-            style={{ display: "flex", flexDirection: "column", gap: 2 }}
-          >
-            <div style={{ display: "flex", gap: "var(--space-3)", alignItems: "baseline" }}>
-              <code
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "var(--text-xs)",
-                  color: "var(--fg-1)",
-                }}
-              >
-                {name}
-              </code>
-              <span style={viewerNote}>{CATALOG_DESCRIPTIONS[name]?.() ?? spec.description}</span>
-            </div>
-            {fields.map(([field, fieldSpec]) => (
-              <div
-                key={field}
-                data-sharing-catalog-field={field}
-                style={{ ...viewerNote, fontFamily: "var(--font-mono)", paddingInlineStart: 12 }}
-              >
-                {field}: {fieldSpec.type === "enum" ? fieldSpec.values.join(" | ") : fieldSpec.type}
-              </div>
-            ))}
-          </div>
-        );
-      })}
-    </div>
-  );
-}
 
 type ViewerRecord = { key: string; name: string; at: number | null; body: unknown };
 
@@ -527,7 +307,6 @@ function Terms() {
 /** The section wired to the core: reads once, follows every push, writes through. */
 export function SharingSection() {
   const save = useSharingSave();
-  const policy = useManagedPolicy();
   const view = save.value;
   // Which switch the last change was, so a refusal is told beside it.
   const [changed, setChanged] = useState<SharingChannel | null>(null);
@@ -568,7 +347,6 @@ export function SharingSection() {
   return (
     <SharingSectionView
       view={view}
-      policy={policy}
       refusal={changed && save.error ? { channel: changed, message: save.error } : null}
       saving={save.saving}
       preview={preview}
@@ -584,15 +362,8 @@ export function SharingSection() {
   );
 }
 
-/**
- * The sharing view for a control that changes it (../settings/settingSave.ts):
- * read on opening, following every push, and read again after a refused
- * change. A view that cannot be read shows nothing; only a change of the
- * person's own says why it failed. The first-launch notice shares this writer
- * and supplies its own recovery hint because it lives outside Settings.
- */
-export function useSharingSave(recoveryHint?: string) {
-  const save = useSettingSave(() => window.infinitary.settings.getSharing(), recoveryHint);
+export function useSharingSave() {
+  const save = useSettingSave(() => window.infinitary.settings.getSharing());
   const waits = useShellStore((s) => waitsForUpdate(s.thisMac));
   useEffect(() => {
     if (!waits) void save.refresh();

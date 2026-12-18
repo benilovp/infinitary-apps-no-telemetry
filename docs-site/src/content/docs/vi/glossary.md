@@ -44,8 +44,6 @@ source:
     "ebc0a774ae62ad58"
   "#decision":
     "f7746dafcb680bde"
-  "#diagnostics":
-    "022a8fd60e082aaf"
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
@@ -253,12 +251,6 @@ Xem [Tác vụ và thủy thủ](/vi/tasks-and-crewmates/).
 Một thẻ yêu cầu bạn lựa chọn.
 Thẻ đưa ra hai hoặc ba lựa chọn, và lựa chọn mà người viết đề xuất là nút chính.
 Xem [Thẻ và quyết định](/vi/cards-and-decisions/#notes-and-decisions).
-
-### Chẩn đoán {#diagnostics}
-
-Công tắc duy nhất gửi bất cứ thứ gì tới chúng tôi: các sự kiện sử dụng ẩn danh, không có văn bản bạn viết, không có tên và không có đường dẫn.
-Công tắc nằm trong Cài đặt → **Chung**, dưới mục **Chia sẻ**.
-Xem [Những gì rời khỏi máy tính của bạn](/vi/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 
 ## F {#f}
 

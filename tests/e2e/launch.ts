@@ -11,7 +11,6 @@ import {
 import { CONNECTION_PORT } from "@shared/connection";
 import type { PresetId } from "@shared/keyPresets";
 import { withoutAwsEnvironment } from "../../src/shared/awsEnvironment";
-import { markActiveToday } from "../helpers/activeMark";
 import { budgetTimer } from "../helpers/budgets";
 import { claimedPort } from "../helpers/claimedPort";
 import { standInDnsSd } from "../helpers/dnsSdStandIn";
@@ -622,11 +621,6 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
   // userData after the first app has quit. scratchDir removes them when this
   // Playwright worker exits, inside the run's private TMPDIR either way.
   const userDataDir = options.userDataDir ?? scratchDir("infinitary-e2e-");
-  // An emulated installed build reads the real release feed, as a Linux copy
-  // on any computer since its host composition reads Linux: a fresh folder
-  // would count every packaged launch as one more Linux copy marking a new
-  // month (docs/sharing.md, "The update check's active mark").
-  if (options.packaged) markActiveToday(userDataDir);
   const homeDir = options.homeDir ?? scratchDir("infinitary-home-");
   options.prepareHome?.(homeDir);
 

@@ -13,7 +13,7 @@ The shape and the merge are `src/shared/managedPolicy.ts`; the reader is `src/co
 | `allowRemoteAccess` | allow list of `phones`, `computer-windows`, `work-computers` and `this-computer-users` | The kinds of remote connection that stay allowed, in both directions; every other kind is closed ("Remote access by kind", below). |
 | `requireLocalApproval` | switch | `true` keeps remote access on but asks first: no other device drives this computer until the person at it says yes ("A yes on this computer", below). |
 | `restrictLoopbackMcp` | switch | `true` limits an MCP server, or its sign-in, on this computer to `localhost` or `127.0.0.1` with a written port from 1024 to 65535 (`docs/integrations.md`, "MCP servers"). |
-| `disableDiagnostics` | switch | `true` turns off Diagnostics: its install ID, the events waiting and every paired phone's events are dropped, and nothing is kept or sent (`docs/sharing.md`, "The administrator's policy"). |
+| `disableDiagnostics` | switch | Read and listed, since the key is part of the published contract; with no Diagnostics, it changes nothing (`docs/sharing.md`, "The administrator's policy"). |
 | `disableCardSharing` | switch | `true` turns off sharing cards as links: no card offers Share, the panel refuses Create link and Update link, and Settings > General says so under Card links, where the open links stay listed to copy or end (`docs/card-links.md`, "Which cards offer Share"). |
 | `disableUsageConnection` | switch | `true` turns off the person's own reporting connection in Settings > Intelligence: none can be added or edited, and a saved one sends nothing and drops what waits, while it stays saved with Remove still offered (`docs/usage-report.md`, "Under an administrator's policy"). A company's Claude Code reporting setup is not this connection and keeps reporting. |
 | `disablePersonalResources` | switch | `true` turns off the person's own global instructions and skills, and their own runbooks, copies of built-ins included (`docs/personal-resources.md`, `docs/runbooks.md`). |
@@ -57,7 +57,7 @@ Every other key a source names is listed in Settings and does nothing, so a poli
 A Mac profile's own `Payload…` keys belong to the profile and are not listed.
 
 This page covers reading, reporting and showing the policy; a part that a key turns off says on its own page how it reads the effective policy below.
-Diagnostics, the usage report and shared cards leave only from the computer that keeps the first mate, so `disableDiagnostics`, `disableUsageConnection` and `disableCardSharing` follow that computer's own policy alone.
+The usage report and shared cards leave only from the computer that keeps the first mate, so `disableUsageConnection` and `disableCardSharing` follow that computer's own policy alone.
 
 ## Sources
 
@@ -281,7 +281,7 @@ MCP servers run only on the home, so `restrictLoopbackMcp` reads the home's own 
 `allowedMcpServers` and `deniedMcpTools` read the home's policy too for what starts, what Settings shows and the first mate's calls, and a task's policy for that task's calls, so a computer's own policy holds for work sent to it ("MCP servers", below).
 A side built before that key sends no value for it, which reads as off (`restrict-loopback-mcp.md`).
 A crew session's approval mode and runbooks are worked out once more where it runs ("A session's own computer", below), so a computer's own policy holds even before its home has read it.
-Diagnostics and the reporting connection leave from the computer that keeps them, so each key reads that computer's own policy (`startHomeSharing`, `usageReportRoutes`); a side built before them sends no value, which reads as off (`policy-locked-switches.md`).
+The reporting connection leaves from the computer that keeps it, so its key reads that computer's own policy (`usageReportRoutes`); a side built before it sends no value, which reads as off (`policy-locked-switches.md`).
 
 ## A session's own computer
 
@@ -336,7 +336,7 @@ The door listens on a loopback port of its own and writes its port and a random 
 ## A refused change
 
 Every writer of a part a key turns off refuses with `PolicyLocked` (`src/shared/managedPolicy.ts`), which carries the key and a reason naming the organization and the setting, in the person's language.
-The sharing service refuses turning Diagnostics on, while turning it off is the person's own choice and is taken, and the reporting connection refuses a save; a window, the first mate's settings actions and any other caller reach these through the same channels, so they read the same refusal.
+The reporting connection refuses a save; a window, the first mate's settings actions and any other caller reach it through the same channels, so they read the same refusal.
 Removing a saved reporting connection is never refused, since it only stops sending and forgets.
 
 ## The skill and personal-resource keys
@@ -451,8 +451,8 @@ The window reads the policy over `inf:policy:get` and follows the `inf:policy` p
 
 A setting a key locks also changes where it lives: its row shows its value, such as Off, in place of its control, with a line under it naming the sources that set it, as a value a repository's own settings file sets does (`docs/project-files.md`, "In Settings and on the phone").
 The pieces are `useManagedPolicy`, `PolicyLockedValue` and `PolicyLockedLine` (`src/renderer/src/settings/policyLock.tsx`), so every locked row reads alike.
-Settings > General's Diagnostics and Update channel rows, Settings > Intelligence's Usage reporting and Global instructions and skills rows, and each personal or locked runbook's row in Settings > Runbooks use them, the Update channel row with the sources its update status carries (`PolicySourcesLine`); the reporting row keeps Remove beside its value while a connection is saved, the one button Tab reaches there, and offers no Add or Edit.
-No phone page shows Diagnostics, Usage reporting or the update channel, and the phones' Settings shows no Global instructions and skills row; the phone's Runbooks page carries the personal runbook's policy words on that row's line, and a blocked added runbook's the same way, and keeps a locked runbook's switch with the organization's words under it while the home refuses its change (`phonePages.ts`).
+Settings > General's Update channel row, Settings > Intelligence's Usage reporting and Global instructions and skills rows, and each personal or locked runbook's row in Settings > Runbooks use them, the Update channel row with the sources its update status carries (`PolicySourcesLine`); the reporting row keeps Remove beside its value while a connection is saved, the one button Tab reaches there, and offers no Add or Edit.
+No phone page shows Usage reporting or the update channel, and the phones' Settings shows no Global instructions and skills row; the phone's Runbooks page carries the personal runbook's policy words on that row's line, and a blocked added runbook's the same way, and keeps a locked runbook's switch with the organization's words under it while the home refuses its change (`phonePages.ts`).
 Settings > General's Crew actions row offers the three modes in a select, with a mode the policy does not allow shown but not pickable, a line naming the mode the crew runs in when the pick is not allowed, and the sources behind the limit; setting a mode the policy does not allow is refused with `PolicyLocked`, from the window and the first mate's `crew-actions` action alike.
 
 ## Samples

@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "9562339faafa13f8"
+    "e86f090ab28c7468"
   "#your-work-goes-to-the-provider-you-chose":
     "d55dc74bf411fb34"
   "#web-searches-your-crew-makes":
@@ -25,19 +25,19 @@ source:
   "#your-organizations-policy-address":
     "7ce905f7ff0efbf8"
   "#update-checks":
-    "dc02838934dd39d1"
+    "abda40aac9730328"
   "#dictation":
     "50cb335e9e7c664b"
-  "#diagnostics-the-one-switch-that-sends-to-us":
-    "485c88a310d6adaf"
+  "#no-usage-events":
+    "fa3b00f9f4bf95a2"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
-    "8b92bca7ddb2db0f"
+    "f0e7faaa1a50abe1"
   "#secrets":
     "26a4b6c8e6cbe564"
 title: O que sai do seu computador
-description: O que o Infinitary envia, para onde vai e o único botão que envia algo para nós.
+description: O que o Infinitary envia e para onde vai.
 ---
 
 O Infinitary roda no seu computador, com as assinaturas que você já tem.
@@ -155,9 +155,7 @@ Os administradores configuram isso como descrito em [Gerenciar o Infinitary na s
 ## Verificações de atualização {#update-checks}
 
 O Infinitary verifica se há uma versão mais nova a cada poucas horas, no lugar onde as versões dele são publicadas.
-Essa verificação não envia nenhum conteúdo seu e nenhum ID.
-A primeira verificação de cada dia, e a primeira de cada mês, também diz que é a primeira, para que a Infinitary Labs possa contar quantos computadores usam o Infinitary.
-Isso acontece seja qual for a posição do botão **Diagnóstico**, e uma cópia instalada com o Homebrew não envia esse aviso.
+Essa verificação não envia nenhum conteúdo seu, nenhum ID e nada sobre a frequência com que você usa o Infinitary.
 Ele só baixa uma nova versão quando você escolhe atualizar.
 Você também pode pressionar **Verificar atualizações** por conta própria.
 Veja [Atualizar e remover o Infinitary](/pt-br/update-and-remove/).
@@ -167,32 +165,11 @@ Veja [Atualizar e remover o Infinitary](/pt-br/update-and-remove/).
 O Ditado transforma sua voz em palavras no seu computador.
 Na primeira vez que você o usa, ele pergunta antes de baixar, uma única vez, o modelo de fala dele.
 
-## Diagnóstico, o único botão que envia para nós {#diagnostics-the-one-switch-that-sends-to-us}
+## Nenhum evento de uso {#no-usage-events}
 
-Ajustes → **Geral** → **Compartilhamento** tem o botão **Diagnóstico**.
-É o único botão que envia algo para nós; sem ele, só chegam até nós o aviso de primeira do dia e primeira do mês da verificação de atualização, descrito acima, que **Compartilhamento** também explica, a pergunta do menu de um cartão sobre se os links de cartões estão abertos (acima) e uma denúncia que você envia do seu celular (abaixo).
-Ele fica ligado a menos que você o desligue, e nada no app depende dele.
-
-Na sua primeira abertura, um aviso abaixo da caixa de mensagem diz o que ele envia, com **Desativar** e **OK**.
-Nada é enviado até você responder.
-
-O Diagnóstico envia eventos de uso anônimos:
-
-- o app sendo aberto,
-- seu imediato terminando ou falhando uma rodada, com apenas o tipo de falha,
-- até onde chegou a configuração da primeira vez,
-- e, de um iPhone, iPad ou celular Android que você adicionou, o app sendo aberto, sendo configurado, uma mensagem enviada e um cartão respondido.
-
-Um celular Android também envia o nível de qualidade em que a cena da tripulação se estabilizou: completo, leve ou econômico.
-Cada evento leva a versão do app e um ID de instalação aleatório.
-O ID não está ligado a nada sobre você nem sobre seu computador, e é trocado sempre que o Diagnóstico é desligado e ligado de novo.
-Nenhum texto que você escreveu, nenhum nome e nenhum caminho são enviados: nunca uma conversa, código ou cartão.
-Seu celular não envia nada por conta própria; seu computador envia os eventos dele sob o mesmo botão.
-
-Para ver exatamente o que sairia, abra **O que sairia deste computador** em **Compartilhamento**.
-Ele mostra o ID de instalação, o que aguarda envio, o que foi enviado e todos os eventos que o Diagnóstico pode enviar.
-Desligue o **Diagnóstico**, e nada mais é registrado nem enviado.
-Em um computador que a sua organização gerencia, o administrador dela pode desativar o **Diagnóstico**: a linha passa a mostrar **Desativado** e de onde vem a política no lugar do botão, e nada é registrado nem enviado.
+O Infinitary não nos envia nenhum evento de uso nem ID de instalação, e não existe o botão **Diagnóstico**.
+Seu celular também não envia nenhum.
+O Claude Code e o Codex, que o Infinitary inicia para o seu imediato e a sua tripulação, rodam com os próprios relatórios de uso desativados.
 
 ## O feedback que você envia {#feedback-you-send}
 
@@ -209,20 +186,9 @@ Veja [Obter ajuda](/pt-br/get-help/#send-feedback-from-the-app).
 
 ## Uma denúncia que você envia do seu celular {#a-report-you-send-from-your-phone}
 
-Em um iPhone, iPad ou celular Android, **Denunciar** avisa à Infinitary Labs que um modelo escreveu algo ofensivo ou prejudicial.
-Ele fica na barra superior de um cartão e no menu que se abre com um toque longo em uma resposta do seu imediato.
-Antes de você pressionar **Enviar denúncia**, o painel lista exatamente o que vai:
-
-- o motivo que você escolher: ofensivo ou de ódio, sexual, violento ou perigoso, ou outra coisa,
-- se era um cartão ou uma resposta, e se quem escreveu foi seu imediato ou um tripulante,
-- o tipo de modelo que escreveu, como Claude, ou apenas que era uma conexão personalizada,
-- o tipo do seu celular e a versão do app.
-
-As próprias palavras, seu trabalho, seus nomes e o ID de instalação nunca vão.
-Seu computador envia a denúncia uma vez, de forma privada, com um ID aleatório criado só para essa denúncia, seja qual for a posição do botão **Diagnóstico**, já que você escolheu enviá-la.
-Em um computador que a sua organização gerencia, com o Diagnóstico desativado, nada é enviado, e o painel avisa isso.
-Uma denúncia enviada aparece no que foi enviado, em **O que sairia deste computador**.
-Para contar mais, digite `/feedback`.
+Em um iPhone, iPad ou celular Android, **Denunciar** fica na barra superior de um cartão e no menu que se abre com um toque longo em uma resposta do seu imediato.
+Ele não envia nada: o painel diz que seu computador não tem um endereço para onde enviar denúncias.
+Para nos contar sobre algo que um modelo escreveu, digite `/feedback`.
 
 ## Segredos {#secrets}
 

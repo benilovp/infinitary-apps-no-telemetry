@@ -179414,39 +179414,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `model names, task keys, short titles, crew animation`;
   }
-  function settingsPlaceWordsDiagnostics() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تقارير الأعطال, سجلات, الخصوصية, مشاركة`;
-      case "de":
-        return `Absturzberichte, Protokolle, Datenschutz, Teilen`;
-      case "es":
-        return `informes de fallos, registros, privacidad, compartir`;
-      case "fr":
-        return `rapports de plantage, journaux, confidentialité, partage`;
-      case "ja":
-        return `クラッシュレポート, ログ, プライバシー, 共有`;
-      case "ko":
-        return `충돌 보고서, 로그, 개인정보, 공유`;
-      case "pl":
-        return `raporty o awariach, logi, prywatność, udostępnianie`;
-      case "pt-BR":
-        return `relatórios de falhas, registros, privacidade, compartilhar`;
-      case "ru":
-        return `отчёты о сбоях, журналы, конфиденциальность, отправка`;
-      case "vi":
-        return `báo cáo sự cố, nhật ký, quyền riêng tư, chia sẻ`;
-      case "zh-Hans":
-        return `崩溃报告, 日志, 隐私, 共享`;
-      case "zh-Hant":
-        return `當機報告, 記錄, 隱私, 分享`;
-      case "en-XA":
-        return `[çŕášĥ ŕéþöŕţš, ļöĝš, þŕîṽáçý, šĥáŕîñĝ ~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮crash reports, logs, privacy, sharing‬`;
-    }
-    return `crash reports, logs, privacy, sharing`;
-  }
   function settingsPlaceWordsDictation() {
     switch (currentLanguage()) {
       case "ar":
@@ -199610,72 +199577,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No open links.`;
   }
-  function settingsSharingCatalog() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `كل ما يمكن أن يرسله التشخيص`;
-      case "de":
-        return `Alles, was Diagnose senden kann`;
-      case "es":
-        return `Todo lo que Diagnósticos puede enviar`;
-      case "fr":
-        return `Tout ce que Diagnostics peut envoyer`;
-      case "ja":
-        return `診断が送信できるすべての内容`;
-      case "ko":
-        return `진단이 보낼 수 있는 모든 것`;
-      case "pl":
-        return `Wszystko, co może wysyłać Diagnostyka`;
-      case "pt-BR":
-        return `Tudo o que Diagnóstico pode enviar`;
-      case "ru":
-        return `Всё, что может отправлять «Диагностика»`;
-      case "vi":
-        return `Mọi thứ Chẩn đoán có thể gửi`;
-      case "zh-Hans":
-        return `诊断可能发送的全部内容`;
-      case "zh-Hant":
-        return `診斷可能傳送的所有內容`;
-      case "en-XA":
-        return `[Éṽéŕýţĥîñĝ Ðîáĝñöšţîçš çáñ šéñð ~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Everything Diagnostics can send‬`;
-    }
-    return `Everything Diagnostics can send`;
-  }
-  function settingsSharingCatalogNote() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `يحمل كل حدث أيضًا إصدار التطبيق ومعرّف التثبيت، ولا شيء غيرهما: لا نص كتبته، ولا أسماء، ولا مسارات.`;
-      case "de":
-        return `Jedes Ereignis enthält außerdem die App-Version und die Installations-ID und sonst nichts: keinen Text, den du geschrieben hast, keine Namen, keine Pfade.`;
-      case "es":
-        return `Cada evento también lleva la versión de la app y el ID de instalación, y nada más: ningún texto que hayas escrito, ningún nombre, ninguna ruta.`;
-      case "fr":
-        return `Chaque événement transporte aussi la version de l’app et l’identifiant d’installation, et rien d’autre : aucun texte que vous avez écrit, aucun nom, aucun chemin.`;
-      case "ja":
-        return `各イベントにはアプリのバージョンとインストール ID も含まれますが、それ以外は含まれません：あなたが書いたテキスト、名前、パスは含まれません。`;
-      case "ko":
-        return `각 이벤트에는 앱 버전과 설치 ID도 함께 담기고, 그 밖에는 아무것도 없어요: 직접 쓴 글도, 이름도, 경로도 없어요.`;
-      case "pl":
-        return `Każde zdarzenie zawiera też wersję aplikacji i identyfikator instalacji, i nic więcej: żadnego napisanego przez ciebie tekstu, żadnych nazw, żadnych ścieżek.`;
-      case "pt-BR":
-        return `Cada evento também leva a versão do app e o ID de instalação, e mais nada: nenhum texto que você escreveu, nenhum nome, nenhum caminho.`;
-      case "ru":
-        return `Каждое событие также содержит версию приложения и идентификатор установки — и больше ничего: ни вашего текста, ни имён, ни путей.`;
-      case "vi":
-        return `Mỗi sự kiện chỉ kèm theo phiên bản ứng dụng và mã cài đặt, không có gì khác: không có văn bản bạn viết, không tên, không đường dẫn.`;
-      case "zh-Hans":
-        return `每个事件还会附带应用版本和安装 ID，除此之外没有别的：没有你写的文字，没有名称，也没有路径。`;
-      case "zh-Hant":
-        return `每個事件還會附上程式版本和安裝 ID，除此之外什麼都沒有：沒有你寫的文字、沒有名稱、沒有路徑。`;
-      case "en-XA":
-        return `[Éáçĥ éṽéñţ áļšö çáŕŕîéš ţĥé áþþ ṽéŕšîöñ áñð ţĥé îñšţáļļ ÎÐ, áñð ñöţĥîñĝ éļšé: ñö ţéẋţ ýöû ŵŕöţé, ñö ñáɱéš, ñö þáţĥš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Each event also carries the app version and the install ID, and nothing else: no text you wrote, no names, no paths.‬`;
-    }
-    return `Each event also carries the app version and the install ID, and nothing else: no text you wrote, no names, no paths.`;
-  }
   function settingsSharingContribution() {
     switch (currentLanguage()) {
       case "ar":
@@ -199742,273 +199643,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Redacted records of your first mate's own decisions, so the next model learns from them. Shown in full before anything is sent.`;
   }
-  function settingsSharingDiagnostics() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `التشخيص`;
-      case "de":
-        return `Diagnose`;
-      case "es":
-        return `Diagnósticos`;
-      case "fr":
-        return `Diagnostics`;
-      case "ja":
-        return `診断`;
-      case "ko":
-        return `진단`;
-      case "pl":
-        return `Diagnostyka`;
-      case "pt-BR":
-        return `Diagnóstico`;
-      case "ru":
-        return `Диагностика`;
-      case "vi":
-        return `Chẩn đoán`;
-      case "zh-Hans":
-        return `诊断`;
-      case "zh-Hant":
-        return `診斷`;
-      case "en-XA":
-        return `[Ðîáĝñöšţîçš ~~~~]`;
-      case "ar-XB":
-        return `‮Diagnostics‬`;
-    }
-    return `Diagnostics`;
-  }
-  function settingsSharingDiagnosticsLocked() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `توقف مؤسستك التشخيص على هذا الحاسوب: لا تُحفظ أي أحداث ولا تُرسل، ولا يوجد معرّف تثبيت.`;
-      case "de":
-        return `Deine Organisation schaltet die Diagnose auf diesem Computer aus: Es werden keine Ereignisse gespeichert oder gesendet, und es gibt keine Installations-ID.`;
-      case "es":
-        return `Tu organización desactiva los diagnósticos en esta computadora: no se guarda ni se envía ningún evento, y no hay ID de instalación.`;
-      case "fr":
-        return `Votre organisation désactive les diagnostics sur cet ordinateur : aucun événement n’est conservé ni envoyé, et il n’y a pas d’ID d’installation.`;
-      case "ja":
-        return `このコンピューターでは組織が診断をオフにしています。イベントは保存も送信もされず、インストール ID もありません。`;
-      case "ko":
-        return `이 컴퓨터에서 조직이 진단을 껐어요. 이벤트를 보관하거나 보내지 않고, 설치 ID도 없어요.`;
-      case "pl":
-        return `Twoja organizacja wyłącza Diagnostykę na tym komputerze: żadne zdarzenia nie są przechowywane ani wysyłane i nie ma identyfikatora instalacji.`;
-      case "pt-BR":
-        return `Sua organização desativa o diagnóstico neste computador: nenhum evento é guardado nem enviado, e não há ID de instalação.`;
-      case "ru":
-        return `Ваша организация отключила диагностику на этом компьютере: события не сохраняются и не отправляются, идентификатора установки нет.`;
-      case "vi":
-        return `Tổ chức của bạn tắt chẩn đoán trên máy tính này: không sự kiện nào được giữ hay gửi, và không có ID cài đặt.`;
-      case "zh-Hans":
-        return `你的组织在这台电脑上关闭了诊断：不保留也不发送任何事件，也没有安装 ID。`;
-      case "zh-Hant":
-        return `你的組織在這台電腦上關閉了診斷：不保留也不傳送任何事件，也沒有安裝 ID。`;
-      case "en-XA":
-        return `[Ýöûŕ öŕĝáñîžáţîöñ ţûŕñš Ðîáĝñöšţîçš öƒƒ öñ ţĥîš çöɱþûţéŕ: ñö éṽéñţš áŕé ķéþţ öŕ šéñţ, áñð ţĥéŕé îš ñö îñšţáļļ ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Your organization turns Diagnostics off on this computer: no events are kept or sent, and there is no install ID.‬`;
-    }
-    return `Your organization turns Diagnostics off on this computer: no events are kept or sent, and there is no install ID.`;
-  }
-  function settingsSharingDiagnosticsNowhere(input2) {
-    const summary = input2.summary;
-    switch (currentLanguage()) {
-      case "ar":
-        return `${summary} ليس لهذه النسخة من التطبيق وجهة ترسلها إليها، لذا لا يخرج شيء في الحالتين.`;
-      case "de":
-        return `${summary} Dieser Build hat kein Ziel dafür, also geht so oder so nichts hinaus.`;
-      case "es":
-        return `${summary} Esta compilación no tiene adónde enviarlos, así que no sale nada en ningún caso.`;
-      case "fr":
-        return `${summary} Cette version n’a nulle part où les envoyer, donc rien ne part de toute façon.`;
-      case "ja":
-        return `${summary} このビルドには送信先がないため、どちらにしても何も外に出ません。`;
-      case "ko":
-        return `${summary} 이 빌드에는 보낼 곳이 없어서, 어느 쪽이든 아무것도 나가지 않아요.`;
-      case "pl":
-        return `${summary} Ta wersja aplikacji nie ma dokąd ich wysyłać, więc tak czy inaczej nic nie opuszcza komputera.`;
-      case "pt-BR":
-        return `${summary} Esta versão não tem para onde enviá-los, então nada sai de qualquer forma.`;
-      case "ru":
-        return `${summary} В этой сборке их некуда отправлять, так что в любом случае ничего не уходит.`;
-      case "vi":
-        return `${summary} Bản dựng này không có nơi gửi đến, nên dù thế nào cũng không có gì rời khỏi máy.`;
-      case "zh-Hans":
-        return `${summary} 这个版本没有可以发送的目的地，所以无论开关与否都不会有任何内容离开。`;
-      case "zh-Hant":
-        return `${summary} 這個版本沒有可以傳送的地方，所以無論開或關，都不會有任何內容離開。`;
-      case "en-XA":
-        return `[${summary} Ţĥîš ƀûîļð ĥáš ñöŵĥéŕé ţö šéñð ţĥéɱ, šö ñöţĥîñĝ ļéáṽéš éîţĥéŕ ŵáý. ~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `${summary}‮ This build has nowhere to send them, so nothing leaves either way.‬`;
-    }
-    return `${summary} This build has nowhere to send them, so nothing leaves either way.`;
-  }
-  function settingsSharingDiagnosticsSent(input2) {
-    const destination = input2.destination;
-    const summary = input2.summary;
-    switch (currentLanguage()) {
-      case "ar":
-        return `${summary} تُرسل إلى ${destination}. لا تُرسل أبدًا محادثة أو شيفرة أو بطاقة.`;
-      case "de":
-        return `${summary} Gesendet an ${destination}. Nie eine Unterhaltung, Code oder eine Karte.`;
-      case "es":
-        return `${summary} Se envían a ${destination}. Nunca una conversación, código ni una tarjeta.`;
-      case "fr":
-        return `${summary} Envoyés à ${destination}. Jamais une conversation, du code ou une carte.`;
-      case "ja":
-        return `${summary} 送信先は ${destination} です。会話、コード、カードは決して送信されません。`;
-      case "ko":
-        return `${summary} ${destination}(으)로 보내요. 대화, 코드, 카드는 절대 보내지 않아요.`;
-      case "pl":
-        return `${summary} Wysyłane do: ${destination}. Nigdy rozmowa, kod ani karta.`;
-      case "pt-BR":
-        return `${summary} Enviados para ${destination}. Nunca uma conversa, código ou cartão.`;
-      case "ru":
-        return `${summary} Отправляются на ${destination}. Разговоры, код и карточки — никогда.`;
-      case "vi":
-        return `${summary} Đã gửi đến ${destination}. Không bao giờ gửi cuộc trò chuyện, mã nguồn hay thẻ.`;
-      case "zh-Hans":
-        return `${summary} 发送至 ${destination}。绝不包含对话、代码或卡片。`;
-      case "zh-Hant":
-        return `${summary} 會傳送到 ${destination}。絕不包含對話、程式碼或卡片。`;
-      case "en-XA":
-        return `[${summary} Šéñţ ţö ${destination}. Ñéṽéŕ á çöñṽéŕšáţîöñ, çöðé öŕ á çáŕð. ~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `${summary}‮ Sent to ‬${destination}‮. Never a conversation, code or a card.‬`;
-    }
-    return `${summary} Sent to ${destination}. Never a conversation, code or a card.`;
-  }
-  function settingsSharingDiagnosticsSentTitle() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `التشخيصات المُرسلة`;
-      case "de":
-        return `Gesendete Diagnosedaten`;
-      case "es":
-        return `Diagnósticos enviados`;
-      case "fr":
-        return `Diagnostics envoyés`;
-      case "ja":
-        return `送信済みの診断`;
-      case "ko":
-        return `보낸 진단`;
-      case "pl":
-        return `Wysłane dane diagnostyczne`;
-      case "pt-BR":
-        return `Diagnósticos enviados`;
-      case "ru":
-        return `Отправленные диагностические данные`;
-      case "vi":
-        return `Chẩn đoán đã gửi`;
-      case "zh-Hans":
-        return `已发送的诊断`;
-      case "zh-Hant":
-        return `已傳送的診斷`;
-      case "en-XA":
-        return `[Ðîáĝñöšţîçš šéñţ ~~~~~~]`;
-      case "ar-XB":
-        return `‮Diagnostics sent‬`;
-    }
-    return `Diagnostics sent`;
-  }
-  function settingsSharingDiagnosticsWaiting() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تشخيصات بانتظار الإرسال`;
-      case "de":
-        return `Diagnosedaten, die auf das Senden warten`;
-      case "es":
-        return `Diagnósticos pendientes de envío`;
-      case "fr":
-        return `Diagnostics en attente d’envoi`;
-      case "ja":
-        return `送信待ちの診断`;
-      case "ko":
-        return `보내기를 기다리는 진단`;
-      case "pl":
-        return `Dane diagnostyczne czekające na wysłanie`;
-      case "pt-BR":
-        return `Diagnósticos aguardando envio`;
-      case "ru":
-        return `Диагностические данные, ожидающие отправки`;
-      case "vi":
-        return `Chẩn đoán đang chờ gửi`;
-      case "zh-Hans":
-        return `等待发送的诊断`;
-      case "zh-Hant":
-        return `等待傳送的診斷`;
-      case "en-XA":
-        return `[Ðîáĝñöšţîçš ŵáîţîñĝ ţö šéñð ~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Diagnostics waiting to send‬`;
-    }
-    return `Diagnostics waiting to send`;
-  }
-  function settingsSharingEventIosSceneLevel() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `هاتف Android: مستوى الجودة الذي استقر عليه مشهد الطاقم.`;
-      case "de":
-        return `Android-Telefon: die Qualitätsstufe, auf der sich die Crew-Szene eingependelt hat.`;
-      case "es":
-        return `Teléfono Android: el nivel de calidad en el que se asentó la escena de la tripulación.`;
-      case "fr":
-        return `Téléphone Android : le niveau de qualité auquel la scène de l’équipage s’est stabilisée.`;
-      case "ja":
-        return `Android スマートフォン：乗組員のシーンが落ち着いた画質レベル。`;
-      case "ko":
-        return `Android 휴대폰: 선원들 장면이 자리 잡은 품질 수준.`;
-      case "pl":
-        return `Telefon z Androidem: poziom jakości, na którym ustaliła się scena załogi.`;
-      case "pt-BR":
-        return `Celular Android: o nível de qualidade em que a cena da tripulação se estabilizou.`;
-      case "ru":
-        return `Телефон Android: уровень качества, на котором остановилась сцена экипажа.`;
-      case "vi":
-        return `Điện thoại Android: mức chất lượng mà cảnh thủy thủ đoàn đã ổn định.`;
-      case "zh-Hans":
-        return `Android 手机：船员场景稳定下来的画质级别。`;
-      case "zh-Hant":
-        return `Android 手機：船員場景穩定下來的畫質等級。`;
-      case "en-XA":
-        return `[Åñðŕöîð þĥöñé: ţĥé ǫûáļîţý ļéṽéļ ţĥé çŕéŵ šçéñé šéţţļéð áţ. ~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Android phone: the quality level the crew scene settled at.‬`;
-    }
-    return `Android phone: the quality level the crew scene settled at.`;
-  }
-  function settingsSharingEventOutputReported() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الهاتف: بلاغ عن كلمات نموذج أُرسل بزر الإبلاغ، مرة واحدة أيًّا كان إعداد التشخيص، بمعرّف عشوائي جديد بدل معرّف التثبيت.`;
-      case "de":
-        return `Telefon: eine Meldung zu den Worten eines Modells, gesendet mit Melden, einmal und unabhängig von Diagnose, mit einer neuen zufälligen ID statt der Installations-ID.`;
-      case "es":
-        return `Teléfono: una denuncia sobre las palabras de un modelo enviada con Denunciar, una vez, diga lo que diga Diagnósticos, con un ID aleatorio nuevo en lugar del ID de instalación.`;
-      case "fr":
-        return `Téléphone : un signalement des mots d’un modèle envoyé avec Signaler, une seule fois, quel que soit le réglage de Diagnostics, avec un nouvel identifiant aléatoire à la place de l’identifiant d’installation.`;
-      case "ja":
-        return `スマートフォン：報告ボタンで送られた、モデルの言葉についての報告。診断の設定にかかわらず一度だけ送られ、インストール ID の代わりに新しいランダムな ID が付きます。`;
-      case "ko":
-        return `휴대폰: 신고로 보낸 모델이 쓴 말에 대한 신고. 진단 설정과 관계없이 한 번 보내며, 설치 ID 대신 새 무작위 ID가 담겨요.`;
-      case "pl":
-        return `Telefon: zgłoszenie słów modelu wysłane przyciskiem „Zgłoś”, wysyłane raz niezależnie od ustawienia Diagnostyki, z nowym losowym identyfikatorem zamiast identyfikatora instalacji.`;
-      case "pt-BR":
-        return `Celular: uma denúncia sobre as palavras de um modelo enviada com Denunciar, uma vez, seja qual for o Diagnóstico, com um ID aleatório novo no lugar do ID de instalação.`;
-      case "ru":
-        return `Телефон: жалоба на слова модели, отправленная кнопкой «Пожаловаться», один раз, независимо от «Диагностики», с новым случайным идентификатором вместо идентификатора установки.`;
-      case "vi":
-        return `Điện thoại: một báo cáo về lời của một mô hình được gửi bằng Báo cáo, gửi một lần dù Chẩn đoán đang bật hay tắt, kèm một mã ngẫu nhiên mới thay cho mã cài đặt.`;
-      case "zh-Hans":
-        return `手机：用举报按钮发送的对模型文字的举报，无论诊断是否开启，只发送一次，附带一个新的随机 ID，而不是安装 ID。`;
-      case "zh-Hant":
-        return `手機：用檢舉按鈕傳送的對模型文字的檢舉，無論診斷是否開啟，只傳送一次，附上一個新的隨機 ID，而不是安裝 ID。`;
-      case "en-XA":
-        return `[Þĥöñé: á ŕéþöŕţ öƒ á ɱöðéļ’š ŵöŕðš šöɱéöñé šéñţ ŵîţĥ Ŕéþöŕţ, šéñţ öñçé ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš, ŵîţĥ á ñéŵ ŕáñðöɱ ÎÐ îñ þļáçé öƒ ţĥé îñšţáļļ ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says, with a new random ID in place of the install ID.‬`;
-    }
-    return `Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says, with a new random ID in place of the install ID.`;
-  }
   function settingsSharingHeading() {
     switch (currentLanguage()) {
       case "ar":
@@ -200041,106 +199675,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Sharing‬`;
     }
     return `Sharing`;
-  }
-  function settingsSharingInstallId() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `معرّف تثبيت مجهول الهوية`;
-      case "de":
-        return `Anonyme Installations-ID`;
-      case "es":
-        return `ID de instalación anónimo`;
-      case "fr":
-        return `Identifiant d’installation anonyme`;
-      case "ja":
-        return `匿名のインストール ID`;
-      case "ko":
-        return `익명 설치 ID`;
-      case "pl":
-        return `Anonimowy identyfikator instalacji`;
-      case "pt-BR":
-        return `ID de instalação anônimo`;
-      case "ru":
-        return `Анонимный идентификатор установки`;
-      case "vi":
-        return `Mã cài đặt ẩn danh`;
-      case "zh-Hans":
-        return `匿名安装 ID`;
-      case "zh-Hant":
-        return `匿名安裝 ID`;
-      case "en-XA":
-        return `[Åñöñýɱöûš îñšţáļļ ÎÐ ~~~~~~~]`;
-      case "ar-XB":
-        return `‮Anonymous install ID‬`;
-    }
-    return `Anonymous install ID`;
-  }
-  function settingsSharingInstallIdNote(input2) {
-    const place = input2.place;
-    switch (currentLanguage()) {
-      case "ar":
-        return `معرّف التثبيت عشوائي، لا يرتبط بأي شيء عنك أو عن ${place}، ويُستبدل بمعرّف جديد كلما أُوقف التشخيص ثم شُغّل من جديد.`;
-      case "de":
-        return `Die Installations-ID ist zufällig, mit nichts über dich oder ${place} verknüpft und wird jedes Mal durch eine neue ersetzt, wenn Diagnose aus- und wieder eingeschaltet wird.`;
-      case "es":
-        return `El ID de instalación es aleatorio, no está ligado a nada sobre ti ni sobre ${place}, y se reemplaza por uno nuevo cada vez que Diagnósticos se desactiva y se vuelve a activar.`;
-      case "fr":
-        return `L’identifiant d’installation est aléatoire, n’est lié à rien qui vous concerne ni à ${place}, et il est remplacé par un nouveau chaque fois que Diagnostics est désactivé puis réactivé.`;
-      case "ja":
-        return `インストール ID はランダムで、あなたや ${place} に関する情報とは結び付いていません。診断をオフにしてからオンに戻すたびに、新しい ID に置き換わります。`;
-      case "ko":
-        return `설치 ID는 무작위로 만들어지고, 여러분이나 ${place}에 관한 어떤 정보와도 연결되지 않아요. 진단을 껐다가 다시 켤 때마다 새 ID로 바뀌어요.`;
-      case "pl":
-        return `Identyfikator instalacji jest losowy, nie wskazuje ani na ciebie, ani na ${place} i jest zastępowany nowym za każdym razem, gdy Diagnostyka zostaje wyłączona i ponownie włączona.`;
-      case "pt-BR":
-        return `O ID de instalação é aleatório, não está ligado a nada sobre você nem sobre ${place} e é trocado por um novo sempre que Diagnóstico é desligado e ligado de novo.`;
-      case "ru":
-        return `Идентификатор установки случайный: ни вы, ни ${place} с ним никак не связаны. Он заменяется новым всякий раз, когда «Диагностику» выключают и снова включают.`;
-      case "vi":
-        return `Mã cài đặt là ngẫu nhiên, không gắn với bất kỳ thông tin nào về bạn hay ${place}, và sẽ được thay bằng mã mới mỗi khi Chẩn đoán tắt rồi bật lại.`;
-      case "zh-Hans":
-        return `安装 ID 是随机生成的，与你或 ${place} 的任何信息都无关，并且每次关闭再打开诊断时都会换成新的。`;
-      case "zh-Hant":
-        return `安裝 ID 是隨機產生的，和你或 ${place} 的任何資訊都無關，而且每次關閉再開啟診斷時，都會換成新的 ID。`;
-      case "en-XA":
-        return `[Ţĥé îñšţáļļ ÎÐ îš ŕáñðöɱ, ţîéð ţö ñöţĥîñĝ áƀöûţ ýöû öŕ ${place}, áñð ŕéþļáçéð ŵîţĥ á ñéŵ öñé ŵĥéñéṽéŕ Ðîáĝñöšţîçš îš ţûŕñéð öƒƒ áñð ƀáçķ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮The install ID is random, tied to nothing about you or ‬${place}‮, and replaced with a new one whenever Diagnostics is turned off and back on.‬`;
-    }
-    return `The install ID is random, tied to nothing about you or ${place}, and replaced with a new one whenever Diagnostics is turned off and back on.`;
-  }
-  function settingsSharingNoInstallId() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لا يوجد ما دام التشخيص متوقفًا`;
-      case "de":
-        return `keine, solange Diagnose aus ist`;
-      case "es":
-        return `ninguno mientras Diagnósticos está desactivado`;
-      case "fr":
-        return `aucun tant que Diagnostics est désactivé`;
-      case "ja":
-        return `診断がオフの間はなし`;
-      case "ko":
-        return `진단이 꺼져 있는 동안은 없음`;
-      case "pl":
-        return `brak, dopóki Diagnostyka jest wyłączona`;
-      case "pt-BR":
-        return `nenhum enquanto Diagnóstico estiver desligado`;
-      case "ru":
-        return `нет, пока «Диагностика» выключена`;
-      case "vi":
-        return `không có khi Chẩn đoán đang tắt`;
-      case "zh-Hans":
-        return `诊断关闭时没有`;
-      case "zh-Hant":
-        return `診斷關閉時沒有`;
-      case "en-XA":
-        return `[ñöñé ŵĥîļé Ðîáĝñöšţîçš îš öƒƒ ~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮none while Diagnostics is off‬`;
-    }
-    return `none while Diagnostics is off`;
   }
   function settingsSharingNoRecords() {
     switch (currentLanguage()) {
@@ -200440,39 +199974,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The terms‬`;
     }
     return `The terms`;
-  }
-  function settingsSharingUpdateCheck() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `أيًّا كان إعداد التشخيص، يُخبر التحقق من وجود تحديثات Infinitary Labs أيضًا بما إذا كان Infinitary على هذا الحاسوب قد تحقّق اليوم وهذا الشهر، لكي تُحصي عدد الحواسيب التي تستخدم التطبيق. ولا يحمل أي معرّف.`;
-      case "de":
-        return `Unabhängig von Diagnose teilt die Suche nach Updates Infinitary Labs außerdem mit, ob Infinitary auf diesem Computer heute und in diesem Monat schon gesucht hat, damit Infinitary Labs zählen kann, wie viele Computer die App nutzen. Sie enthält keine ID.`;
-      case "es":
-        return `Diga lo que diga Diagnósticos, la búsqueda de actualizaciones también le indica a Infinitary Labs si Infinitary en esta computadora ya buscó hoy y este mes, para contar cuántas computadoras usan la app. No lleva ningún ID.`;
-      case "fr":
-        return `Quel que soit le réglage de Diagnostics, la recherche de mises à jour indique aussi à Infinitary Labs si Infinitary sur cet ordinateur a déjà vérifié aujourd’hui et ce mois-ci, pour compter combien d’ordinateurs utilisent l’application. Elle ne contient aucun identifiant.`;
-      case "ja":
-        return `診断の設定にかかわらず、アップデートの確認では、このコンピューターの Infinitary が今日と今月すでに確認したかどうかも Infinitary Labs に伝わります。Infinitary を使っているコンピューターの台数を数えるためで、ID は含まれません。`;
-      case "ko":
-        return `진단 설정과 관계없이, 업데이트 확인은 이 컴퓨터의 Infinitary가 오늘과 이번 달에 이미 확인했는지도 Infinitary Labs에 알려요. 앱을 쓰는 컴퓨터 수를 세기 위해서이고, ID는 담기지 않아요.`;
-      case "pl":
-        return `Niezależnie od ustawienia Diagnostyki sprawdzanie aktualizacji informuje też Infinitary Labs, czy Infinitary na tym komputerze sprawdzało już aktualizacje dzisiaj i w tym miesiącu, aby można było policzyć, na ilu komputerach aplikacja jest używana. Nie zawiera żadnego identyfikatora.`;
-      case "pt-BR":
-        return `Seja qual for o Diagnóstico, a verificação de atualizações também informa à Infinitary Labs se o Infinitary neste computador já verificou hoje e neste mês, para contar quantos computadores usam o app. Ela não leva nenhum ID.`;
-      case "ru":
-        return `Независимо от «Диагностики», проверка обновлений также сообщает Infinitary Labs, проверяло ли приложение Infinitary на этом компьютере обновления сегодня и в этом месяце, чтобы считать, сколько компьютеров им пользуются. Идентификатора она не передаёт.`;
-      case "vi":
-        return `Dù Chẩn đoán đang bật hay tắt, lần kiểm tra cập nhật vẫn cho Infinitary Labs biết Infinitary trên máy tính này đã kiểm tra trong hôm nay và trong tháng này hay chưa, để đếm số lượng máy tính đang dùng ứng dụng. Lần kiểm tra này không kèm mã nào.`;
-      case "zh-Hans":
-        return `无论诊断是否开启，检查更新时也会告诉 Infinitary Labs 这台电脑上的 Infinitary 今天和本月是否已经检查过，以便统计有多少台电脑在使用它。其中不含任何 ID。`;
-      case "zh-Hant":
-        return `無論診斷是否開啟，檢查更新時也會告訴 Infinitary Labs 這台電腦上的 Infinitary 今天和本月是否已經檢查過，以便統計有多少台電腦在使用它。其中不含任何 ID。`;
-      case "en-XA":
-        return `[Ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš, ţĥé ûþðáţé çĥéçķ áļšö ţéļļš Îñƒîñîţáŕý Ļáƀš ŵĥéţĥéŕ Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ áļŕéáðý çĥéçķéð ţöðáý áñð ţĥîš ɱöñţĥ, šö îţ çáñ çöûñţ ĥöŵ ɱáñý çöɱþûţéŕš ûšé ţĥé áþþ. Îţ çáŕŕîéš ñö ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Whatever Diagnostics says, the update check also tells Infinitary Labs whether Infinitary on this computer already checked today and this month, so it can count how many computers use the app. It carries no ID.‬`;
-    }
-    return `Whatever Diagnostics says, the update check also tells Infinitary Labs whether Infinitary on this computer already checked today and this month, so it can count how many computers use the app. It carries no ID.`;
   }
   function settingsSharingWhatWouldLeave(input2) {
     const place = input2.place;
@@ -226615,138 +226116,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Select‬`;
     }
     return `Select`;
-  }
-  function shellDiagnosticsOk() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `حسنًا`;
-      case "de":
-        return `OK`;
-      case "es":
-        return `Aceptar`;
-      case "fr":
-        return `OK`;
-      case "ja":
-        return `OK`;
-      case "ko":
-        return `확인`;
-      case "pl":
-        return `OK`;
-      case "pt-BR":
-        return `OK`;
-      case "ru":
-        return `ОК`;
-      case "vi":
-        return `OK`;
-      case "zh-Hans":
-        return `好`;
-      case "zh-Hant":
-        return `好`;
-      case "en-XA":
-        return `[ÖĶ ~]`;
-      case "ar-XB":
-        return `‮OK‬`;
-    }
-    return `OK`;
-  }
-  function shellDiagnosticsRetry() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `اضغط «إيقاف» أو «حسنًا» مجددًا لحفظ اختيارك.`;
-      case "de":
-        return `Drück noch einmal auf „Ausschalten“ oder „OK“, um deine Wahl zu speichern.`;
-      case "es":
-        return `Vuelve a presionar Desactivar o Aceptar para guardar tu elección.`;
-      case "fr":
-        return `Appuyez de nouveau sur Désactiver ou OK pour enregistrer votre choix.`;
-      case "ja":
-        return `選択を保存するには、もう一度「オフにする」か「OK」を押してください。`;
-      case "ko":
-        return `선택을 저장하려면 끄기나 확인을 다시 누르세요.`;
-      case "pl":
-        return `Kliknij ponownie „Wyłącz” lub „OK”, aby zapisać swój wybór.`;
-      case "pt-BR":
-        return `Tente Desativar ou OK de novo para salvar sua escolha.`;
-      case "ru":
-        return `Нажмите «Выключить» или «ОК» ещё раз, чтобы сохранить выбор.`;
-      case "vi":
-        return `Hãy nhấn Tắt hoặc OK lại để lưu lựa chọn của bạn.`;
-      case "zh-Hans":
-        return `请再次点击“关闭”或“好”来保存你的选择。`;
-      case "zh-Hant":
-        return `請再按一次「關閉」或「好」來儲存你的選擇。`;
-      case "en-XA":
-        return `[Ţŕý Ţûŕñ öƒƒ öŕ ÖĶ áĝáîñ ţö šáṽé ýöûŕ çĥöîçé. ~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Try Turn off or OK again to save your choice.‬`;
-    }
-    return `Try Turn off or OK again to save your choice.`;
-  }
-  function shellDiagnosticsSaving() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `جارٍ الحفظ...`;
-      case "de":
-        return `Wird gespeichert ...`;
-      case "es":
-        return `Guardando...`;
-      case "fr":
-        return `Enregistrement...`;
-      case "ja":
-        return `保存中...`;
-      case "ko":
-        return `저장 중...`;
-      case "pl":
-        return `Zapisywanie...`;
-      case "pt-BR":
-        return `Salvando...`;
-      case "ru":
-        return `Сохранение…`;
-      case "vi":
-        return `Đang lưu…`;
-      case "zh-Hans":
-        return `正在保存...`;
-      case "zh-Hant":
-        return `儲存中…`;
-      case "en-XA":
-        return `[Šáṽîñĝ... ~~~]`;
-      case "ar-XB":
-        return `‮Saving...‬`;
-    }
-    return `Saving...`;
-  }
-  function shellDiagnosticsTurnOff() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إيقاف`;
-      case "de":
-        return `Ausschalten`;
-      case "es":
-        return `Desactivar`;
-      case "fr":
-        return `Désactiver`;
-      case "ja":
-        return `オフにする`;
-      case "ko":
-        return `끄기`;
-      case "pl":
-        return `Wyłącz`;
-      case "pt-BR":
-        return `Desativar`;
-      case "ru":
-        return `Выключить`;
-      case "vi":
-        return `Tắt`;
-      case "zh-Hans":
-        return `关闭`;
-      case "zh-Hant":
-        return `關閉`;
-      case "en-XA":
-        return `[Ţûŕñ öƒƒ ~~~]`;
-      case "ar-XB":
-        return `‮Turn off‬`;
-    }
-    return `Turn off`;
   }
   function shellGateBack() {
     switch (currentLanguage()) {
@@ -253841,7 +253210,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPlaceSection,
     settingsPlaceWordsCostLimit,
     settingsPlaceWordsCrewLabels,
-    settingsPlaceWordsDiagnostics,
     settingsPlaceWordsDictation,
     settingsPlaceWordsInbox,
     settingsPlaceWordsKeyboardPreset,
@@ -254411,22 +253779,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSharingCardLinks,
     settingsSharingCardLinksDescription,
     settingsSharingCardLinksNone,
-    settingsSharingCatalog,
-    settingsSharingCatalogNote,
     settingsSharingContribution,
     settingsSharingContributionDescription,
-    settingsSharingDiagnostics,
-    settingsSharingDiagnosticsLocked,
-    settingsSharingDiagnosticsNowhere,
-    settingsSharingDiagnosticsSent,
-    settingsSharingDiagnosticsSentTitle,
-    settingsSharingDiagnosticsWaiting,
-    settingsSharingEventIosSceneLevel,
-    settingsSharingEventOutputReported,
     settingsSharingHeading,
-    settingsSharingInstallId,
-    settingsSharingInstallIdNote,
-    settingsSharingNoInstallId,
     settingsSharingNoRecords,
     settingsSharingPrivacyPolicy,
     settingsSharingReading,
@@ -254436,7 +253791,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSharingReportNoCard,
     settingsSharingReportOnlyPhone,
     settingsSharingTerms,
-    settingsSharingUpdateCheck,
     settingsSharingWhatWouldLeave,
     settingsSoundAmbientMusic,
     settingsSoundAmbientMusicDescription,
@@ -255180,10 +254534,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellCursorPickNext,
     shellCursorQuestions,
     shellCursorSelect,
-    shellDiagnosticsOk,
-    shellDiagnosticsRetry,
-    shellDiagnosticsSaving,
-    shellDiagnosticsTurnOff,
     shellGateBack,
     shellGateChoiceAnother,
     shellGateChoiceAnotherSub,
@@ -260577,7 +259927,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPlaceSection": ["section"],
     "settingsPlaceWordsCostLimit": [],
     "settingsPlaceWordsCrewLabels": [],
-    "settingsPlaceWordsDiagnostics": [],
     "settingsPlaceWordsDictation": [],
     "settingsPlaceWordsInbox": [],
     "settingsPlaceWordsKeyboardPreset": [],
@@ -261147,22 +260496,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSharingCardLinks": [],
     "settingsSharingCardLinksDescription": [],
     "settingsSharingCardLinksNone": [],
-    "settingsSharingCatalog": [],
-    "settingsSharingCatalogNote": [],
     "settingsSharingContribution": [],
     "settingsSharingContributionDescription": [],
-    "settingsSharingDiagnostics": [],
-    "settingsSharingDiagnosticsLocked": [],
-    "settingsSharingDiagnosticsNowhere": ["summary"],
-    "settingsSharingDiagnosticsSent": ["destination", "summary"],
-    "settingsSharingDiagnosticsSentTitle": [],
-    "settingsSharingDiagnosticsWaiting": [],
-    "settingsSharingEventIosSceneLevel": [],
-    "settingsSharingEventOutputReported": [],
     "settingsSharingHeading": [],
-    "settingsSharingInstallId": [],
-    "settingsSharingInstallIdNote": ["place"],
-    "settingsSharingNoInstallId": [],
     "settingsSharingNoRecords": [],
     "settingsSharingPrivacyPolicy": [],
     "settingsSharingReading": [],
@@ -261172,7 +260508,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSharingReportNoCard": [],
     "settingsSharingReportOnlyPhone": [],
     "settingsSharingTerms": [],
-    "settingsSharingUpdateCheck": [],
     "settingsSharingWhatWouldLeave": ["place"],
     "settingsSoundAmbientMusic": [],
     "settingsSoundAmbientMusicDescription": [],
@@ -261916,10 +261251,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellCursorPickNext": [],
     "shellCursorQuestions": [],
     "shellCursorSelect": [],
-    "shellDiagnosticsOk": [],
-    "shellDiagnosticsRetry": [],
-    "shellDiagnosticsSaving": [],
-    "shellDiagnosticsTurnOff": [],
     "shellGateBack": [],
     "shellGateChoiceAnother": [],
     "shellGateChoiceAnotherSub": [],

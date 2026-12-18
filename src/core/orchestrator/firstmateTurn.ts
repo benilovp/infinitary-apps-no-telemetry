@@ -1,12 +1,15 @@
 import type { AttachmentRef } from "@shared/attachments";
 import { type CutOff, isAuthFailureMessage } from "@shared/authFailure";
-import type { TurnFailureReason } from "@shared/diagnostics";
 import { isRunawayProviderError } from "@shared/plainProblem";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { TurnOrigin } from "./askCapture";
 import type { ReplyFacts } from "./replyLine";
 import type { TagSuggestionFacts } from "./tagSuggestionNote";
 import type { HeldRead } from "./turnSources";
+
+export type TurnTrigger = "captain" | "operation";
+
+export type TurnFailureReason = "sign_in" | "time_limit" | "provider" | "no_session" | "error";
 
 /**
  * The running turn, field by field: what it read, did and met. One record
@@ -24,7 +27,6 @@ export type FirstmateTurn = {
   contextOverflow: boolean;
   /** The running turn's failure text, for the ask it files. */
   error?: string;
-  /** The coarse kind of this turn's first failure, for Diagnostics; never its text. */
   failureKind?: TurnFailureReason;
   /** The closing assistant text of the running turn: its reply line, a card-thread answer, a fallback question's answer. */
   closingText?: string;
@@ -112,11 +114,6 @@ export function endedTurn(
   };
 }
 
-/**
- * The coarse kind of a failed turn, for Diagnostics: a refused sign-in,
- * the provider's time limit, a provider-failed turn, or anything else that
- * threw. Only the kind leaves; the message never does.
- */
 export function turnFailureReason(
   error: string | undefined,
   providerFailed: boolean,

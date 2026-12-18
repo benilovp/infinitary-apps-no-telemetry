@@ -44,8 +44,6 @@ source:
     "ebc0a774ae62ad58"
   "#decision":
     "f7746dafcb680bde"
-  "#diagnostics":
-    "022a8fd60e082aaf"
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
@@ -253,12 +251,6 @@ Mac では ⌘K、Linux と Windows では Ctrl+K を押します。
 選択を求めるカードです。
 2 つか 3 つの選択肢があり、作成者がすすめる選択肢がメインのボタンになります。
 [カードと判断](/ja/cards-and-decisions/#notes-and-decisions)を参照してください。
-
-### 診断 {#diagnostics}
-
-私たちに何かを送信する唯一のスイッチです。送られるのは匿名の使用状況イベントで、あなたが書いた文章、名前、パスは含まれません。
-設定 → **一般** の **共有** の下にあります。
-[コンピューターの外に出るもの](/ja/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us)を参照してください。
 
 ## F {#f}
 
